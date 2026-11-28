@@ -1,0 +1,107 @@
+{
+  "schema": "content-queue/1",
+  "id": "cp-2026-11-30-01",
+  "created_at": "2026-11-28T22:20:00+09:00",
+  "batch": "20261128-2200",
+  "publish_after": "2026-11-30",
+  "expires_at": null,
+  "review": {
+    "gemini": "pending: no model pass in this run; source document read directly",
+    "grok": "pending: checkpoint review unavailable in this run",
+    "pickle": "docs.stripe.com/disputes read on 2026-11-28 (dispute reverses the payment and debits the balance with a dispute fee; monitoring programmes for excessive disputes). Fee and win-rate figures are stated assumptions inside the worked example, not vendor quotes. Arithmetic checked by hand; generate_guide.py --queue-validate pass"
+  },
+  "payload": {
+    "topic": {
+      "family": "Small-business finance",
+      "source": "Stripe documentation",
+      "source_title": "Disputes: how a chargeback reverses a payment and debits the balance",
+      "source_url": "https://docs.stripe.com/disputes",
+      "points": 0
+    },
+    "draft": {
+      "slug": "chargeback-cost-per-dispute",
+      "title": "What a Chargeback Costs Beyond the Refund",
+      "h1": "A charged-back order takes the sale, a fee and an hour of evidence",
+      "description": "A dispute reverses the payment, adds a fee and asks for evidence, and the win rate decides whether any of it comes back.",
+      "summary": "Chargebacks get booked as refunds, which undercounts them. The fee stays whatever the outcome, the evidence pack costs someone an hour, and the win rate decides how much of the sale returns.",
+      "lede": "A chargeback is easy to book as a refund, and that is the mistake. The payment reverses, a dispute fee lands whether or not the case is won, and the evidence pack costs someone an hour. Priced that way, a dispute rate that looks like a rounding error becomes a monthly line item with a break-even test attached.",
+      "sections": [
+        {
+          "heading": "What one dispute actually takes",
+          "paragraphs": [
+            "Start with a store that ships two thousand orders a month at sixty dollars, which is a hundred twenty thousand dollars of revenue. A dispute rate of half a percent is ten disputes a month. The sale that reverses is six hundred dollars, and that is the number most owners already see. The rest of the cost sits beside it and never appears in a refund report.",
+            "The dispute fee is charged per case and is not returned when the case is won, so ten disputes at a fifteen dollar fee is a hundred fifty dollars a month whatever the outcome. Ten disputes also means ten evidence packs: a delivery confirmation, a signed receipt, a screenshot of the order page and a written response. At half an hour each and a loaded cost of twenty five dollars an hour, that is a hundred twenty five dollars of work nobody bills."
+          ]
+        },
+        {
+          "heading": "The win rate is the number that moves",
+          "paragraphs": [
+            "Of the ten disputes, only the answered ones have a chance of returning the money, and the share that comes back is the win rate. At a thirty percent win rate, three of six hundred dollars return, so four hundred twenty dollars of revenue is lost and the fee line is untouched.",
+            "Raise the win rate to sixty percent and the same ten disputes return three hundred sixty dollars instead of one hundred eighty. That is one hundred eighty dollars a month saved with no change in sales and no new customer, and it is bought with a template for evidence, a rule that every case is answered inside the response window, and one person who owns the queue."
+          ]
+        },
+        {
+          "heading": "Why the fee line is not the whole bill",
+          "paragraphs": [
+            "Card networks watch the dispute rate against the transaction count, and a merchant whose dispute volume stays excessive is placed in a monitoring programme that carries fines, a rolling reserve or a rate increase on all card volume. The thresholds belong to the network and the acquiring bank rather than to your processor, which is why the rate has to be watched on your own dashboard instead of waited for in an email.",
+            "The practical effect on a small store is that a ten-dispute habit stops being a line item and becomes a price change on every sale. A move from half a percent to one percent is worth a same-day look at the last month of orders, because the cost of finding the cause is small next to a reserve that applies to the whole merchant account."
+          ]
+        },
+        {
+          "heading": "What a prevention step has to earn",
+          "paragraphs": [
+            "Add the three lines together on the ten-dispute base: six hundred dollars reversed, one hundred eighty recovered at a thirty percent win rate, one hundred fifty in fees and one hundred twenty five in evidence time. The monthly bill is six hundred ninety five dollars, or about seventy dollars per dispute, and the year is eight thousand three hundred forty.",
+            "That per-dispute figure is the break-even test for prevention. A clearer product page, a tracking email or a chat window that costs one hundred dollars a month has to remove one or two disputes a month to pay for itself, which is a modest claim and a reasonable one. A fraud tool quoted at eight hundred a month has to remove eleven disputes a month on this base, which is more than the store currently has."
+          ]
+        },
+        {
+          "heading": "Where the arithmetic flips on low-ticket orders",
+          "paragraphs": [
+            "On a store with a twelve dollar average order, the fee alone exceeds the sale. Fighting that case costs a fifteen dollar fee plus about twelve dollars of evidence time, so the expected recovery at a sixty percent win rate is seven dollars against twenty seven dollars of cost. The rational policy is to accept the dispute, refund without argument and keep the evidence effort for the orders where it can pay.",
+            "The threshold is easy to state: fight when the order value multiplied by the historical win rate is larger than the fee plus the evidence time. On a twelve hundred dollar order at a sixty percent win rate that test returns seven hundred twenty dollars against twenty eight dollars of cost, which is not a close call. On a twelve dollar order it never clears, so the only reason to fight is protecting the dispute rate."
+          ]
+        },
+        {
+          "heading": "The records that make the next case cheap",
+          "paragraphs": [
+            "The evidence pack is worth building once. A delivery confirmation with a timestamp, the order confirmation the customer received, the policy the customer accepted at checkout and a short written response cover most reason codes, and storing them together means the next case is answered in ten minutes rather than an hour.",
+            "Keep the win and loss record next to the pack. A reason code that loses every time tells you the process, not the case, is wrong, and a reason code that wins with one document tells you which document to automate. Neither answer is visible from the monthly total, which is why the disputes that lose are the ones worth reading."
+          ]
+        }
+      ],
+      "checklist": [
+        "Count the dispute fee per case as a fixed cost, not as part of the reversed sale",
+        "Answer every case inside the response window, because an unanswered case is a lost case",
+        "Keep one reusable evidence pack for delivery, order confirmation and policy acceptance",
+        "Set a fighting threshold from the fee plus evidence time before the next dispute arrives",
+        "Review the rolling dispute rate monthly, because the card networks review it too"
+      ],
+      "faq": [
+        {
+          "q": "What does a chargeback cost a small business?",
+          "a": "The sale that reverses, a dispute fee charged per case whether the case is won or lost, and the time to assemble evidence. On ten disputes a month at sixty dollars a sale, a fifteen dollar fee and half an hour of evidence each, the monthly bill is about six hundred ninety five dollars, or roughly seventy dollars per dispute."
+        },
+        {
+          "q": "Does winning a dispute return the fee?",
+          "a": "No. The payment comes back when the case is won, but the fee is charged when the case is opened and stays on the account. That is why the fee line belongs in the fixed cost per dispute rather than inside the recovered amount, and why a case can be won and still cost money."
+        },
+        {
+          "q": "When should a store stop fighting a dispute?",
+          "a": "When the order value multiplied by the win rate is smaller than the fee plus the evidence time. A half hour at a twenty five dollar loaded rate plus a fifteen dollar fee is about twenty eight dollars, so a twelve dollar order at a sixty percent win rate returns seven dollars and is not worth contesting except to protect the dispute rate."
+        },
+        {
+          "q": "At what dispute rate does a card network act?",
+          "a": "The thresholds are set by the card networks and the acquiring bank and they change, so the reliable approach is to track your own rolling dispute rate against your transaction count and treat a move from half a percent to one percent as a warning rather than a rounding error."
+        }
+      ],
+      "keywords": [
+        "chargeback cost",
+        "dispute fee break even",
+        "card dispute win rate",
+        "chargeback prevention budget"
+      ],
+      "minutes": 6,
+      "topic": "Small-business finance"
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "content-queue/1",
+  "id": "cp-2026-12-01-01",
+  "created_at": "2026-11-28T22:20:00+09:00",
+  "batch": "20261128-2200",
+  "publish_after": "2026-12-01",
+  "expires_at": null,
+  "review": {
+    "gemini": "pending: no model pass in this run; source document read directly",
+    "grok": "pending: checkpoint review unavailable in this run",
+    "pickle": "platform.openai.com embeddings guide read on 2026-11-28 (billed per input token, dimensions/storage not priced there). Token rates in the example are stated assumptions; vector size arithmetic checked by hand; generate_guide.py --queue-validate pass"
+  },
+  "payload": {
+    "topic": {
+      "family": "AI cost",
+      "source": "OpenAI documentation",
+      "source_title": "Vector embeddings: billed per input token, stored separately",
+      "source_url": "https://platform.openai.com/docs/guides/embeddings",
+      "points": 0
+    },
+    "draft": {
+      "slug": "reembedding-knowledge-base-cost",
+      "title": "What Re-Embedding a Knowledge Base Costs",
+      "h1": "The token bill is small; the pipeline around it is not",
+      "description": "Embedding a corpus again is cheap per token and expensive per decision, and the refresh schedule is what decides which cost dominates.",
+      "summary": "A full re-embedding pass over a modest corpus costs a few dollars of tokens. The bill that matters is the pipeline, the retrieval check and the decision of how often to run it.",
+      "lede": "An embedding bill is usually smaller than the invoice for the meeting about it. That is the point worth pricing: the tokens are cheap, and the schedule, the chunking decisions and the retrieval check around them are what a team actually spends. Get the frequency wrong and the small bill repeats; get it right and the index stays current for less than a coffee a month.",
+      "sections": [
+        {
+          "heading": "What one full pass costs",
+          "paragraphs": [
+            "Take a knowledge base of twenty thousand documents at fifteen hundred tokens each, which is thirty million tokens. At five cents per million tokens a full pass is one dollar fifty; at twenty cents it is six dollars. Both numbers are small enough that the token rate is not the decision, and both are worth writing down because they set the floor for every other option.",
+            "Storage is similarly modest. If each document becomes five chunks of about three hundred tokens, the index holds one hundred thousand vectors, and a fifteen hundred dimension vector stored as four byte floats is about six kilobytes. That is six hundred megabytes before any compression, which fits in the memory of a small node."
+          ]
+        },
+        {
+          "heading": "Why the schedule costs more than the pass",
+          "paragraphs": [
+            "The schedule decides whether the cheap pass runs twelve times a year or three hundred sixty five. At a three percent monthly change rate, six hundred documents change each month, which is nine hundred thousand tokens, or about five cents at five cents per million. Reindexing those daily instead is twenty seven million tokens a month, or about a dollar thirty five.",
+            "That puts a monthly full pass at eighteen dollars a year and a daily incremental refresh at sixteen dollars a year, which is close enough that the simpler schedule wins. The incremental path also carries deletes, upserts and de-duplication, and each of those is a place where a document silently disappears from the index without anyone noticing until a customer asks a question the corpus used to answer."
+          ]
+        },
+        {
+          "heading": "What changing the model actually costs",
+          "paragraphs": [
+            "Vectors from two different models do not share a coordinate system, so a distance between a stored vector and a new query vector means nothing. A model change therefore forces a full pass, not a patch, and it forces a retrieval check before the switch, because the new model can rank differently on the queries the product depends on.",
+            "The rollout is the expensive part. Index the corpus into a second collection, run a fixed set of real questions against both, compare which answers come back with the right source in the top few results, then switch the application. That is a day of engineering on a small corpus and a week on a large one, and the token bill for the whole exercise stays under ten dollars."
+          ]
+        },
+        {
+          "heading": "Worked example: the annual bill for one index",
+          "paragraphs": [
+            "Twenty thousand documents, a monthly full pass, one model change in the year. Tokens come to about twenty dollars, including the second full pass for the new model. Storage for six hundred megabytes is a rounding error on any managed plan. The build of the pipeline, at four hours and sixty dollars an hour, is two hundred forty dollars, and the retrieval check is another hundred and twenty.",
+            "So the honest annual figure is close to four hundred dollars, of which five percent is tokens. That ratio is the reason a team should stop optimising the token rate and start documenting the chunker version, the model name and the date of the last full pass, because those three facts are what make the next rebuild a task instead of a project."
+          ]
+        },
+        {
+          "heading": "Where chunk size moves both bills",
+          "paragraphs": [
+            "Chunk size changes the token total and the vector count at the same time. A document that averages fifteen hundred tokens becomes five vectors at three hundred tokens per chunk and fifteen at a hundred, so the same corpus is embedded once and stored three times as densely. Retrieval gets sharper on narrow questions and worse on questions that need a whole subsection, which makes it a quality decision before it is a storage one.",
+            "The bill effect is small and the quality effect is not. Moving from five chunks to fifteen on twenty thousand documents takes the index from one hundred thousand vectors to three hundred thousand, about eighteen hundred megabytes at four byte floats, which still fits on a small node. But every affected document has to be embedded again, so a chunker change is a full pass in practice even when not one word of content changed."
+          ]
+        },
+        {
+          "heading": "What to measure before the schedule changes",
+          "paragraphs": [
+            "Keep a fixed set of fifty real questions with the document each answer should come from, and run it after every rebuild. Recall on that set is the only evidence that a re-embed improved anything, and it costs nothing but the saved questions. A rebuild that raises the token bill and lowers recall has made the product worse at a higher price.",
+            "Record the input token count of every run next to its duration and its chunk count. When the bill moves, one of those three moved first, and knowing which one turns a surprise invoice into an explained one. That habit is worth more than any discount on the embedding rate."
+          ]
+        }
+      ],
+      "checklist": [
+        "Write down the token count and the dollar cost of one full pass before choosing a schedule",
+        "Compare the yearly token bill of a monthly full pass with a daily incremental refresh",
+        "Assume any model change forces a full rebuild, and budget the retrieval check with it",
+        "Keep fifty real questions with their correct source documents as a fixed recall test",
+        "Record chunk count, input tokens and duration for every run so a change in the bill is explained"
+      ],
+      "faq": [
+        {
+          "q": "How much does it cost to re-embed a knowledge base?",
+          "a": "For twenty thousand documents at fifteen hundred tokens each, a full pass is thirty million tokens, which is between one dollar fifty and six dollars at five to twenty cents per million. The tokens are rarely the expensive part; the pipeline run and the retrieval check are."
+        },
+        {
+          "q": "Should the index be rebuilt daily or monthly?",
+          "a": "Compare the tokens each schedule buys. At a three percent monthly change rate, daily incremental updates over a month cost about the same as one full monthly pass, so the simpler schedule wins until the change rate rises or the product needs the index fresh within a day."
+        },
+        {
+          "q": "Why does a new embedding model force a full rebuild?",
+          "a": "Vectors from two different models do not share a coordinate system, so a distance between a stored vector and a new query vector is meaningless. Every stored vector has to be regenerated with the new model before the results can be compared or trusted."
+        },
+        {
+          "q": "Does vector storage dominate the bill?",
+          "a": "Not at this size. A hundred thousand vectors at fifteen hundred dimensions and four bytes per value is about six hundred megabytes, which fits on a small node. Storage becomes a line item in the millions of chunks, not at tens of thousands."
+        }
+      ],
+      "keywords": [
+        "re-embedding cost",
+        "knowledge base indexing cost",
+        "embedding refresh schedule",
+        "vector storage per chunk"
+      ],
+      "minutes": 4,
+      "topic": "AI cost"
+    }
+  }
+}
