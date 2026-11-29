@@ -226,6 +226,20 @@ export const guides: Guide[] = [
     keywords: ["seat vs usage pricing", "usage based billing model", "saas pricing breakeven", "per seat pricing math"],
     topic: "SaaS & tooling",
   },
+  {
+    slug: "failed-payment-recovery-cost",
+    title: "What a Failed Subscription Payment Really Costs",
+    h1: "A declined card is a retry window, not one lost invoice",
+    description:
+      "A failed charge is a recovery rate, a retry window and a support conversation, and each of them can be priced per month.",
+    summary:
+      "Failed card charges look small because a single decline is small. Priced as a monthly rate with a recovery percentage, the unrecovered remainder and the support time become a line item worth fixing.",
+    calculator: "Payment fee calculator",
+    updated: '2026-11-29',
+    minutes: 4,
+    keywords: ["failed payment cost", "involuntary churn rate", "dunning recovery cost", "subscription payment retry"],
+    topic: "Small-business finance",
+  },
 ];
 
 export const guideBySlug = (slug: string): Guide => {

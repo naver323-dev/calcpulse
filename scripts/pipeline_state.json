@@ -109,6 +109,16 @@
       "source_url": "https://docs.stripe.com/billing/subscriptions/usage-based",
       "model": "queue:cp-2026-11-28-01",
       "published_at": "2026-11-28T08:56:32+00:00"
+    },
+    {
+      "date": "2026-11-29",
+      "slug": "failed-payment-recovery-cost",
+      "title": "What a Failed Subscription Payment Really Costs",
+      "family": "Small-business finance",
+      "source": "Stripe documentation",
+      "source_url": "https://docs.stripe.com/billing/revenue-recovery",
+      "model": "queue:cp-2026-11-29-01",
+      "published_at": "2026-11-29T08:50:38+00:00"
     }
   ],
   "skips": [],
@@ -178,6 +188,12 @@
       "mode": "generate",
       "slug": "seat-vs-usage-pricing-breakeven",
       "model": "queue:cp-2026-11-28-01"
+    },
+    {
+      "date": "2026-11-29",
+      "mode": "generate",
+      "slug": "failed-payment-recovery-cost",
+      "model": "queue:cp-2026-11-29-01"
     }
   ]
 }
