@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { guideBySlug } from '../../data/guides';
+import OfferSlot from '../../components/OfferSlot.astro';
+import PaymentFeeCalculator from '../../components/PaymentFeeCalculator.astro';
+
+const guide = guideBySlug('chargeback-cost-per-dispute');
+
+const faq = [
+  {
+    q: "What does a chargeback cost a small business?",
+    a: "The sale that reverses, a dispute fee charged per case whether the case is won or lost, and the time to assemble evidence. On ten disputes a month at sixty dollars a sale, a fifteen dollar fee and half an hour of evidence each, the monthly bill is about six hundred ninety five dollars, or roughly seventy dollars per dispute.",
+  },
+  {
+    q: "Does winning a dispute return the fee?",
+    a: "No. The payment comes back when the case is won, but the fee is charged when the case is opened and stays on the account. That is why the fee line belongs in the fixed cost per dispute rather than inside the recovered amount, and why a case can be won and still cost money.",
+  },
+  {
+    q: "When should a store stop fighting a dispute?",
+    a: "When the order value multiplied by the win rate is smaller than the fee plus the evidence time. A half hour at a twenty five dollar loaded rate plus a fifteen dollar fee is about twenty eight dollars, so a twelve dollar order at a sixty percent win rate returns seven dollars and is not worth contesting except to protect the dispute rate.",
+  },
+  {
+    q: "At what dispute rate does a card network act?",
+    a: "The thresholds are set by the card networks and the acquiring bank and they change, so the reliable approach is to track your own rolling dispute rate against your transaction count and treat a move from half a percent to one percent as a warning rather than a rounding error.",
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: guide.h1,
+      description: guide.description,
+      datePublished: '2026-11-30',
+      dateModified: guide.updated,
+      inLanguage: 'en',
+      author: { '@type': 'Organization', name: 'CalcPulse Editorial Team' },
+      publisher: { '@type': 'Organization', name: 'CalcPulse' },
+      mainEntityOfPage: `https://calcpulse.pages.dev/guides/${guide.slug}/`,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={guide.title} description={guide.description} jsonLd={jsonLd} updated={guide.updated}>
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 py-12">
+    <nav class="text-sm text-ink-400" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-ink-600">Home</a> <span aria-hidden="true">/</span>
+      <a href="/guides/" class="hover:text-ink-600">Guides</a> <span aria-hidden="true">/</span>
+      Small-business finance
+    </nav>
+
+    <article class="mt-4">
+      <header class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-pulse-600">Small-business finance</p>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-ink-950 leading-tight">
+          A charged-back order takes the sale, a fee and an hour of evidence
+        </h1>
+        <p class="mt-4 text-lg text-ink-600 leading-relaxed">
+          A chargeback is easy to book as a refund, and that is the mistake. The payment reverses, a dispute fee lands whether or not the case is won, and the evidence pack costs someone an hour. Priced that way, a dispute rate that looks like a rounding error becomes a monthly line item with a break-even test attached.
+        </p>
+        <p class="mt-4 text-sm text-ink-400">
+          Reviewed 2026-11-30 · 4 min read · by CalcPulse Editorial Team · calculator runs in your browser
+        </p>
+      </header>
+
+      <div class="prose prose-ink mt-10 max-w-3xl">
+        <h2>What one dispute actually takes</h2>
+        <p>Start with a store that ships two thousand orders a month at sixty dollars, which is a hundred twenty thousand dollars of revenue. A dispute rate of half a percent is ten disputes a month. The sale that reverses is six hundred dollars, and that is the number most owners already see. The rest of the cost sits beside it and never appears in a refund report.</p>
+        <p>The dispute fee is charged per case and is not returned when the case is won, so ten disputes at a fifteen dollar fee is a hundred fifty dollars a month whatever the outcome. Ten disputes also means ten evidence packs: a delivery confirmation, a signed receipt, a screenshot of the order page and a written response. At half an hour each and a loaded cost of twenty five dollars an hour, that is a hundred twenty five dollars of work nobody bills.</p>
+
+        <h2>The win rate is the number that moves</h2>
+        <p>Of the ten disputes, only the answered ones have a chance of returning the money, and the share that comes back is the win rate. At a thirty percent win rate, three of six hundred dollars return, so four hundred twenty dollars of revenue is lost and the fee line is untouched.</p>
+        <p>Raise the win rate to sixty percent and the same ten disputes return three hundred sixty dollars instead of one hundred eighty. That is one hundred eighty dollars a month saved with no change in sales and no new customer, and it is bought with a template for evidence, a rule that every case is answered inside the response window, and one person who owns the queue.</p>
+      </div>
+
+      <PaymentFeeCalculator />
+
+      <div class="prose prose-ink mt-10 max-w-3xl">
+        <h2>Why the fee line is not the whole bill</h2>
+        <p>Card networks watch the dispute rate against the transaction count, and a merchant whose dispute volume stays excessive is placed in a monitoring programme that carries fines, a rolling reserve or a rate increase on all card volume. The thresholds belong to the network and the acquiring bank rather than to your processor, which is why the rate has to be watched on your own dashboard instead of waited for in an email.</p>
+        <p>The practical effect on a small store is that a ten-dispute habit stops being a line item and becomes a price change on every sale. A move from half a percent to one percent is worth a same-day look at the last month of orders, because the cost of finding the cause is small next to a reserve that applies to the whole merchant account.</p>
+
+        <h2>What a prevention step has to earn</h2>
+        <p>Add the three lines together on the ten-dispute base: six hundred dollars reversed, one hundred eighty recovered at a thirty percent win rate, one hundred fifty in fees and one hundred twenty five in evidence time. The monthly bill is six hundred ninety five dollars, or about seventy dollars per dispute, and the year is eight thousand three hundred forty.</p>
+        <p>That per-dispute figure is the break-even test for prevention. A clearer product page, a tracking email or a chat window that costs one hundred dollars a month has to remove one or two disputes a month to pay for itself, which is a modest claim and a reasonable one. A fraud tool quoted at eight hundred a month has to remove eleven disputes a month on this base, which is more than the store currently has.</p>
+
+        <h2>Where the arithmetic flips on low-ticket orders</h2>
+        <p>On a store with a twelve dollar average order, the fee alone exceeds the sale. Fighting that case costs a fifteen dollar fee plus about twelve dollars of evidence time, so the expected recovery at a sixty percent win rate is seven dollars against twenty seven dollars of cost. The rational policy is to accept the dispute, refund without argument and keep the evidence effort for the orders where it can pay.</p>
+        <p>The threshold is easy to state: fight when the order value multiplied by the historical win rate is larger than the fee plus the evidence time. On a twelve hundred dollar order at a sixty percent win rate that test returns seven hundred twenty dollars against twenty eight dollars of cost, which is not a close call. On a twelve dollar order it never clears, so the only reason to fight is protecting the dispute rate.</p>
+
+        <h2>The records that make the next case cheap</h2>
+        <p>The evidence pack is worth building once. A delivery confirmation with a timestamp, the order confirmation the customer received, the policy the customer accepted at checkout and a short written response cover most reason codes, and storing them together means the next case is answered in ten minutes rather than an hour.</p>
+        <p>Keep the win and loss record next to the pack. A reason code that loses every time tells you the process, not the case, is wrong, and a reason code that wins with one document tells you which document to automate. Neither answer is visible from the monthly total, which is why the disputes that lose are the ones worth reading.</p>
+
+        <h2>What to check this week</h2>
+        <ul>
+          <li>Count the dispute fee per case as a fixed cost, not as part of the reversed sale</li>
+          <li>Answer every case inside the response window, because an unanswered case is a lost case</li>
+          <li>Keep one reusable evidence pack for delivery, order confirmation and policy acceptance</li>
+          <li>Set a fighting threshold from the fee plus evidence time before the next dispute arrives</li>
+          <li>Review the rolling dispute rate monthly, because the card networks review it too</li>
+        </ul>
+      </div>
+
+      <section class="mt-12 max-w-3xl">
+        <h2 class="text-xl font-semibold text-ink-950">Questions this guide gets</h2>
+        <dl class="mt-4 divide-y divide-ink-200 border-y border-ink-200">
+          {
+            faq.map((item) => (
+              <div class="py-4">
+                <dt class="font-medium text-ink-950">{item.q}</dt>
+                <dd class="mt-1.5 text-sm leading-relaxed text-ink-600">{item.a}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <aside class="mt-12 max-w-3xl rounded-xl border border-ink-200 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink-400">Run the numbers</p>
+        <p class="mt-1 font-semibold text-ink-950">The Payment fee calculator is on this page</p>
+        <p class="mt-1 text-sm text-ink-600">
+          The same arithmetic drives the rest of the site. If this guide was the closest one to your
+          question, one of these is usually the next:
+        </p>
+        <ul class="mt-3 text-sm">
+        <li class="mt-2">
+          <a href="/guides/ai-api-cost-calculator/" class="font-medium text-ink-950 hover:text-pulse-700">LLM API cost calculator</a><span class="text-ink-600"> — What your LLM feature actually costs per month</span>
+        </li>
+        <li class="mt-2">
+          <a href="/guides/saas-break-even-calculator/" class="font-medium text-ink-950 hover:text-pulse-700">SaaS break-even and ROI calculator</a><span class="text-ink-600"> — When does this subscription actually pay for itself?</span>
+        </li>
+        </ul>
+      </aside>
+
+      <aside class="mt-6 max-w-3xl rounded-xl border border-ink-200 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink-400">Paid tools</p>
+        <a href="https://stackverdict-8jj.pages.dev" rel="noopener" class="mt-1 block font-semibold text-ink-950 hover:text-pulse-700">
+          StackVerdict reviews the tools you would be paying for →
+        </a>
+        <p class="mt-1 text-sm text-ink-600">
+          The sibling site writes long, hands-on reviews of paid software. Read one before you put a
+          subscription on the same spreadsheet as the numbers above.
+        </p>
+      </aside>
+
+      <section class="mt-10 max-w-3xl text-sm text-ink-500">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-400">Prompted by</h2>
+        <p class="mt-2">
+          <a href="https://docs.stripe.com/disputes" rel="noopener" class="underline decoration-ink-300 hover:text-ink-700">
+            Disputes: how a chargeback reverses a payment and debits the balance
+          </a>
+          (Stripe documentation, 0 points). The link is the discussion that
+          prompted this guide, not a source for its figures: every number on the page is an input you
+          set yourself.
+        </p>
+      </section>
+
+      <OfferSlot class="mt-4 max-w-3xl" />
+    </article>
+  </div>
+</BaseLayout>

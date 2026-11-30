@@ -240,6 +240,20 @@ export const guides: Guide[] = [
     keywords: ["failed payment cost", "involuntary churn rate", "dunning recovery cost", "subscription payment retry"],
     topic: "Small-business finance",
   },
+  {
+    slug: "chargeback-cost-per-dispute",
+    title: "What a Chargeback Costs Beyond the Refund",
+    h1: "A charged-back order takes the sale, a fee and an hour of evidence",
+    description:
+      "A dispute reverses the payment, adds a fee and asks for evidence, and the win rate decides whether any of it comes back.",
+    summary:
+      "Chargebacks get booked as refunds, which undercounts them. The fee stays whatever the outcome, the evidence pack costs someone an hour, and the win rate decides how much of the sale returns.",
+    calculator: "Payment fee calculator",
+    updated: '2026-11-30',
+    minutes: 4,
+    keywords: ["chargeback cost", "dispute fee break even", "card dispute win rate", "chargeback prevention budget"],
+    topic: "Small-business finance",
+  },
 ];
 
 export const guideBySlug = (slug: string): Guide => {
