@@ -254,6 +254,20 @@ export const guides: Guide[] = [
     keywords: ["chargeback cost", "dispute fee break even", "card dispute win rate", "chargeback prevention budget"],
     topic: "Small-business finance",
   },
+  {
+    slug: "reembedding-knowledge-base-cost",
+    title: "What Re-Embedding a Knowledge Base Costs",
+    h1: "The token bill is small; the pipeline around it is not",
+    description:
+      "Embedding a corpus again is cheap per token and expensive per decision, and the refresh schedule is what decides which cost dominates.",
+    summary:
+      "A full re-embedding pass over a modest corpus costs a few dollars of tokens. The bill that matters is the pipeline, the retrieval check and the decision of how often to run it.",
+    calculator: "LLM API cost calculator",
+    updated: '2026-12-02',
+    minutes: 4,
+    keywords: ["re-embedding cost", "knowledge base indexing cost", "embedding refresh schedule", "vector storage per chunk"],
+    topic: "AI cost",
+  },
 ];
 
 export const guideBySlug = (slug: string): Guide => {
