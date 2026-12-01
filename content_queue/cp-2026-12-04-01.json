@@ -1,0 +1,107 @@
+{
+  "schema": "content-queue/1",
+  "id": "cp-2026-12-04-01",
+  "created_at": "2026-12-01T22:55:00+09:00",
+  "batch": "20261201-2200",
+  "publish_after": "2026-12-04",
+  "expires_at": null,
+  "review": {
+    "gemini": "pending: no model pass in this run; processor documentation read directly",
+    "grok": "pending: checkpoint review unavailable in this run",
+    "pickle": "docs.stripe.com/refunds (fees from the original transaction are not returned; refunds draw on the available balance; a pending refund fails after 45 days) and stripe.com/pricing (2.9% + 30c domestic) read on 2026-12-01; arithmetic re-checked by hand: 45 x 0.029 = 1.305 + 0.30 = 1.605; 200 x 1.605 = 321; 1.605/45 = 3.57%"
+  },
+  "payload": {
+    "topic": {
+      "family": "Small-business finance",
+      "source": "Stripe documentation",
+      "source_title": "Refund and cancel payments: processing fees from the original transaction are not returned",
+      "source_url": "https://docs.stripe.com/refunds",
+      "points": 0
+    },
+    "draft": {
+      "slug": "refund-fee-leak-per-order",
+      "title": "What a Refund Really Costs a Small Store",
+      "h1": "The sale comes back, the processing fee does not",
+      "description": "A refund returns the money but not the fee the processor already kept, so every return carries a fixed loss that a return policy has to price.",
+      "summary": "On a 45 dollar order at 2.9 percent plus 30 cents, a refund leaves about 1.61 dollars with the processor. At 200 refunds a month that is 322 dollars, or almost 4,000 dollars a year of money nobody invoices.",
+      "lede": "A refund feels like an undo. It is not: the money goes back to the customer, the sale disappears from the revenue report, and the processing fee that was charged on the original transaction stays where it was. A return policy that prices only shipping and restocking misses the one cost that arrives on every single refund, whatever the reason.",
+      "sections": [
+        {
+          "heading": "Why the fee stays with the processor",
+          "paragraphs": [
+            "Card processing is billed per successful transaction, at a published rate of 2.9 percent plus 30 cents on a domestic card, and the fee buys the authorisation, the clearing and the settlement that all happened before the customer asked for a refund. Refunding the payment reverses the money movement, not the work, so the fee is not returned. That is stated plainly in the processor documentation rather than buried in a footnote.",
+            "The practical consequence is that a refund costs the store the processing fee on the original charge, not a percentage of the amount refunded. A full refund of a 45 dollar order leaves 1.61 dollars behind. A refund of 10 dollars on that same order also leaves 1.61 dollars behind, which is the sentence most return policies fail to reflect and the reason the partial refund deserves its own line in this budget."
+          ]
+        },
+        {
+          "heading": "What one refund costs on a forty five dollar order",
+          "paragraphs": [
+            "At 2.9 percent plus 30 cents, a 45 dollar charge costs 1.305 dollars in percentage and 0.30 dollars in the fixed part, for 1.605 dollars, which rounds to 1.61 dollars kept by the processor when the sale is refunded. Set that against the order margin. A store running a 35 percent gross margin on 45 dollars has 15.75 dollars to work with, so the fee alone is ten percent of the profit on the sale, before the return shipping and the repacking.",
+            "Small orders are worse because the fixed 30 cents does not shrink with the price. A 12 dollar order pays 0.648 dollars in fees, which is 5.4 percent of the sale when it stays and 5.4 percent of the sale when it is refunded. A store selling accessories under 15 dollars is paying a fee that is close to the packaging cost on every return, and that is the segment where a generous no-questions return policy quietly becomes a subscription to the processor."
+          ]
+        },
+        {
+          "heading": "How a return rate becomes a monthly bill",
+          "paragraphs": [
+            "The fee per refund is small, and the volume is what makes it a budget line. A store doing 2,500 orders a month at 45 dollars with an 8 percent return rate sees 200 refunds, and each one leaves 1.61 dollars behind, which is 322 dollars a month or 3,864 dollars a year. That is a part-time hire, a set of product photos, or the difference between a 32 percent and a 35 percent margin for the year.",
+            "The number moves with both volume and price, and it moves in a way that punishes a cheap catalogue. Doubling the return rate doubles the bill. Halving the average order value keeps the fee per refund almost fixed while halving the revenue that pays for it, so a store that shifts its mix toward low-priced items should expect the refund fee to grow as a share of revenue even if its return rate holds steady."
+          ]
+        },
+        {
+          "heading": "The partial refund is the expensive case",
+          "paragraphs": [
+            "A partial refund is the case where the fee becomes disproportionate. Refunding 10 dollars of a 45 dollar charge leaves the whole 1.61 dollars with the processor, which is 16 percent of the money that went back to the customer. A goodwill discount of 10 dollars on a damaged box therefore costs 11.61 dollars, and a store that offers that gesture fifty times a month is spending 580 dollars on a policy it thinks of as 500 dollars.",
+            "The alternative worth pricing is the exchange and the store credit. A replacement shipment keeps the original charge and the original fee intact, and a credit keeps the money in the business, so the fee is only paid once. Neither is free: a replacement carries shipping and a credit carries the cost of the eventual redemption, but both avoid paying twice for one sale, which is what a refund after a partial goodwill gesture does."
+          ]
+        },
+        {
+          "heading": "What a returns policy should price",
+          "paragraphs": [
+            "A free-returns promise is a marketing decision with a known price per order: the fee, the return shipping, the inspection and the probability the item cannot be resold. The fee is the smallest and the most predictable of those, which makes it the easiest to put in a policy. A 3.6 percent restocking fee on a 45 dollar order recovers exactly the fee on that order, and stating that reason publicly is more defensible than an unexplained percentage.",
+            "The cash-flow wrinkle is worth knowing before the policy is written. Refunds come out of the available balance rather than the pending one, and a refund issued before the payout settles can sit pending until the balance covers it. If it still does not after 45 days the refund fails and the store has to pay the customer another way, which turns a routine return into a manual bank transfer and a support conversation."
+          ]
+        },
+        {
+          "heading": "What to measure before promising free returns",
+          "paragraphs": [
+            "Pull three numbers from the last 90 days: the refund count, the average order value of refunded orders, and the share of refunds that were partial. Multiply the refund count by the per-order fee to get the money already spent, and multiply the partial count by the same fee to see how much of that spending bought nothing but goodwill. Those two figures are the budget a return policy has to beat.",
+            "Then compare them with the reasons. If most returns are fit or expectation problems, the cheaper fix is the product page rather than the policy. If most are late deliveries, the fee is a symptom. The refund fee is a fixed cost of selling by card, and a store that knows its number can decide deliberately whether to absorb it, price it, or spend the same money on the photos and sizing information that prevent the return."
+          ]
+        }
+      ],
+      "checklist": [
+        "Multiply last quarter's refund count by the fee on an average order to see what returns already cost",
+        "Count the partial refunds separately, since each one wastes the whole fee",
+        "Price exchanges and store credit against refunds before the policy is published",
+        "Decide whether a restocking fee recovers the fee, and say why in the policy",
+        "Leave room in the balance for refunds issued before payouts settle"
+      ],
+      "faq": [
+        {
+          "q": "Does a refund return the processing fee?",
+          "a": "No. The processor keeps the fee from the original transaction, and the documentation says so directly. On a 45 dollar domestic card payment at 2.9 percent plus 30 cents, about 1.61 dollars stays with the processor whether the sale is refunded in full, refunded in part, or kept."
+        },
+        {
+          "q": "How much do refunds cost a small store each year?",
+          "a": "Multiply the monthly refund count by the fee on an average order. At 200 refunds a month on 45 dollar orders, the fee alone is about 322 dollars a month, or 3,864 dollars a year. Return shipping, inspection and unsellable stock are added on top of that figure rather than included in it."
+        },
+        {
+          "q": "Why is a partial refund more expensive than a full one?",
+          "a": "Because the fee does not scale with the amount refunded. Refunding 10 dollars of a 45 dollar charge still leaves the full 1.61 dollars with the processor, which is 16 percent of the refunded amount, where a full refund pays the same fee against a much larger number. A goodwill discount is therefore a fee plus the discount."
+        },
+        {
+          "q": "Can a refund fail after it is issued?",
+          "a": "Yes, when the available balance cannot cover it. Card refunds sit pending until the balance is sufficient, and if it still is not after 45 days the refund fails and the store has to refund the customer another way. Keeping a reserve for returns avoids turning a routine refund into a manual transfer."
+        }
+      ],
+      "keywords": [
+        "refund processing fee",
+        "cost of returns",
+        "partial refund cost",
+        "card fee not refunded"
+      ],
+      "minutes": 6,
+      "topic": "Small-business finance"
+    }
+  }
+}
