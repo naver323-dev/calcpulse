@@ -268,6 +268,20 @@ export const guides: Guide[] = [
     keywords: ["re-embedding cost", "knowledge base indexing cost", "embedding refresh schedule", "vector storage per chunk"],
     topic: "AI cost",
   },
+  {
+    slug: "ocr-cost-per-thousand-pages",
+    title: "What a Thousand Scanned Pages Cost to Read",
+    h1: "The per-page price is small; the re-reads decide the bill",
+    description:
+      "Document text detection prices a scanned page in fractions of a cent, and the retries, second passes and human corrections around it set the real cost.",
+    summary:
+      "At 1.5 cents a page after the free monthly allowance, a thousand scanned pages cost a dollar fifty. The bill that matters adds the second read for pages that failed and the review minutes for pages nobody trusts.",
+    calculator: "LLM API cost calculator",
+    updated: '2026-12-03',
+    minutes: 5,
+    keywords: ["ocr cost per page", "document text detection pricing", "invoice extraction cost", "scanned document budget"],
+    topic: "AI cost",
+  },
 ];
 
 export const guideBySlug = (slug: string): Guide => {

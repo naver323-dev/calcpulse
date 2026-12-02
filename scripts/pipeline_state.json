@@ -139,6 +139,16 @@
       "source_url": "https://platform.openai.com/docs/guides/embeddings",
       "model": "queue:cp-2026-12-01-01",
       "published_at": "2026-12-01T17:27:56+00:00"
+    },
+    {
+      "date": "2026-12-03",
+      "slug": "ocr-cost-per-thousand-pages",
+      "title": "What a Thousand Scanned Pages Cost to Read",
+      "family": "AI cost",
+      "source": "Google Cloud documentation",
+      "source_url": "https://cloud.google.com/vision/pricing",
+      "model": "queue:cp-2026-12-02-01",
+      "published_at": "2026-12-02T22:47:52+00:00"
     }
   ],
   "skips": [],
@@ -226,6 +236,12 @@
       "mode": "generate",
       "slug": "reembedding-knowledge-base-cost",
       "model": "queue:cp-2026-12-01-01"
+    },
+    {
+      "date": "2026-12-03",
+      "mode": "generate",
+      "slug": "ocr-cost-per-thousand-pages",
+      "model": "queue:cp-2026-12-02-01"
     }
   ]
 }

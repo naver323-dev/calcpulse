@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { guideBySlug } from '../../data/guides';
+import OfferSlot from '../../components/OfferSlot.astro';
+import LlmApiCostCalculator from '../../components/LlmApiCostCalculator.astro';
+
+const guide = guideBySlug('ocr-cost-per-thousand-pages');
+
+const faq = [
+  {
+    q: "How much does it cost to read a thousand scanned pages?",
+    a: "About 1.50 dollars of document text detection after the first thousand free pages each month, and less in the millions of pages with volume pricing. That is the smallest line in a real pipeline. Field extraction, retries and human review usually add three to ten times that amount, so a per-page quote is a starting point rather than the budget.",
+  },
+  {
+    q: "Why does a multipage PDF cost more than one page?",
+    a: "Because the per-page unit is the image, and a PDF is broken into one image per page before it is read. A 40-page contract is forty billable units. That is why counting files understates a backlog, and why an inbox processing 300 attachments a month can be reading several thousand pages and paying for all of them.",
+  },
+  {
+    q: "Does a page read twice get charged twice?",
+    a: "Yes. Each request is billed, so a retry after a rotation fix, a resolution change or a switch to a second engine is another billed page. A fifteen percent re-read rate adds fifteen percent to the reading bill, which is affordable, and to the pipeline time, which is usually the part that hurts a daily deadline.",
+  },
+  {
+    q: "When is it cheaper to self-host an OCR model?",
+    a: "Above roughly a million clean printed pages a year, when the server cost stops growing with the page count. It is rarely cheaper for photographed, faded or handwritten pages, because those need the engineering attention that a managed reader includes in its rate. Test on 200 pages from the real inbox before committing.",
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: guide.h1,
+      description: guide.description,
+      datePublished: '2026-12-03',
+      dateModified: guide.updated,
+      inLanguage: 'en',
+      author: { '@type': 'Organization', name: 'CalcPulse Editorial Team' },
+      publisher: { '@type': 'Organization', name: 'CalcPulse' },
+      mainEntityOfPage: `https://calcpulse.pages.dev/guides/${guide.slug}/`,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={guide.title} description={guide.description} jsonLd={jsonLd} updated={guide.updated}>
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 py-12">
+    <nav class="text-sm text-ink-400" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-ink-600">Home</a> <span aria-hidden="true">/</span>
+      <a href="/guides/" class="hover:text-ink-600">Guides</a> <span aria-hidden="true">/</span>
+      AI cost
+    </nav>
+
+    <article class="mt-4">
+      <header class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-pulse-600">AI cost</p>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-ink-950 leading-tight">
+          The per-page price is small; the re-reads decide the bill
+        </h1>
+        <p class="mt-4 text-lg text-ink-600 leading-relaxed">
+          Reading a page is the cheapest part of putting a document into a system. The meter runs at a fraction of a cent per page, and almost every dollar in the monthly bill comes from the pages that had to be read twice and the ones a person had to check. Pricing an invoice inbox or a records backlog means pricing both halves.
+        </p>
+        <p class="mt-4 text-sm text-ink-400">
+          Reviewed 2026-12-03 · 5 min read · by CalcPulse Editorial Team · calculator runs in your browser
+        </p>
+      </header>
+
+      <div class="prose prose-ink mt-10 max-w-3xl">
+        <h2>What one thousand pages actually cost</h2>
+        <p>Document text detection is billed per unit, and one unit is one image, so a multipage PDF is charged page by page rather than as a file. The published rate is 1.50 dollars per thousand pages after the first thousand free units each month, and the price falls to 0.60 dollars per thousand once usage passes five million units in a month. A thousand pages therefore cost zero in the first month of a small pilot and 1.50 dollars once the free allowance is used, which is a useful number to keep in mind before anyone builds a budget on it.</p>
+        <p>Scale changes the arithmetic, not the shape. Twelve thousand pages a month is eleven thousand billed pages at 0.0015 dollars, or 16.50 dollars. Sixty thousand pages is 88.50 dollars. A million pages a month is about 1,500 dollars at the same rate, and a business that gets there should be talking to the vendor about a committed-use discount or about self-hosting an open model, because the per-page rate is no longer a rounding error in the finance review.</p>
+
+        <h2>Where the second pass doubles the bill</h2>
+        <p>The first place the bill grows is the page that has to be read again. A scan at low resolution, a photo taken at an angle, a receipt printed on thermal paper that has faded, or a page with handwriting in the margin will come back with text that a downstream script rejects. Teams handle that by retrying with a deskew step, a higher resolution crop, or a second engine, and each retry is another billed page. A fifteen percent re-read rate on twelve thousand pages adds 1,800 billed pages, which is small in dollars and large in pipeline time.</p>
+        <p>The second place is feature stacking. Every feature applied to a page is billed separately, so a pipeline that runs document text detection and also label detection on the same image pays for two units per page. A page that is classified, read and checked for explicit content can be billed three times before anything is stored. Blank pages count as pages too, which matters for duplex scans where the back of every sheet is empty.</p>
+      </div>
+
+      <LlmApiCostCalculator />
+
+      <div class="prose prose-ink mt-10 max-w-3xl">
+        <h2>The part that is not priced per page</h2>
+        <p>Text on a page is not the same as data in a system. The usual pipeline reads a page, then sends the text to a language model with a schema and asks for fields such as vendor, date, total and tax. That call is priced per token, and it is often larger than the page read. Assume 900 input tokens and 250 output tokens per page: twelve thousand pages is 10.8 million input tokens and 3 million output tokens, which at 0.30 dollars and 1.20 dollars per million comes to 3.24 dollars and 3.60 dollars. The extraction call costs more than twice the page read.</p>
+        <p>The third cost is the person. No document pipeline is reviewed at zero percent, because a wrong total in an accounts payable system costs more than the review it avoided. A 0.4 percent exception rate on twelve thousand pages is 48 pages, and at 90 seconds of attention each that is 72 minutes, or 30 dollars at a 25 dollar loaded hourly rate. That one line is nearly twice the entire page-reading meter, and it is the line most pilots forget to put in the estimate.</p>
+
+        <h2>A worked monthly bill for an invoice inbox</h2>
+        <p>Put the three lines together for an inbox that receives 12,000 pages a month: 16.50 dollars of page reads, 6.84 dollars of field extraction, 30 dollars of human review, and a few dollars for storing the images. The total is about 55 dollars, or roughly 0.0046 dollars per page. The meter that the pricing page advertises is thirty percent of that number, and the review is more than half of it.</p>
+        <p>Now change one assumption. If the re-read rate is fifteen percent and the review rate is three percent, the same volume reads 13,800 pages, extracts from 13,800, and reviews 360 of them, which is 225 dollars of attention against 20 dollars of reading. The lesson is not that the page price is irrelevant; it is that the review rate is the variable worth attacking with better capture, a validation rule on totals and a vendor allowlist before anyone negotiates a per-page discount.</p>
+
+        <h2>When to leave the meter behind</h2>
+        <p>Two routes make sense once the volume is steady. The first is a committed-use agreement: the vendor publishes one-year and three-year savings plans that cut the per-page price by ten to twenty percent, and a business that knows its monthly page count within ten percent can lock that in without changing code. The second is an open-source reader for the clean, printed pages, which costs nothing per page and everything in operational attention.</p>
+        <p>Self-hosting an open reader pays above roughly a million pages a year if the pages are clean and the fields are simple, because the server cost stops scaling with page count while the engineering attention does not. It stops paying when the documents are photographed, hand-annotated or multilingual, because that is where a managed reader earns its rate. The honest test is a sample of 200 pages from the real inbox, not a benchmark page from the vendor site.</p>
+
+        <h2>What to measure before quoting a per-page price</h2>
+        <p>Count pages, not files. A 40-page contract stored as one PDF is forty billed units, and an inbox that looks like 300 files a month can easily be 4,000 pages. Count the blank sides of duplex scans too, because they are billed and they contain nothing. Deduplicate first, since the same invoice forwarded three times is three reads.</p>
+        <p>Then measure correction. Take 200 pages from the real inbox, read them, and count how many fields a person changed by hand. That percentage, multiplied by the monthly page count and by the minutes per correction, is the largest line in the budget and the one that a vendor will never quote. A pilot that reports only the per-page price has reported the smallest part of the cost.</p>
+
+        <h2>What to check this week</h2>
+        <ul>
+          <li>Count the pages in a month, not the files, and include the blank backs of duplex scans</li>
+          <li>Price a second read for the share of pages your inbox actually fails on</li>
+          <li>Add the field extraction call, which typically costs more than the page read</li>
+          <li>Estimate the review minutes at your real exception rate before promising a per-page price</li>
+          <li>Compare a committed-use discount and an open reader on the same sample of 200 pages</li>
+        </ul>
+      </div>
+
+      <section class="mt-12 max-w-3xl">
+        <h2 class="text-xl font-semibold text-ink-950">Questions this guide gets</h2>
+        <dl class="mt-4 divide-y divide-ink-200 border-y border-ink-200">
+          {
+            faq.map((item) => (
+              <div class="py-4">
+                <dt class="font-medium text-ink-950">{item.q}</dt>
+                <dd class="mt-1.5 text-sm leading-relaxed text-ink-600">{item.a}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <aside class="mt-12 max-w-3xl rounded-xl border border-ink-200 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink-400">Run the numbers</p>
+        <p class="mt-1 font-semibold text-ink-950">The LLM API cost calculator is on this page</p>
+        <p class="mt-1 text-sm text-ink-600">
+          The same arithmetic drives the rest of the site. If this guide was the closest one to your
+          question, one of these is usually the next:
+        </p>
+        <ul class="mt-3 text-sm">
+        <li class="mt-2">
+          <a href="/guides/saas-break-even-calculator/" class="font-medium text-ink-950 hover:text-pulse-700">SaaS break-even and ROI calculator</a><span class="text-ink-600"> — When does this subscription actually pay for itself?</span>
+        </li>
+        <li class="mt-2">
+          <a href="/guides/payment-fee-calculator/" class="font-medium text-ink-950 hover:text-pulse-700">Payment fee calculator</a><span class="text-ink-600"> — What your payment processor keeps every month</span>
+        </li>
+        </ul>
+      </aside>
+
+      <aside class="mt-6 max-w-3xl rounded-xl border border-ink-200 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink-400">Paid tools</p>
+        <a href="https://stackverdict-8jj.pages.dev" rel="noopener" class="mt-1 block font-semibold text-ink-950 hover:text-pulse-700">
+          StackVerdict reviews the tools you would be paying for →
+        </a>
+        <p class="mt-1 text-sm text-ink-600">
+          The sibling site writes long, hands-on reviews of paid software. Read one before you put a
+          subscription on the same spreadsheet as the numbers above.
+        </p>
+      </aside>
+
+      <section class="mt-10 max-w-3xl text-sm text-ink-500">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-400">Prompted by</h2>
+        <p class="mt-2">
+          <a href="https://cloud.google.com/vision/pricing" rel="noopener" class="underline decoration-ink-300 hover:text-ink-700">
+            Vision API pricing: billed per image, a PDF page counts as one image
+          </a>
+          (Google Cloud documentation, 0 points). The link is the discussion that
+          prompted this guide, not a source for its figures: every number on the page is an input you
+          set yourself.
+        </p>
+      </section>
+
+      <OfferSlot class="mt-4 max-w-3xl" />
+    </article>
+  </div>
+</BaseLayout>
