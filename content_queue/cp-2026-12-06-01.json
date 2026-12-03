@@ -1,0 +1,101 @@
+{
+  "schema": "content-queue/1",
+  "id": "cp-2026-12-06-01",
+  "created_at": "2026-12-03T22:20:00+09:00",
+  "batch": "20261203-2200",
+  "publish_after": "2026-12-06",
+  "expires_at": null,
+  "review": {
+    "gemini": "pending: no model pass in this run; Apple's program page read directly on 2026-12-03",
+    "grok": "pending: checkpoint review unavailable in this run",
+    "pickle": "developer.apple.com/app-store/small-business-program read in this run (15 percent under one million dollars of proceeds, standard 30 percent, EU alternative terms 10 percent after the first subscription year, fifteen-day adjustment); arithmetic re-checked by hand (119,880 gross, 83,916 at 30 percent, 101,898 at 15 percent, 107,892 at 10 percent)"
+  },
+  "payload": {
+    "topic": {
+      "family": "Small-business finance",
+      "source": "Apple Developer, App Store Small Business Program",
+      "source_title": "Reduced 15 percent commission for developers under one million dollars of proceeds, and 10 percent on some EU subscriptions",
+      "source_url": "https://developer.apple.com/app-store/small-business-program/",
+      "points": 0
+    },
+    "draft": {
+      "slug": "app-store-commission-per-subscription",
+      "title": "What the App Store Takes From a Subscription",
+      "h1": "Thirty percent, fifteen, or ten: the store's cut sets your price",
+      "description": "Apple keeps 30 percent of an app sale, 15 percent under its small business program, and 10 percent on some EU subscriptions, so the same price pays three bills.",
+      "summary": "On a 9.99 dollar monthly subscription, the gap between a 30 and a 15 percent commission is about 18 dollars a subscriber a year, which is often the whole margin.",
+      "lede": "The commission a store charges is a pricing decision wearing a platform fee. Apple's standard rate takes 30 percent of a paid app and an in-app purchase, its small business program takes 15, and some subscriptions in the EU take 10 after the first year. On the same 9.99 dollar plan those rates leave three different amounts in the bank, and the gap is often the entire margin.",
+      "sections": [
+        {
+          "heading": "The three rates and who qualifies",
+          "paragraphs": [
+            "The standard commission on paid apps and in-app purchases is 30 percent. The small business program reduces it to 15 for developers who earned no more than one million dollars in proceeds in the prior calendar year and stay under that line in the current one, counting every associated developer account that shares ownership or control. New developers qualify from the start, and enrollment means accepting the paid apps agreement and listing any associated accounts.",
+            "A third rate exists for developers on the alternative terms in the EU, where Apple offers 10 percent on subscriptions after their first year for small business participants. The rate is not available everywhere and not to every app, so it belongs in a European pricing model as a scenario rather than a base case. The program also adjusts proceeds fifteen days after the end of the fiscal month in which enrollment is approved, which matters for the first payout rather than the first sale."
+          ]
+        },
+        {
+          "heading": "The same subscription at three rates",
+          "paragraphs": [
+            "Take a 9.99 dollar monthly subscription with a thousand subscribers. Gross revenue is 119,880 dollars a year. At 30 percent the store keeps 35,964 and the developer keeps 83,916; at 15 percent the store keeps 17,982 and the developer keeps 101,898; at 10 percent the developer keeps 107,892. The spread between the first two rows is 17,982 dollars a year, which is about 1.5 months of gross revenue.",
+            "Per subscriber the numbers are easier to hold in the head. Thirty percent takes 35.96 dollars a year from a 9.99 dollar plan, fifteen percent takes 17.98, and ten percent takes 11.99. Those are not rounding differences around a fee; they decide whether the plan can afford a support agent, a server and a paid acquisition cost of eight dollars a customer.",
+            "An annual plan moves the same arithmetic to a larger number. A 99.99 dollar yearly subscription with a thousand buyers is 99,990 dollars of gross revenue, which leaves 84,991 dollars at 15 percent and 69,993 at 30 percent. The 14,998 dollar gap is the annual version of the monthly gap, and it is the reason a developer who qualifies for the program should enroll before the first renewal cycle rather than after it."
+          ]
+        },
+        {
+          "heading": "The threshold is a cliff, not a slope",
+          "paragraphs": [
+            "The one million dollar line is measured on proceeds, which are sales net of Apple's commission and certain taxes and adjustments, across all associated accounts. A developer who crosses it during the year drops to the standard rate on future sales, and a developer whose proceeds fall below it in a later year can re-qualify the year after. The rule is written as a threshold rather than a taper, so a good quarter can raise the commission on the next one.",
+            "That creates a planning question rather than an accounting one. A business near the line should model the year at both rates, and it should count app transfers, because proceeds follow the app and attach to every account that initiates or accepts a transfer. For most small teams the line is far away and the answer is simply to enroll, but a studio running several apps under one owner needs the combined figure before it assumes 15 percent."
+          ]
+        },
+        {
+          "heading": "What the commission already pays for",
+          "paragraphs": [
+            "The commission is not only a toll. It includes payment processing, store billing, handling of refunds and chargebacks, tax collection in the markets the store sells in, and the distribution that puts the app in front of a buyer. A developer who sells the same subscription on a web page pays a processor roughly 3 percent, and then owns the refunds, the tax registration and the dispute handling that the store absorbed.",
+            "That comparison is the one to make before moving a checkout off the store. Saving 27 points of commission sounds decisive until the web path adds a payment provider, a subscription billing tool, tax software and the staff time to run them, plus the conversion lost when a buyer has to leave the app to pay. For a small team the store's 15 percent is often cheaper than the stack that replaces it, and for a large one the arithmetic reverses."
+          ]
+        },
+        {
+          "heading": "What to do before the next renewal",
+          "paragraphs": [
+            "Enroll in the small business program before launch, not after the first payout. Eligibility is set by the prior year for existing developers, but a new developer qualifies at once, and the adjusted proceeds begin fifteen days after the fiscal month of approval. An app that launches without enrollment spends its first weeks at 30 percent and cannot reclaim the difference retroactively for that period.",
+            "Then price the plan against the rate that actually applies. A 9.99 dollar subscription at 15 percent nets 8.49 a month, and at 30 percent it nets 6.99, so a team that set the price under the standard rate has 1.50 a month less room for support and hosting than it planned. The same arithmetic applies to annual plans and to any introductory offer, because the commission follows what the buyer pays rather than the list price."
+          ]
+        }
+      ],
+      "checklist": [
+        "Enroll in the small business program before the first paid sale, not after it",
+        "Model the year at 30 and at 15 percent if proceeds are anywhere near one million dollars",
+        "Add associated developer accounts and app transfers to the proceeds total",
+        "Price the subscription from the net amount after commission, not from the list price",
+        "Compare a web checkout with the full cost of processor, billing tool and tax handling"
+      ],
+      "faq": [
+        {
+          "q": "Who qualifies for the 15 percent commission?",
+          "a": "Developers who earned no more than one million dollars in proceeds in the prior calendar year and stay under that line in the current year, counting all associated developer accounts. New developers qualify immediately. Enrollment requires being the account holder, accepting the paid apps agreement and listing associated accounts. Proceeds are sales net of commission and certain taxes."
+        },
+        {
+          "q": "What happens when a developer crosses one million dollars?",
+          "a": "The standard 30 percent rate applies to future sales in that year. The program is a threshold rather than a taper, so crossing it mid-year changes the rate on the next sale rather than reducing it gradually. A developer whose proceeds fall below the line in a later year can re-qualify for 15 percent the year after that."
+        },
+        {
+          "q": "Is 10 percent available to everyone in the EU?",
+          "a": "No. The 10 percent rate applies to developers on the alternative terms in the EU who are in the small business program, and only to subscriptions after their first year. It is a further reduction on top of the 15 percent rate, not a replacement for the program, so an app has to qualify for the program first and then price the European subscription as a separate scenario."
+        },
+        {
+          "q": "Does the commission include payment processing?",
+          "a": "Yes, the commission covers payment processing, store billing, refunds and chargebacks, and tax collection in the markets the store sells in. That is why the comparison with a web checkout is not 30 percent against 3 percent: the web path adds a subscription billing tool, tax handling and dispute work, and it usually converts worse because the buyer has to leave the app to pay."
+        }
+      ],
+      "keywords": [
+        "app store commission",
+        "apple small business program",
+        "subscription app margin",
+        "in app purchase fees"
+      ],
+      "minutes": 7,
+      "topic": "Small-business finance"
+    }
+  }
+}

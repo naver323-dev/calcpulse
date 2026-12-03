@@ -1,0 +1,101 @@
+{
+  "schema": "content-queue/1",
+  "id": "cp-2026-12-07-01",
+  "created_at": "2026-12-03T22:20:00+09:00",
+  "batch": "20261203-2200",
+  "publish_after": "2026-12-07",
+  "expires_at": null,
+  "review": {
+    "gemini": "pending: no model pass in this run; figma.com/pricing read directly on 2026-12-03",
+    "grok": "pending: checkpoint review unavailable in this run",
+    "pickle": "figma.com/pricing read in this run (Professional 16 full, 12 dev, 3 collab; Organization 55, 25, 5 billed annually; Enterprise 90, 35, 5; AI credits 3,000 full professional, 500 other seats, free 150 a day up to 500 a month); arithmetic re-checked by hand (112 vs 65 vs 47 a month; 1,344 vs 780 a year)"
+  },
+  "payload": {
+    "topic": {
+      "family": "SaaS & tooling",
+      "source": "Figma pricing",
+      "source_title": "Three seat types at 16, 12 and 3 dollars a month on the professional plan",
+      "source_url": "https://www.figma.com/pricing/",
+      "points": 0
+    },
+    "draft": {
+      "slug": "design-team-seat-mix-cost",
+      "title": "What a Design Team Costs When Two People Design",
+      "h1": "Seat types decide the bill before the plan does",
+      "description": "Figma charges 16 dollars for a full seat, 12 for a developer and 3 for a collaborator, so a seven-person team can pay for two designers.",
+      "summary": "Two full seats, two developer seats and three collaborators cost 65 dollars a month, while seven full seats cost 112, and the difference is a permission decision rather than a feature one.",
+      "lede": "Design tools are priced per seat, and most teams buy the wrong kind of seat rather than too many. Figma sells three, one for people who design, one for people who inspect and hand off, and one for people who comment. On a seven-person team the mix can nearly halve the bill without removing anyone's access.",
+      "sections": [
+        {
+          "heading": "A seat is a permission, not a person",
+          "paragraphs": [
+            "A full seat opens every Figma product, including the design canvas, the prototyping tools, Dev Mode, FigJam, Slides and Sites. A developer seat opens Dev Mode, FigJam, Slides, Buzz and Specs, and gives view and comment access inside design files. A collaborator seat opens FigJam, Slides, Buzz and Specs with basic inspection of Dev Mode, which is enough to read a file and comment on it without editing it.",
+            "The distinction matters because the price follows the permission rather than the headcount. On the professional plan the three seats are 16, 12 and 3 dollars a month, so one full seat costs more than five collaborators. A team that buys a full seat for every person who opens a file is buying editing rights for people who only ever read, which is the most common way a design bill doubles."
+          ]
+        },
+        {
+          "heading": "The same team at three seat mixes",
+          "paragraphs": [
+            "Take seven people: two designers, two developers and three people in marketing and product who review work. Buying full seats for everyone costs 112 dollars a month and 1,344 a year. Two full, two developer and three collaborator seats cost 65 dollars a month and 780 a year, a saving of 564 dollars a year with the same number of people inside the file.",
+            "The mix can go further, and at some point it goes too far. Two full seats and five collaborators cost 47 dollars a month, less than half the all-full bill, but the developers lose Dev Mode and start asking a designer for measurements. The right mix is the cheapest one where nobody's daily work depends on a permission they do not have, and that is usually one full seat per designer plus a developer seat for each engineer who reads files."
+          ]
+        },
+        {
+          "heading": "Organization pricing changes who signs",
+          "paragraphs": [
+            "The organization plan lists 55 dollars for a full seat, 25 for a developer and 5 for a collaborator, billed annually, against 16, 12 and 3 on the professional plan. The same seven-person mix that costs 780 dollars a year professionally costs about 2,100 dollars on the organization plan, and what the extra buys is administration, shared libraries and centralised controls rather than more design capability.",
+            "That step is worth taking for a reason other than seats: publishing resources across teams, shared fonts, and the admin tools that keep an organisation from having forty versions of the same component. A team that does not need those is paying almost three times the price for a logo in the corner. The decision belongs with whoever owns the design system, not with whoever owns the credit card."
+          ]
+        },
+        {
+          "heading": "Where the seat model leaks",
+          "paragraphs": [
+            "Viewers are free on every plan, and a paid seat lets its owner invite people to view and comment, so client review usually costs nothing. The leak is on the other side: a contractor who needs to edit for one week still needs a paid seat, and an agency that hands files to a client often ends up buying seats on the client's plan rather than its own. Short engagements are worth pricing per project rather than per person.",
+            "Artificial intelligence credits sit on top of the seat. A full seat on the professional plan carries 3,000 credits a month, the organization plan 3,500 and the enterprise plan 4,250, while developer, collaborator and viewer seats carry 500 each, and the free plan allows 150 a day up to 500 a month. A team that plans to use the AI features heavily should count the credits per seat, because the collaborator seat that saves 13 dollars a month carries a sixth of the allowance.",
+            "The free plan is a real trial and a bad archive. It allows unlimited drafts, UI kits and templates with the daily credit allowance, which is enough to build a page and decide whether the tool fits. What it does not give is unlimited files and projects or a team library, so a team that keeps working files there eventually pays for the professional plan anyway, and the drafts built in the trial do not make the move cheaper."
+          ]
+        },
+        {
+          "heading": "What to count before the next renewal",
+          "paragraphs": [
+            "List everyone who opened a file in the last month and mark what they did: edited a design, inspected and exported, or read and commented. The three lists map to the three seats, and the exercise usually finds two or three people on a full seat who have not edited anything since the last redesign. Moving them down a tier is reversible in a minute and does not interrupt anyone's access to the file.",
+            "Then check the billing cycle. The prices on the plan cards are per month, and the monthly and annual cycles differ, so a team that expects to keep the tool for a year should compare the yearly total rather than the headline rate. The saving from the seat mix is larger than the saving from the cycle, but they add up, and both are set before the first invoice rather than negotiated after it."
+          ]
+        }
+      ],
+      "checklist": [
+        "List who edited, who inspected, and who only commented in the last month",
+        "Move readers to collaborator seats and engineers to developer seats before renewal",
+        "Compare the professional and organization totals at your real seat mix",
+        "Count AI credits per seat if the team uses the AI features weekly",
+        "Price contractors per project instead of adding a full seat for a short engagement"
+      ],
+      "faq": [
+        {
+          "q": "Can viewers open files without a paid seat?",
+          "a": "Yes, viewers are free on every plan, and anyone on a paid seat can invite people to view and comment on individual files. That covers most client review and most internal reading. Editing, Dev Mode inspection beyond basic checks, and creating in FigJam or Slides need the matching paid seat, which is the line the seat mix is built around."
+        },
+        {
+          "q": "What does a developer seat include?",
+          "a": "A developer seat opens Dev Mode, FigJam, Slides, Buzz and Specs, and gives view and comment access inside design files at 12 dollars a month on the professional plan. It does not allow editing the design canvas. For an engineer who reads files and exports assets that is enough, and it costs a quarter of the full seat."
+        },
+        {
+          "q": "When does the organization plan make sense?",
+          "a": "When the team needs administration rather than more design capability. It lists 55, 25 and 5 dollars per seat a month billed annually, against 16, 12 and 3 professionally, and adds shared libraries, published resources, shared fonts and centralised admin. A seven-person team pays about four times more for controls it may not use, so the decision belongs with the design system owner."
+        },
+        {
+          "q": "Do AI features change the seat calculation?",
+          "a": "They can. A full seat carries 3,000 credits a month on the professional plan, 3,500 on organization and 4,250 on enterprise, while developer, collaborator and viewer seats carry 500 each, and the free plan allows 150 a day up to 500 a month. A team that leans on the AI features should count credits alongside permissions, because a cheaper seat carries a much smaller allowance."
+        }
+      ],
+      "keywords": [
+        "figma seat pricing",
+        "design tool cost per seat",
+        "developer seat vs full seat",
+        "design team software budget"
+      ],
+      "minutes": 7,
+      "topic": "SaaS & tooling"
+    }
+  }
+}

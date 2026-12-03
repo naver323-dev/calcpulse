@@ -1,0 +1,101 @@
+{
+  "schema": "content-queue/1",
+  "id": "cp-2026-12-05-01",
+  "created_at": "2026-12-03T22:20:00+09:00",
+  "batch": "20261203-2200",
+  "publish_after": "2026-12-05",
+  "expires_at": null,
+  "review": {
+    "gemini": "pending: no model pass in this run; vapi.ai/pricing read directly on 2026-12-03",
+    "grok": "pending: checkpoint review unavailable in this run",
+    "pickle": "vapi.ai/pricing read in this run (0.05 per minute hosting, 29 Core, Pro at 10 percent of hosting fee with 999 minimum, pass-through transcriber 0.0095 to 0.0099, model 0.0077 to 0.0452, voice 0.0146 to 0.0238); arithmetic re-checked by hand (3,000 minutes at 0.0995 is 298.5, 5,000 at 0.0995 is 497.5)"
+  },
+  "payload": {
+    "topic": {
+      "family": "AI cost",
+      "source": "Vapi pricing",
+      "source_title": "Voice agent hosting at 0.05 dollars a minute, with speech, model and voice passed through at provider cost",
+      "source_url": "https://vapi.ai/pricing",
+      "points": 0
+    },
+    "draft": {
+      "slug": "voice-agent-cost-per-minute",
+      "title": "What a Voice Agent Really Costs per Minute",
+      "h1": "The per-minute rate is the smallest part of a voice agent bill",
+      "description": "A voice platform quotes about five cents a minute for hosting, and the speech, model and voice lines usually add as much again.",
+      "summary": "Hosting at 0.05 dollars, speech at 0.0095 and a model and voice at about 0.02 each come to a dime a minute, so a thousand three-minute calls cost near 300 dollars before telephony.",
+      "lede": "A voice agent is sold as a per-minute rate, and that rate covers one line of the bill. The transcript, the language model that decides what to say and the voice that says it are metered by different providers. A budget built on the headline rate is usually half the real cost, and the gap widens with every minute a call runs.",
+      "sections": [
+        {
+          "heading": "The rate card is four meters, not one",
+          "paragraphs": [
+            "The platform charges about five cents a minute for the call itself. Under that line sit three pass-through costs: speech recognition at roughly one cent a minute, a language model between one and four and a half cents depending on the model, and a synthetic voice at one and a half to two and a half cents. The vendor states that these are billed at the provider's cost with no markup, which is honest and does not make the total smaller.",
+            "The useful habit is to add the four lines before comparing vendors. Five cents of hosting, one cent of recognition, two cents of model and two cents of voice come to about ten cents a minute. Two platforms quoting five and six cents can therefore land within a cent of each other once the stack is assembled, and the one with the cheaper model list is not automatically the cheaper call."
+          ]
+        },
+        {
+          "heading": "A worked minute and a worked month",
+          "paragraphs": [
+            "Take a three-minute support call at ten cents a minute. That is thirty cents a call, and a thousand calls a month is three thousand minutes, or about 298 dollars. Add a phone number at a dollar or two a month and the carrier's transport fee, and the month sits a little over three hundred dollars for a queue that would occupy a person for roughly fifty hours at the same three minutes a call.",
+            "Change one input and the picture moves. If the average call runs five minutes instead of three, the same thousand calls become five thousand minutes and about 498 dollars, because every line scales with duration. A voice agent that ends calls sooner is a cost feature as well as a courtesy, and the number to watch is the length of the calls it resolves rather than the count it answers."
+          ]
+        },
+        {
+          "heading": "The plan fee arrives before the first call",
+          "paragraphs": [
+            "The usage-only tier starts with five dollars of credit and four concurrent calls. The first paid tier is 29 dollars a month and buys ten concurrent calls and a support response; the production tier charges ten percent of the hosting fee with a 999 dollar monthly minimum. For a team running a hundred calls a day the 29 dollars is noise beside the per-minute bill, and for a team running thousands the minimum is the clause to read before signing.",
+            "Concurrency is the constraint that decides the plan. Four simultaneous calls is enough for a pilot and not enough for a lunch rush, and the limit is set by the package rather than by usage. A queue that peaks at twenty calls at noon pays for the tier that allows twenty even when the monthly average is two, so the package follows the peak and the per-minute bill follows the average."
+          ]
+        },
+        {
+          "heading": "The minutes nobody budgets for",
+          "paragraphs": [
+            "Connection time is what gets billed, and connection time includes silence. A caller who walks away without hanging up, a voicemail greeting, a transfer waiting for a person and a model that takes two seconds to answer all keep the line open. In a real queue those minutes are often a fifth of the total, and none of them appear in a pilot run built on clean recordings.",
+            "Failed calls cost twice. The first attempt bills its minutes, the retry bills another set, and the customer's patience does not reset between them. Retry logic, an escape to a person and a hard cap on call length are cost controls as much as service controls, and the cheapest is usually the cap, because it bounds the worst case without needing a new integration.",
+            "The phone line is a bill of its own. The platform includes a number or two and charges by the carrier for transport, and a business that answers calls in several countries pays for a number in each and a per-minute transport rate that varies by destination. A number that is advertised but never answered still costs its monthly fee, so a pilot should start with one line and one country rather than a number for every market in the plan."
+          ]
+        },
+        {
+          "heading": "What to measure in the first week",
+          "paragraphs": [
+            "Run a week of real calls and record four numbers: average minutes per call, the share of calls over five minutes, the share that ends in a handoff, and billed minutes against minutes of audio actually spoken. The last figure shows how much of the bill was silence and waiting, which is usually the first thing to fix and the easiest to explain to whoever approves the budget.",
+            "Then price the alternative on the same queue. A person who handles a call in six minutes at a loaded rate of 25 dollars an hour costs 2.50 dollars a call, so an agent at thirty cents is a large saving and not the whole comparison, because escalated calls still reach a person and the knowledge behind the agent is new work. The per-minute bill is a floor rather than a total, and a business case that stops at the floor is the one that gets revisited."
+          ]
+        }
+      ],
+      "checklist": [
+        "Add hosting, speech, model and voice rates into one per-minute figure before comparing platforms",
+        "Multiply by the real average call length, not the demo length, and add a fifth for silence and transfers",
+        "Pick the package by peak concurrency rather than monthly average minutes",
+        "Set a hard cap of five minutes per call and measure the share that hits it",
+        "Compare cost per resolved call with the loaded hourly cost of the person it replaces"
+      ],
+      "faq": [
+        {
+          "q": "Why is the headline rate only half the bill?",
+          "a": "Because the platform's per-minute fee covers hosting, not the models. Speech recognition, the language model and the voice are billed separately, and the vendor passes them through at provider cost. At one cent for recognition, two to four cents for a model and two cents for a voice, the other lines roughly double a five-cent hosting rate. Budget ten cents a minute for a simple stack."
+        },
+        {
+          "q": "Does a longer call cost more than a short one?",
+          "a": "Yes, every line is metered by duration or connection time. A three-minute call at ten cents a minute is thirty cents, and a five-minute call is fifty. A queue of a thousand calls costs 298 dollars at three minutes and 498 dollars at five, so cutting the average length is the largest lever a team controls after choosing the models."
+        },
+        {
+          "q": "What does the plan fee add on top of usage?",
+          "a": "It depends on peak concurrency rather than volume. The free tier allows four simultaneous calls, the 29 dollar tier allows ten, and the production tier charges ten percent of the hosting fee with a 999 dollar minimum. A pilot on four lines pays nothing extra, while a queue that peaks at twenty calls pays for the tier that permits twenty even when the average is far lower."
+        },
+        {
+          "q": "Are silent minutes really billed?",
+          "a": "Yes, because the meter runs on connection time. Silence, hold music, a voicemail greeting and the pause while a model thinks all keep the line open. In a real queue those minutes can reach a fifth of the total, and they are invisible in a pilot made of clean recordings, so a week of production calls is the only reliable way to price them."
+        }
+      ],
+      "keywords": [
+        "voice agent cost per minute",
+        "ai call center cost",
+        "speech to text pricing",
+        "per minute ai pricing"
+      ],
+      "minutes": 7,
+      "topic": "AI cost"
+    }
+  }
+}
