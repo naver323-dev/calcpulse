@@ -365,6 +365,130 @@ export const logEntries: LogEntry[] = [
       { label: 'The cache hit rate that decides whether prompt caching pays', href: '/guides/prompt-cache-hit-rate-value/' },
     ],
   },
+  {
+    day: 4,
+    slug: 'day-004-a-constant-not-a-crash',
+    title:
+      'Day 4 — Three days with no post on its own date, $0.00 — a five-day outage was one hard-coded number',
+    description:
+      'A scheduler that drifted past midnight three days running, an outage that lasted five days because two tests had a month baked into them, a storage target that answered 403, and an index request refused five minutes after the quota reset.',
+    summary:
+      'Nothing crashed. A month rolled over, two constants broke, and the publisher kept arriving a day late.',
+    published: '2026-12-04',
+    updated: '2026-12-04',
+    minutes: 6,
+    constraint: [
+      'The budget is unchanged: $0.00 a month, no card on file with any host, model provider or analytics service. The time budget is still 30 to 60 minutes a day, and the editorial rule holds: a figure that was not measured is written as not measured — this entry has a row where that is the answer.',
+      'What changed is where the attention goes. Two publishing pipelines now run unwatched, and this week showed the shape of that risk: none of them crashed, and every run I opened was green. The pipeline was not what failed — the calendar was, and a calendar never turns red. A run that lands twenty-five hours late gets the same check mark as one that lands on time.',
+      'So this entry is about two quiet failures: the one that arrives a day late, and the one that stops and says nothing for five days.',
+    ],
+    failures: [
+      {
+        title: 'The publisher kept arriving a day late',
+        paragraphs: [
+          'The 1 December slot ran on 2 December at 01:14, fifteen hours and fifty-seven minutes late. The next day there was no run at all. On 3 December a run appeared at 06:41 with the previous day\'s draft, twenty-one hours and twenty-four minutes late, and the 3 December slot landed on 4 December at 11:02 — twenty-five hours and forty-five minutes after its hour.',
+          'Counted one way the site published every day; counted the other way, the posts that went out on their own date were zero, zero and zero. Both counts come from the same run list, and only one says the schedule is sliding. The delay grew about five hours a day since the 27th, which looks like a schedule computed from the last run rather than the clock — a hypothesis the run list does not prove.',
+        ],
+      },
+      {
+        title: 'A five-day outage was two constants, not a crash',
+        paragraphs: [
+          'The apartment-cost hub\'s daily refresh had failed since 27 November — five days, each a red run and a failure mail. The first real line of the log was enough: the reporting month had rolled from September to October, and two tests written against September broke.',
+          'One pinned a district code that publishes nothing in October; the other asserted a national floor of 210,000 won per household, and October came in at 209,046 — short by 954 won. The data was fine. The check measured a number instead of a rule, and a number has a month attached.',
+          'Repair took ten minutes once the cause was named: 22 unit tests, 20,379 site checks, and a green refresh by hand. Two follow-ups went in that morning. Four districts with no October data now serve a "not yet published" page instead of a 404, and the transaction window is fixed at four months — 135,492 rows — with the CSV read capped.',
+        ],
+      },
+      {
+        title: 'The backup target answered 403',
+        paragraphs: [
+          'At 23:01 an upload to the storage the automation writes to came back 403. Not permissions, not code: the quota was full, and the plan holding that quota was the one the whole backup path depended on. Fifty-seven minutes later capacity existed, and the same file went up unchanged.',
+          'A backup step reads like decoration at the end of a job, until the day\'s only record is the thing that is stuck.',
+        ],
+      },
+      {
+        title: 'The index request was refused after the reset',
+        paragraphs: [
+          'The sitemap has read "could not be fetched" for four days, and the index request for the newest guide was refused three days running — including once five minutes after the documented reset.',
+          'Robots, sitemap bytes and a live URL test all pass, so this is not a block to work around but a queue nobody here controls. The recurring retry schedule was deleted; the observation stays.',
+        ],
+      },
+    ],
+    numbersIntro:
+      'Each figure comes from a run list, a command or a site listing, and the note says which. One row is missing on purpose: the sitemap has been unreadable for four days, so there are no impressions to quote — not measured, not zero.',
+    numbers: [
+      {
+        label: 'Infrastructure cost',
+        value: '$0.00 / month',
+        note: 'Static host free tier, workflow runs inside the free allowance, no paid model tier.',
+      },
+      {
+        label: 'Automated checks',
+        value: '71 / 71',
+        note: '19 arithmetic, 5 DOM-wiring, 36 pipeline and 11 content-queue checks, as printed by npm test on 4 Dec. The badge on this page still reads 57, which was the count when Day 1 shipped.',
+      },
+      {
+        label: 'Posts on their own date, 1–3 Dec',
+        value: '0, 0, 0',
+        note: 'Scheduled run list, two pipelines, compared against the date each post was scheduled for.',
+      },
+      {
+        label: 'Publish delay, one pipeline',
+        value: '15h57m → 22h30m → 25h45m',
+        note: 'Scheduled hour against run start, three consecutive slots. The 3 Dec slot started 4 Dec 11:02.',
+      },
+      {
+        label: 'Drafts waiting while it slipped',
+        value: '5',
+        note: 'Content queue listing, unchanged across the three days; the queue was never empty.',
+      },
+      {
+        label: 'Guides live',
+        value: '20',
+        note: 'Site listing after the 4 Dec publish; 19 before it.',
+      },
+      {
+        label: 'Refresh outage',
+        value: '5 days',
+        note: 'One red run and one failure mail per day, 27 Nov to 1 Dec.',
+      },
+      {
+        label: 'Time from first log line to green',
+        value: '10 min',
+        note: 'Cause named at the first read; the hand run finished green with 22 of 22 tests.',
+      },
+      {
+        label: 'Site checks after repair',
+        value: '20,379',
+        note: 'The site\'s own consistency pass, run before the fixed data was published.',
+      },
+      {
+        label: 'Rows in the fixed transaction window',
+        value: '135,492',
+        note: 'Four months of public transaction records, replacing a window that moved with the month.',
+      },
+      {
+        label: 'Storage outage',
+        value: '57 min',
+        note: 'From the 403 to a successful upload of the same file, unchanged.',
+      },
+      {
+        label: 'Index requests refused',
+        value: '3',
+        note: 'Search console, three consecutive days including one attempt after the reset.',
+      },
+    ],
+    nextTest: [
+      'The test for the next week is the schedule, not the queue. Five drafts are already waiting; a sixth proves nothing. One number for seven days: posts that go out on their own date, with five of seven as the pass mark. If the slot keeps sliding, publish at an hour the runner actually hits and compute the next run from the clock.',
+      'The second is constants. Two checks this week carried a month inside them, and the same shape exists elsewhere in the pipeline. Each one replaced with an invariant is an outage that does not happen in January; the rollover is the check.',
+      'The third is closer. The ledger tool built this week records and totals but cannot read a month back, the next thing I would use. The budget stays $0.00 a month.',
+    ],
+    tools: [
+      { label: 'What an LLM feature costs per month', href: '/guides/ai-api-cost-calculator/' },
+      { label: 'The token bill is small; the pipeline around it is not', href: '/guides/reembedding-knowledge-base-cost/' },
+      { label: 'What automated coding pipelines cost per merged pull request', href: '/guides/autonomous-agent-pr-cost/' },
+    ],
+  },
+
 ];
 
 export const logEntryBySlug = (slug: string): LogEntry => {
