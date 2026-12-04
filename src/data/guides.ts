@@ -282,6 +282,20 @@ export const guides: Guide[] = [
     keywords: ["ocr cost per page", "document text detection pricing", "invoice extraction cost", "scanned document budget"],
     topic: "AI cost",
   },
+  {
+    slug: "support-outcome-cost-per-ticket",
+    title: "What One Resolved Support Conversation Costs",
+    h1: "The per-outcome price hides the knowledge base behind it",
+    description:
+      "An AI support agent bills about a dollar per outcome, so the question is not the rate but how many conversations resolve, escalate and come back.",
+    summary:
+      "At 0.99 dollars per outcome and a 76 percent average resolution rate, a thousand conversations cost about 752 dollars. The knowledge upkeep and the double-handled escalations decide whether that is a saving.",
+    calculator: "LLM API cost calculator",
+    updated: '2026-12-04',
+    minutes: 4,
+    keywords: ["ai support cost per resolution", "deflection rate economics", "support ticket cost", "chatbot pricing per outcome"],
+    topic: "AI cost",
+  },
 ];
 
 export const guideBySlug = (slug: string): Guide => {

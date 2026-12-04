@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { guideBySlug } from '../../data/guides';
+import OfferSlot from '../../components/OfferSlot.astro';
+import LlmApiCostCalculator from '../../components/LlmApiCostCalculator.astro';
+
+const guide = guideBySlug('support-outcome-cost-per-ticket');
+
+const faq = [
+  {
+    q: "How is an outcome charged?",
+    a: "Once per conversation, at about 0.99 dollars, and only when the agent resolves it. A conversation where the agent fails or the customer asks for a person is not charged, and a conversation that is later reopened refunds the outcome. Voice outcomes are priced separately at about 1.99 dollars because speech costs more to process.",
+  },
+  {
+    q: "What resolution rate should a small team expect?",
+    a: "The vendor publishes a 76 percent average across its customers, but the spread is wide. A stable product with a well-written help centre can sit above that, and a product that changes weekly with answers buried in chat sits below it. Treat the average as a ceiling to test against rather than a promise, and measure your own rate on 200 real conversations.",
+  },
+  {
+    q: "Is a per-outcome agent cheaper than hiring an agent?",
+    a: "It is cheaper per conversation until the escalations and the knowledge base are counted. At a dollar an outcome it undercuts almost any human-handled conversation, but the escalated share still costs the same minutes and the help centre needs an owner. Compare the total month, including seats, supervision and content work, with the labour bill it replaces.",
+  },
+  {
+    q: "What happens to the conversations the agent cannot answer?",
+    a: "They go to a person, either in the same helpdesk or through a handoff that carries the transcript, the customer record and the articles already tried. Those conversations are not billed as outcomes, and they cost more than a conversation that started with a person, because the customer has already repeated the problem once.",
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: guide.h1,
+      description: guide.description,
+      datePublished: '2026-12-04',
+      dateModified: guide.updated,
+      inLanguage: 'en',
+      author: { '@type': 'Organization', name: 'CalcPulse Editorial Team' },
+      publisher: { '@type': 'Organization', name: 'CalcPulse' },
+      mainEntityOfPage: `https://calcpulse.pages.dev/guides/${guide.slug}/`,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={guide.title} description={guide.description} jsonLd={jsonLd} updated={guide.updated}>
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 py-12">
+    <nav class="text-sm text-ink-400" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-ink-600">Home</a> <span aria-hidden="true">/</span>
+      <a href="/guides/" class="hover:text-ink-600">Guides</a> <span aria-hidden="true">/</span>
+      AI cost
+    </nav>
+
+    <article class="mt-4">
+      <header class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-pulse-600">AI cost</p>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-ink-950 leading-tight">
+          The per-outcome price hides the knowledge base behind it
+        </h1>
+        <p class="mt-4 text-lg text-ink-600 leading-relaxed">
+          A support agent that charges per outcome turns a headcount decision into a volume decision, and volume is easier to argue about. The rate is simple: about a dollar for a conversation the agent closes. What makes the budget complicated is the share of conversations it closes, the ones it hands to a person halfway through, and the knowledge base that has to be maintained for any of it to work.
+        </p>
+        <p class="mt-4 text-sm text-ink-400">
+          Reviewed 2026-12-04 · 4 min read · by CalcPulse Editorial Team · calculator runs in your browser
+        </p>
+      </header>
+
+      <div class="prose prose-ink mt-10 max-w-3xl">
+        <h2>What a per-outcome price includes</h2>
+        <p>The published model is roughly 0.99 dollars per outcome, with nothing charged for a conversation the agent cannot finish or one where the customer asks for a person. An outcome is counted once per conversation even if the agent answers several questions, and a conversation that is reopened refunds the outcome. A voice outcome is priced higher, around 1.99 dollars, which reflects the cost of speech rather than a different product.</p>
+        <p>That structure matters because it puts the risk on the vendor for the simplest failure and on the buyer for the harder one. A bot that cannot answer costs nothing and leaves a person to do the work. A bot that answers confidently and wrongly costs a dollar, and it also costs the correction, the refund conversation and the customer. The per-outcome price is honest about the first case and silent about the second.</p>
+
+        <h2>The resolution rate is the price multiplier</h2>
+        <p>The vendor publishes an average resolution rate of 76 percent across its customer base, and that average hides a wide spread because the underlying material moves it. A help centre with 300 well-written articles about a stable product resolves a large share of routine questions. A product that ships weekly, with answers living in a Slack channel and a support inbox, resolves far less, and the rate shows up as a multiplier on the bill rather than as a quality metric.</p>
+        <p>The arithmetic is short. A thousand conversations at 76 percent is 760 outcomes at 0.99 dollars, or 752 dollars, and 240 conversations that reach a person. Drop to 50 percent and the outcome line falls to 495 dollars while the human queue rises to 500 conversations. The bill can go down while the team gets busier, which is exactly the failure mode a per-outcome contract can hide from a finance report.</p>
+      </div>
+
+      <LlmApiCostCalculator />
+
+      <div class="prose prose-ink mt-10 max-w-3xl">
+        <h2>Where escalations are paid for twice</h2>
+        <p>An escalated conversation is the most expensive kind, because the customer waits for the agent, reads the transcript, corrects what the agent misunderstood, and then a person answers. The outcome is free by contract, so the platform charges nothing, and the labour costs more than a conversation that went straight to a person. A handoff also carries a satisfaction cost that no invoice shows.</p>
+        <p>The quality of the handoff decides how much of that cost lands. A transfer that carries the conversation summary, the customer record and the articles already tried saves the agent three or four minutes. A transfer that starts with a blank compose window wastes them. Teams that measure the escalated share and the time to resolution after a transfer usually find the second number is what they are really buying, and it is a product choice rather than a pricing one.</p>
+
+        <h2>A worked month at a thousand conversations</h2>
+        <p>Take 1,000 conversations a month, a 76 percent resolution rate, and a human agent who handles an escalated conversation in six minutes at a 25 dollar loaded hourly rate. The agent handles 240 conversations, which is 24 hours of work, or 600 dollars, and the outcome line is 752 dollars, and two helpdesk seats at 19 dollars add 38 dollars. The month totals about 1,390 dollars for a queue that used to cost 2,500 dollars in pure labour.</p>
+        <p>Change one number. If the resolution rate is 90 percent because the help centre was rewritten, the outcome line rises to 891 dollars and the labour falls to 250 dollars, and the month is 1,179 dollars. Rewriting the material costs the same either way and moves the split between the two lines, which is why the knowledge base belongs in the same budget as the subscription rather than in a marketing project.</p>
+
+        <h2>What the knowledge base costs to keep</h2>
+        <p>The agent is only as good as the material it reads. A serious deployment needs someone to own the help centre: watching the unanswered questions, turning a repeated reply into an article, retiring the article the product change made wrong, and testing the guidance after every release. For a product with weekly changes that is a few hours a week, which is a real salary line and usually the missing number in a per-outcome business case.</p>
+        <p>There is also a testing cost. Vendors sell simulation and evaluation tools, and the paid analysis tiers start around 100 dollars per workspace a month for a bundle of conversations analysed. A team that skips that step measures the resolution rate by complaint volume, which works until the complaint volume is the thing that changed. A fixed set of 50 real questions run after every knowledge update costs almost nothing and catches most drift.</p>
+
+        <h2>What to measure before switching a queue</h2>
+        <p>Start with the current cost per conversation, not with the rate the vendor quotes. Divide the monthly support cost, including the helpdesk seats and the supervision time, by the number of conversations. If that number is below two dollars, an outcome at a dollar is not obviously a saving, because every escalation still lands on a person and the knowledge base is new work.</p>
+        <p>Then measure the escalated share on a trial of 200 conversations and the reopen rate on the same sample. A trial that reports 70 percent resolution and a 12 percent reopen rate is resolving less than the headline suggests. Those two numbers, not the per-outcome price, decide whether the second month is cheaper than the first.</p>
+
+        <h2>What to check this week</h2>
+        <ul>
+          <li>Divide the current monthly support cost by conversations to get your real cost per conversation</li>
+          <li>Run 200 real conversations through a trial and record the resolved share and the reopen rate</li>
+          <li>Price the escalated conversations at the minutes an agent really spends after a handoff</li>
+          <li>Budget an owner for the help centre and 50 test questions after each product release</li>
+          <li>Compare the outcome line with the labour line every month, not just the total</li>
+        </ul>
+      </div>
+
+      <section class="mt-12 max-w-3xl">
+        <h2 class="text-xl font-semibold text-ink-950">Questions this guide gets</h2>
+        <dl class="mt-4 divide-y divide-ink-200 border-y border-ink-200">
+          {
+            faq.map((item) => (
+              <div class="py-4">
+                <dt class="font-medium text-ink-950">{item.q}</dt>
+                <dd class="mt-1.5 text-sm leading-relaxed text-ink-600">{item.a}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <aside class="mt-12 max-w-3xl rounded-xl border border-ink-200 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink-400">Run the numbers</p>
+        <p class="mt-1 font-semibold text-ink-950">The LLM API cost calculator is on this page</p>
+        <p class="mt-1 text-sm text-ink-600">
+          The same arithmetic drives the rest of the site. If this guide was the closest one to your
+          question, one of these is usually the next:
+        </p>
+        <ul class="mt-3 text-sm">
+        <li class="mt-2">
+          <a href="/guides/saas-break-even-calculator/" class="font-medium text-ink-950 hover:text-pulse-700">SaaS break-even and ROI calculator</a><span class="text-ink-600"> — When does this subscription actually pay for itself?</span>
+        </li>
+        <li class="mt-2">
+          <a href="/guides/payment-fee-calculator/" class="font-medium text-ink-950 hover:text-pulse-700">Payment fee calculator</a><span class="text-ink-600"> — What your payment processor keeps every month</span>
+        </li>
+        </ul>
+      </aside>
+
+      <aside class="mt-6 max-w-3xl rounded-xl border border-ink-200 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink-400">Paid tools</p>
+        <a href="https://stackverdict-8jj.pages.dev" rel="noopener" class="mt-1 block font-semibold text-ink-950 hover:text-pulse-700">
+          StackVerdict reviews the tools you would be paying for →
+        </a>
+        <p class="mt-1 text-sm text-ink-600">
+          The sibling site writes long, hands-on reviews of paid software. Read one before you put a
+          subscription on the same spreadsheet as the numbers above.
+        </p>
+      </aside>
+
+      <section class="mt-10 max-w-3xl text-sm text-ink-500">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-400">Prompted by</h2>
+        <p class="mt-2">
+          <a href="https://fin.ai/pricing" rel="noopener" class="underline decoration-ink-300 hover:text-ink-700">
+            Fin AI Agent pricing: 0.99 dollars per outcome, 76 percent average resolution rate
+          </a>
+          (Fin (Intercom) pricing, 0 points). The link is the discussion that
+          prompted this guide, not a source for its figures: every number on the page is an input you
+          set yourself.
+        </p>
+      </section>
+
+      <OfferSlot class="mt-4 max-w-3xl" />
+    </article>
+  </div>
+</BaseLayout>

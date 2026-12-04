@@ -149,6 +149,16 @@
       "source_url": "https://cloud.google.com/vision/pricing",
       "model": "queue:cp-2026-12-02-01",
       "published_at": "2026-12-02T22:47:52+00:00"
+    },
+    {
+      "date": "2026-12-04",
+      "slug": "support-outcome-cost-per-ticket",
+      "title": "What One Resolved Support Conversation Costs",
+      "family": "AI cost",
+      "source": "Fin (Intercom) pricing",
+      "source_url": "https://fin.ai/pricing",
+      "model": "queue:cp-2026-12-03-01",
+      "published_at": "2026-12-04T02:02:15+00:00"
     }
   ],
   "skips": [],
@@ -242,6 +252,12 @@
       "mode": "generate",
       "slug": "ocr-cost-per-thousand-pages",
       "model": "queue:cp-2026-12-02-01"
+    },
+    {
+      "date": "2026-12-04",
+      "mode": "generate",
+      "slug": "support-outcome-cost-per-ticket",
+      "model": "queue:cp-2026-12-03-01"
     }
   ]
 }
