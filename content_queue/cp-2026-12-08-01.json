@@ -1,0 +1,103 @@
+{
+  "schema": "content-queue/1",
+  "id": "cp-2026-12-08-01",
+  "created_at": "2026-12-05T22:40:00+09:00",
+  "batch": "20261205-2200",
+  "publish_after": "2026-12-08",
+  "expires_at": null,
+  "review": {
+    "gemini": "pending: no model pass in this run; vendor pricing page read directly on 2026-12-05",
+    "grok": "pending: checkpoint review unavailable in this run",
+    "pickle": "vendor pricing read on 2026-12-05; arithmetic checked by hand; generate_guide.py --queue-validate pass"
+  },
+  "payload": {
+    "topic": {
+      "family": "AI cost",
+      "source": "Deepgram pricing",
+      "source_title": "Per-minute speech-to-text rates for Nova-3, Whisper and Flux",
+      "source_url": "https://deepgram.com/pricing",
+      "points": 0
+    },
+    "draft": {
+      "slug": "meeting-transcription-cost-per-hour",
+      "title": "What an Hour of Meeting Audio Costs to Transcribe",
+      "h1": "What an hour of meeting audio costs across three rates",
+      "description": "Deepgram charges 0.0043 dollars a minute for pre-recorded transcription, so forty hours of meetings costs about 10 dollars a month.",
+      "summary": "At 0.0043 dollars a minute, forty hours of meeting audio costs 10.32 dollars a month and 123.84 a year, and the add-ons that switch on diarization or redaction can double that rate.",
+      "lede": "A transcription rate looks trivial per minute and stops being trivial per meeting hour. Deepgram publishes 0.0043 dollars a minute for pre-recorded speech recognition on its Nova-3 monolingual model, which is 0.258 dollars for an hour of audio. A team that records forty hours of meetings a month is therefore buying about ten dollars of transcription, and the number only becomes a budget question once add-ons and streaming rates are counted.",
+      "sections": [
+        {
+          "heading": "The per-minute rate hides the hourly number",
+          "paragraphs": [
+            "Vendors quote speech recognition per minute because that is how the meter runs, and buyers think in meetings. The conversion is simple: sixty minutes at 0.0043 dollars is 0.258 dollars, and forty hours is 2,400 minutes, or 10.32 dollars a month. The same arithmetic at 0.0048 dollars a minute, the streaming Nova-3 rate, gives 0.288 dollars an hour and 11.52 dollars for the month. A price list quoted to four decimal places is not hiding anything; it is simply measured in a unit nobody schedules in.",
+            "The number that matters to a budget is the monthly total, and it moves with the hours recorded rather than with the headcount. Ten people in one weekly call and one person recording every interview can produce the same hours and the same bill.",
+            "It also explains why two teams with the same headcount can report very different bills. A support team that transcribes every call records far more audio than an engineering team with one standup a day, and the meter does not know how many people were listening."
+          ]
+        },
+        {
+          "heading": "Three rates, three monthly bills",
+          "paragraphs": [
+            "The page lists 0.0043 dollars a minute for pre-recorded Nova-3 monolingual, 0.0052 for the multilingual model, 0.0048 for Whisper Large through the same API, 0.0048 for streaming Nova-3 and 0.0065 for streaming Flux in English. At forty hours a month the pre-recorded monolingual rate costs 10.32 dollars, the multilingual rate 12.48 and Flux English 15.60. The gap between the cheapest and the most expensive option is under six dollars at that volume, which is smaller than the cost of picking the wrong model for the language spoken on the call.",
+            "That ordering is worth keeping straight when a vendor quotes one number in a comparison table. The cheap rate applies to one model in one language mode, and a mixed-language standup sits at 0.0052 or higher."
+          ]
+        },
+        {
+          "heading": "Add-ons are where the rate doubles",
+          "paragraphs": [
+            "Redaction, speaker diarization and keyterm prompting are billed on top of transcription, and the page prices them per minute on streaming. Redaction adds 0.0020 dollars a minute, diarization 0.0020, keyterm prompting 0.0013 and entity detection 0.0017. A pipeline that turns on diarization alone moves from 0.0048 to 0.0068 a minute, which is 16.32 dollars for forty hours instead of 11.52. Turning on all four takes the rate to 0.0118 a minute and the month to 28.32 dollars for the same audio, so the transcription line on the invoice is rarely the whole line."
+          ]
+        },
+        {
+          "heading": "Pre-recorded or streaming decides the unit",
+          "paragraphs": [
+            "A meeting recorder can send the file after the call or stream it live. Pre-recorded is cheaper, 0.0043 against 0.0048, and it is the right default for notes that are read later. Streaming is what live captions and in-call prompts need, and it costs about 12 percent more at the same volume. For a team that records forty hours and reads a summary afterwards, the pre-recorded path costs 10.32 dollars a month, while a product that transcribes every call as it happens pays 11.52 for the same minutes before any add-on is switched on."
+          ]
+        },
+        {
+          "heading": "Where the estimate breaks",
+          "paragraphs": [
+            "Three things move the estimate. Billing is per second rather than in minute blocks, so a 22-minute call costs 22 minutes. The 200 dollar free credit absorbs the first months of a small team entirely, which makes a trial feel cheaper than the steady state. And the Growth tier, prepaid credits from 4,000 dollars a year, cuts the pre-recorded rate to 0.0036 dollars a minute, or 8.64 dollars for forty hours, but that tier only pays off for a team that already knows it will spend 4,000 dollars. Everyone below that volume should budget the pay-as-you-go rate."
+          ]
+        },
+        {
+          "heading": "A budget a team can write down",
+          "paragraphs": [
+            "Multiply the hours recorded in a month by 60, then by the per-minute rate, then add the add-ons that will run on every minute. Forty hours with diarization on streaming is 2,400 minutes at 0.0068 dollars, 16.32 dollars a month and 195.84 a year. A hundred hours a month is 6,000 minutes, 40.80 dollars and 489.60 a year. Those are small numbers beside the cost of the meetings themselves, which is the useful conclusion: transcription is a rounding error against salaries, and the decision should rest on accuracy and language coverage rather than on a tenth of a cent."
+          ]
+        }
+      ],
+      "checklist": [
+        "Count the hours of audio recorded in a normal month",
+        "Convert hours to minutes at 60 each and multiply by the per-minute rate",
+        "Add the add-ons that run on every minute, such as diarization or redaction",
+        "Decide whether the product needs streaming or pre-recorded transcription",
+        "Check the model language coverage, not only its price"
+      ],
+      "faq": [
+        {
+          "q": "Is it cheaper to transcribe after the call or live?",
+          "a": "Pre-recorded is cheaper per minute, 0.0043 dollars against 0.0048 on the same model family, and the difference is about 12 percent at list rates. Live transcription buys captions and prompts while the call is running, which pre-recorded cannot do. A team that only reads notes afterwards should send the file after the call, and a team building live captions should budget the streaming rate plus the add-ons that make the live text usable."
+        },
+        {
+          "q": "How much does speaker diarization add to the bill?",
+          "a": "Diarization adds 0.0020 dollars a minute on the streaming rates, which turns 0.0048 into 0.0068 a minute. At forty hours a month that is 16.32 dollars instead of 11.52, and at a hundred hours it is 40.80 instead of 28.80. If the notes are read by one person it is usually unnecessary; if the transcript is shared with people who did not attend, it is often the add-on that makes the text worth reading."
+        },
+        {
+          "q": "Does the 200 dollar free credit cover a small team?",
+          "a": "For a while. At 10.32 dollars a month for forty hours of pre-recorded audio, 200 dollars covers roughly nineteen months, and a team recording a hundred hours a month would use it in under five months. The credit is a way to test accuracy on real calls without a purchase order, not a permanent discount, so the budget should assume the pay-as-you-go rate from the start."
+        },
+        {
+          "q": "What does forty hours of meetings cost a month?",
+          "a": "At the pre-recorded monolingual rate of 0.0043 dollars a minute, 2,400 minutes cost 10.32 dollars a month and 123.84 a year. With diarization on the streaming rate the same forty hours costs 16.32 dollars a month. The figure is small enough that the practical question is which model handles the languages and accents in the room, rather than which vendor saves two dollars."
+        }
+      ],
+      "keywords": [
+        "meeting transcription cost",
+        "speech to text pricing",
+        "transcription cost per hour",
+        "deepgram nova pricing"
+      ],
+      "topic": "AI cost"
+    }
+  }
+}
