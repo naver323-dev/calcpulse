@@ -296,6 +296,20 @@ export const guides: Guide[] = [
     keywords: ["ai support cost per resolution", "deflection rate economics", "support ticket cost", "chatbot pricing per outcome"],
     topic: "AI cost",
   },
+  {
+    slug: "refund-fee-leak-per-order",
+    title: "What a Refund Really Costs a Small Store",
+    h1: "The sale comes back, the processing fee does not",
+    description:
+      "A refund returns the money but not the fee the processor already kept, so every return carries a fixed loss that a return policy has to price.",
+    summary:
+      "On a 45 dollar order at 2.9 percent plus 30 cents, a refund leaves about 1.61 dollars with the processor. At 200 refunds a month that is 322 dollars, or almost 4,000 dollars a year of money nobody invoices.",
+    calculator: "Payment fee calculator",
+    updated: '2026-12-05',
+    minutes: 5,
+    keywords: ["refund processing fee", "cost of returns", "partial refund cost", "card fee not refunded"],
+    topic: "Small-business finance",
+  },
 ];
 
 export const guideBySlug = (slug: string): Guide => {

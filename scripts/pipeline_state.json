@@ -159,6 +159,16 @@
       "source_url": "https://fin.ai/pricing",
       "model": "queue:cp-2026-12-03-01",
       "published_at": "2026-12-04T02:02:15+00:00"
+    },
+    {
+      "date": "2026-12-05",
+      "slug": "refund-fee-leak-per-order",
+      "title": "What a Refund Really Costs a Small Store",
+      "family": "Small-business finance",
+      "source": "Stripe documentation",
+      "source_url": "https://docs.stripe.com/refunds",
+      "model": "queue:cp-2026-12-04-01",
+      "published_at": "2026-12-05T09:09:38+00:00"
     }
   ],
   "skips": [],
@@ -258,6 +268,12 @@
       "mode": "generate",
       "slug": "support-outcome-cost-per-ticket",
       "model": "queue:cp-2026-12-03-01"
+    },
+    {
+      "date": "2026-12-05",
+      "mode": "generate",
+      "slug": "refund-fee-leak-per-order",
+      "model": "queue:cp-2026-12-04-01"
     }
   ]
 }
