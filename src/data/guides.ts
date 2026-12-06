@@ -310,6 +310,20 @@ export const guides: Guide[] = [
     keywords: ["refund processing fee", "cost of returns", "partial refund cost", "card fee not refunded"],
     topic: "Small-business finance",
   },
+  {
+    slug: "voice-agent-cost-per-minute",
+    title: "What a Voice Agent Really Costs per Minute",
+    h1: "The per-minute rate is the smallest part of a voice agent bill",
+    description:
+      "A voice platform quotes about five cents a minute for hosting, and the speech, model and voice lines usually add as much again.",
+    summary:
+      "Hosting at 0.05 dollars, speech at 0.0095 and a model and voice at about 0.02 each come to a dime a minute, so a thousand three-minute calls cost near 300 dollars before telephony.",
+    calculator: "LLM API cost calculator",
+    updated: '2026-12-06',
+    minutes: 4,
+    keywords: ["voice agent cost per minute", "ai call center cost", "speech to text pricing", "per minute ai pricing"],
+    topic: "AI cost",
+  },
 ];
 
 export const guideBySlug = (slug: string): Guide => {

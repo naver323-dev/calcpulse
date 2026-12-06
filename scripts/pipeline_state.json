@@ -169,6 +169,16 @@
       "source_url": "https://docs.stripe.com/refunds",
       "model": "queue:cp-2026-12-04-01",
       "published_at": "2026-12-05T09:09:38+00:00"
+    },
+    {
+      "date": "2026-12-06",
+      "slug": "voice-agent-cost-per-minute",
+      "title": "What a Voice Agent Really Costs per Minute",
+      "family": "AI cost",
+      "source": "Vapi pricing",
+      "source_url": "https://vapi.ai/pricing",
+      "model": "queue:cp-2026-12-05-01",
+      "published_at": "2026-12-06T08:55:54+00:00"
     }
   ],
   "skips": [],
@@ -274,6 +284,12 @@
       "mode": "generate",
       "slug": "refund-fee-leak-per-order",
       "model": "queue:cp-2026-12-04-01"
+    },
+    {
+      "date": "2026-12-06",
+      "mode": "generate",
+      "slug": "voice-agent-cost-per-minute",
+      "model": "queue:cp-2026-12-05-01"
     }
   ]
 }
