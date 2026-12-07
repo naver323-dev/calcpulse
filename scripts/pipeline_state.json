@@ -179,6 +179,16 @@
       "source_url": "https://vapi.ai/pricing",
       "model": "queue:cp-2026-12-05-01",
       "published_at": "2026-12-06T08:55:54+00:00"
+    },
+    {
+      "date": "2026-12-07",
+      "slug": "app-store-commission-per-subscription",
+      "title": "What the App Store Takes From a Subscription",
+      "family": "Small-business finance",
+      "source": "Apple Developer, App Store Small Business Program",
+      "source_url": "https://developer.apple.com/app-store/small-business-program/",
+      "model": "queue:cp-2026-12-06-01",
+      "published_at": "2026-12-07T09:54:02+00:00"
     }
   ],
   "skips": [],
@@ -290,6 +300,12 @@
       "mode": "generate",
       "slug": "voice-agent-cost-per-minute",
       "model": "queue:cp-2026-12-05-01"
+    },
+    {
+      "date": "2026-12-07",
+      "mode": "generate",
+      "slug": "app-store-commission-per-subscription",
+      "model": "queue:cp-2026-12-06-01"
     }
   ]
 }

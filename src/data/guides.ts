@@ -324,6 +324,20 @@ export const guides: Guide[] = [
     keywords: ["voice agent cost per minute", "ai call center cost", "speech to text pricing", "per minute ai pricing"],
     topic: "AI cost",
   },
+  {
+    slug: "app-store-commission-per-subscription",
+    title: "What the App Store Takes From a Subscription",
+    h1: "Thirty percent, fifteen, or ten: the store's cut sets your price",
+    description:
+      "Apple keeps 30 percent of an app sale, 15 percent under its small business program, and 10 percent on some EU subscriptions, so the same price pays three bills.",
+    summary:
+      "On a 9.99 dollar monthly subscription, the gap between a 30 and a 15 percent commission is about 18 dollars a subscriber a year, which is often the whole margin.",
+    calculator: "Payment fee calculator",
+    updated: '2026-12-07',
+    minutes: 4,
+    keywords: ["app store commission", "apple small business program", "subscription app margin", "in app purchase fees"],
+    topic: "Small-business finance",
+  },
 ];
 
 export const guideBySlug = (slug: string): Guide => {

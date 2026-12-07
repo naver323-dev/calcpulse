@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { guideBySlug } from '../../data/guides';
+import OfferSlot from '../../components/OfferSlot.astro';
+import PaymentFeeCalculator from '../../components/PaymentFeeCalculator.astro';
+
+const guide = guideBySlug('app-store-commission-per-subscription');
+
+const faq = [
+  {
+    q: "Who qualifies for the 15 percent commission?",
+    a: "Developers who earned no more than one million dollars in proceeds in the prior calendar year and stay under that line in the current year, counting all associated developer accounts. New developers qualify immediately. Enrollment requires being the account holder, accepting the paid apps agreement and listing associated accounts. Proceeds are sales net of commission and certain taxes.",
+  },
+  {
+    q: "What happens when a developer crosses one million dollars?",
+    a: "The standard 30 percent rate applies to future sales in that year. The program is a threshold rather than a taper, so crossing it mid-year changes the rate on the next sale rather than reducing it gradually. A developer whose proceeds fall below the line in a later year can re-qualify for 15 percent the year after that.",
+  },
+  {
+    q: "Is 10 percent available to everyone in the EU?",
+    a: "No. The 10 percent rate applies to developers on the alternative terms in the EU who are in the small business program, and only to subscriptions after their first year. It is a further reduction on top of the 15 percent rate, not a replacement for the program, so an app has to qualify for the program first and then price the European subscription as a separate scenario.",
+  },
+  {
+    q: "Does the commission include payment processing?",
+    a: "Yes, the commission covers payment processing, store billing, refunds and chargebacks, and tax collection in the markets the store sells in. That is why the comparison with a web checkout is not 30 percent against 3 percent: the web path adds a subscription billing tool, tax handling and dispute work, and it usually converts worse because the buyer has to leave the app to pay.",
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: guide.h1,
+      description: guide.description,
+      datePublished: '2026-12-07',
+      dateModified: guide.updated,
+      inLanguage: 'en',
+      author: { '@type': 'Organization', name: 'CalcPulse Editorial Team' },
+      publisher: { '@type': 'Organization', name: 'CalcPulse' },
+      mainEntityOfPage: `https://calcpulse.pages.dev/guides/${guide.slug}/`,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={guide.title} description={guide.description} jsonLd={jsonLd} updated={guide.updated}>
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 py-12">
+    <nav class="text-sm text-ink-400" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-ink-600">Home</a> <span aria-hidden="true">/</span>
+      <a href="/guides/" class="hover:text-ink-600">Guides</a> <span aria-hidden="true">/</span>
+      Small-business finance
+    </nav>
+
+    <article class="mt-4">
+      <header class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-pulse-600">Small-business finance</p>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-ink-950 leading-tight">
+          Thirty percent, fifteen, or ten: the store's cut sets your price
+        </h1>
+        <p class="mt-4 text-lg text-ink-600 leading-relaxed">
+          The commission a store charges is a pricing decision wearing a platform fee. Apple's standard rate takes 30 percent of a paid app and an in-app purchase, its small business program takes 15, and some subscriptions in the EU take 10 after the first year. On the same 9.99 dollar plan those rates leave three different amounts in the bank, and the gap is often the entire margin.
+        </p>
+        <p class="mt-4 text-sm text-ink-400">
+          Reviewed 2026-12-07 · 4 min read · by CalcPulse Editorial Team · calculator runs in your browser
+        </p>
+      </header>
+
+      <div class="prose prose-ink mt-10 max-w-3xl">
+        <h2>The three rates and who qualifies</h2>
+        <p>The standard commission on paid apps and in-app purchases is 30 percent. The small business program reduces it to 15 for developers who earned no more than one million dollars in proceeds in the prior calendar year and stay under that line in the current one, counting every associated developer account that shares ownership or control. New developers qualify from the start, and enrollment means accepting the paid apps agreement and listing any associated accounts.</p>
+        <p>A third rate exists for developers on the alternative terms in the EU, where Apple offers 10 percent on subscriptions after their first year for small business participants. The rate is not available everywhere and not to every app, so it belongs in a European pricing model as a scenario rather than a base case. The program also adjusts proceeds fifteen days after the end of the fiscal month in which enrollment is approved, which matters for the first payout rather than the first sale.</p>
+
+        <h2>The same subscription at three rates</h2>
+        <p>Take a 9.99 dollar monthly subscription with a thousand subscribers. Gross revenue is 119,880 dollars a year. At 30 percent the store keeps 35,964 and the developer keeps 83,916; at 15 percent the store keeps 17,982 and the developer keeps 101,898; at 10 percent the developer keeps 107,892. The spread between the first two rows is 17,982 dollars a year, which is about 1.5 months of gross revenue.</p>
+        <p>Per subscriber the numbers are easier to hold in the head. Thirty percent takes 35.96 dollars a year from a 9.99 dollar plan, fifteen percent takes 17.98, and ten percent takes 11.99. Those are not rounding differences around a fee; they decide whether the plan can afford a support agent, a server and a paid acquisition cost of eight dollars a customer.</p>
+        <p>An annual plan moves the same arithmetic to a larger number. A 99.99 dollar yearly subscription with a thousand buyers is 99,990 dollars of gross revenue, which leaves 84,991 dollars at 15 percent and 69,993 at 30 percent. The 14,998 dollar gap is the annual version of the monthly gap, and it is the reason a developer who qualifies for the program should enroll before the first renewal cycle rather than after it.</p>
+      </div>
+
+      <PaymentFeeCalculator />
+
+      <div class="prose prose-ink mt-10 max-w-3xl">
+        <h2>The threshold is a cliff, not a slope</h2>
+        <p>The one million dollar line is measured on proceeds, which are sales net of Apple's commission and certain taxes and adjustments, across all associated accounts. A developer who crosses it during the year drops to the standard rate on future sales, and a developer whose proceeds fall below it in a later year can re-qualify the year after. The rule is written as a threshold rather than a taper, so a good quarter can raise the commission on the next one.</p>
+        <p>That creates a planning question rather than an accounting one. A business near the line should model the year at both rates, and it should count app transfers, because proceeds follow the app and attach to every account that initiates or accepts a transfer. For most small teams the line is far away and the answer is simply to enroll, but a studio running several apps under one owner needs the combined figure before it assumes 15 percent.</p>
+
+        <h2>What the commission already pays for</h2>
+        <p>The commission is not only a toll. It includes payment processing, store billing, handling of refunds and chargebacks, tax collection in the markets the store sells in, and the distribution that puts the app in front of a buyer. A developer who sells the same subscription on a web page pays a processor roughly 3 percent, and then owns the refunds, the tax registration and the dispute handling that the store absorbed.</p>
+        <p>That comparison is the one to make before moving a checkout off the store. Saving 27 points of commission sounds decisive until the web path adds a payment provider, a subscription billing tool, tax software and the staff time to run them, plus the conversion lost when a buyer has to leave the app to pay. For a small team the store's 15 percent is often cheaper than the stack that replaces it, and for a large one the arithmetic reverses.</p>
+
+        <h2>What to do before the next renewal</h2>
+        <p>Enroll in the small business program before launch, not after the first payout. Eligibility is set by the prior year for existing developers, but a new developer qualifies at once, and the adjusted proceeds begin fifteen days after the fiscal month of approval. An app that launches without enrollment spends its first weeks at 30 percent and cannot reclaim the difference retroactively for that period.</p>
+        <p>Then price the plan against the rate that actually applies. A 9.99 dollar subscription at 15 percent nets 8.49 a month, and at 30 percent it nets 6.99, so a team that set the price under the standard rate has 1.50 a month less room for support and hosting than it planned. The same arithmetic applies to annual plans and to any introductory offer, because the commission follows what the buyer pays rather than the list price.</p>
+
+        <h2>What to check this week</h2>
+        <ul>
+          <li>Enroll in the small business program before the first paid sale, not after it</li>
+          <li>Model the year at 30 and at 15 percent if proceeds are anywhere near one million dollars</li>
+          <li>Add associated developer accounts and app transfers to the proceeds total</li>
+          <li>Price the subscription from the net amount after commission, not from the list price</li>
+          <li>Compare a web checkout with the full cost of processor, billing tool and tax handling</li>
+        </ul>
+      </div>
+
+      <section class="mt-12 max-w-3xl">
+        <h2 class="text-xl font-semibold text-ink-950">Questions this guide gets</h2>
+        <dl class="mt-4 divide-y divide-ink-200 border-y border-ink-200">
+          {
+            faq.map((item) => (
+              <div class="py-4">
+                <dt class="font-medium text-ink-950">{item.q}</dt>
+                <dd class="mt-1.5 text-sm leading-relaxed text-ink-600">{item.a}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <aside class="mt-12 max-w-3xl rounded-xl border border-ink-200 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink-400">Run the numbers</p>
+        <p class="mt-1 font-semibold text-ink-950">The Payment fee calculator is on this page</p>
+        <p class="mt-1 text-sm text-ink-600">
+          The same arithmetic drives the rest of the site. If this guide was the closest one to your
+          question, one of these is usually the next:
+        </p>
+        <ul class="mt-3 text-sm">
+        <li class="mt-2">
+          <a href="/guides/ai-api-cost-calculator/" class="font-medium text-ink-950 hover:text-pulse-700">LLM API cost calculator</a><span class="text-ink-600"> — What your LLM feature actually costs per month</span>
+        </li>
+        <li class="mt-2">
+          <a href="/guides/saas-break-even-calculator/" class="font-medium text-ink-950 hover:text-pulse-700">SaaS break-even and ROI calculator</a><span class="text-ink-600"> — When does this subscription actually pay for itself?</span>
+        </li>
+        </ul>
+      </aside>
+
+      <aside class="mt-6 max-w-3xl rounded-xl border border-ink-200 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink-400">Paid tools</p>
+        <a href="https://stackverdict-8jj.pages.dev" rel="noopener" class="mt-1 block font-semibold text-ink-950 hover:text-pulse-700">
+          StackVerdict reviews the tools you would be paying for →
+        </a>
+        <p class="mt-1 text-sm text-ink-600">
+          The sibling site writes long, hands-on reviews of paid software. Read one before you put a
+          subscription on the same spreadsheet as the numbers above.
+        </p>
+      </aside>
+
+      <section class="mt-10 max-w-3xl text-sm text-ink-500">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-400">Prompted by</h2>
+        <p class="mt-2">
+          <a href="https://developer.apple.com/app-store/small-business-program/" rel="noopener" class="underline decoration-ink-300 hover:text-ink-700">
+            Reduced 15 percent commission for developers under one million dollars of proceeds, and 10 percent on some EU subscriptions
+          </a>
+          (Apple Developer, App Store Small Business Program, 0 points). The link is the discussion that
+          prompted this guide, not a source for its figures: every number on the page is an input you
+          set yourself.
+        </p>
+      </section>
+
+      <OfferSlot class="mt-4 max-w-3xl" />
+    </article>
+  </div>
+</BaseLayout>
