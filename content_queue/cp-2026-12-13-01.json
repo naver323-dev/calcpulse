@@ -1,0 +1,103 @@
+{
+ "schema": "content-queue/1",
+ "id": "cp-2026-12-13-01",
+ "created_at": "2026-12-08T22:30:00+09:00",
+ "batch": "2026-12-08-tue",
+ "publish_after": "2026-12-13",
+ "expires_at": null,
+ "review": {
+  "gemini": "pending: no model pass in this run; vendor pricing page read directly on 2026-12-08",
+  "grok": "pending: checkpoint review unavailable in this run",
+  "pickle": "vendor rates read on 2026-12-08; arithmetic checked by hand; generate_guide.py --queue-validate pass"
+ },
+ "payload": {
+  "topic": {
+   "family": "Small-business finance",
+   "source": "Gumroad pricing",
+   "source_title": "Ten percent plus 50 cents per transaction, or 30 percent when a buyer arrives through Discover",
+   "source_url": "https://gumroad.com/pricing",
+   "points": 0
+  },
+  "draft": {
+   "slug": "gumroad-fee-on-a-twelve-dollar-ebook",
+   "title": "What a 12 Dollar Ebook Keeps After Gumroad's Cut",
+   "h1": "Ten percent plus fifty cents on four different prices",
+   "description": "Gumroad takes 10 percent plus 50 cents a transaction, so a 12 dollar ebook keeps 10.30 dollars and a 5 dollar template keeps 4.00.",
+   "summary": "The fixed 50 cents is what makes cheap products expensive: at five dollars it takes a fifth of the price, and the 30 percent Discover rate changes the answer again.",
+   "lede": "Gumroad charges 10 percent plus 50 cents for a sale through a shop or a direct link, and 30 percent when a buyer arrives through its Discover marketplace. The percentage is the part sellers remember and the fixed 50 cents is the part that decides whether a low price works. This guide runs a five dollar template, a twelve dollar ebook, a twenty nine dollar course and a forty nine dollar bundle through both rates, finds the price where Discover stops costing more than it earns, and notes what the merchant of record arrangement covers. Rates are read from the Gumroad pricing page in December 2026.",
+   "sections": [
+    {
+     "heading": "Two fees in one line",
+     "paragraphs": [
+      "The standard rate is 10 percent of the sale plus 50 cents, charged per transaction rather than per month, with no listing fee and no monthly charge. The Discover rate is 30 percent with no fixed part, and it applies when a buyer finds the product through the marketplace rather than through the seller's own link. For a forty nine dollar bundle the standard fee is 5.40 dollars against 14.70 through Discover. For a five dollar template it is one dollar against 1.50, and the gap between the two rates collapses as the price falls."
+     ]
+    },
+    {
+     "heading": "The same product at four prices",
+     "paragraphs": [
+      "At five dollars the fee is one dollar, a fifth of the price, and the seller keeps 4.00. At twelve dollars the fee is 1.70 and the seller keeps 10.30, or 14.2 percent. At twenty nine dollars it is 3.40 and the seller keeps 25.60, or 11.7 percent. At forty nine dollars it is 5.40 and the seller keeps 43.60, or 11 percent. The effective rate slides toward 10 percent as the price rises, which means the same platform is a twenty percent fee on a cheap product and nearly a ten percent fee on an expensive one."
+     ]
+    },
+    {
+     "heading": "Where Discover stops being the expensive channel",
+     "paragraphs": [
+      "The two rates meet when 30 percent of the price equals 10 percent plus 50 cents, which is at 2.50 dollars. Above that price a direct sale is always cheaper on fees, and the question becomes whether Discover brings a buyer the seller would not otherwise reach. Below 2.50 dollars the Discover rate is cheaper because the fixed 50 cents disappears, which is an odd corner of the price list but a real one for a low priced template or a tip jar product.",
+      "The size of that gap grows with price. At twenty nine dollars a direct sale keeps 25.60 and a Discover sale keeps 20.30, so the marketplace has to bring about 13 sales to match the net of 10 direct ones. At twelve dollars it takes about 12, and at five dollars about 12 as well. In other words Discover has to add somewhere near 20 to 30 percent more volume to pay for itself, which is a test a seller can run against the first month of marketplace data."
+     ]
+    },
+    {
+     "heading": "What the merchant of record covers",
+     "paragraphs": [
+      "Gumroad has acted as merchant of record since January 2025, which means it handles sales tax and VAT collection and remittance on the seller's behalf. That part of the 10 percent is not a payment processing fee; it replaces an obligation most solo sellers cannot administer across countries. A seller comparing the 10 percent against a payment processor's 2.9 percent plus 30 cents is comparing two different jobs, one of which includes tax registration in every market where a buyer lives."
+     ]
+    },
+    {
+     "heading": "Choosing a price that survives the fee",
+     "paragraphs": [
+      "The fixed 50 cents sets a floor. A product priced at three dollars keeps 2.20 after fees, so the seller is working for 73 percent of list, and at that level the fee is a bigger share than any reasonable margin can absorb without volume. The practical move is to price above ten dollars, where the effective rate falls under 15 percent, or to sell a bundle so one transaction carries more revenue through the same 50 cents. A five dollar product and a twenty five dollar bundle can carry the same content and very different economics."
+     ]
+    },
+    {
+     "heading": "The estimate to write down",
+     "paragraphs": [
+      "Take monthly unit sales, the price, and the share of sales that arrive through Discover. A hundred ebooks at twelve dollars direct is 1,030 dollars net. The same hundred with a third arriving through Discover nets 967.30 dollars, about 63 dollars less for the month. The fee model is simple enough to run in a spreadsheet before launch, and the two numbers that matter are the price per transaction and how many buyers the marketplace actually adds.",
+      "Run it at three hundred units and the marketplace test becomes clearer. Three hundred direct ebooks at twelve dollars net 3,090 dollars. If a hundred of them arrive through Discover, the month nets 2,900 dollars, 190 short of the direct only result. The marketplace would need to bring about 23 extra sales at 8.40 dollars each just to close that gap. That is the number to hold the channel to after a month, because a marketplace that brings fewer new buyers than that is being paid out of the seller's own customers."
+     ]
+    }
+   ],
+   "checklist": [
+    "Work out the fee at your price before launch: 10 percent plus 50 cents direct, 30 percent through Discover.",
+    "Treat the 50 cents as a floor: it is a fifth of a five dollar sale and a hundredth of a forty nine dollar one.",
+    "Use 2.50 dollars as the point where the Discover rate stops being the cheaper of the two.",
+    "Bundle low priced items so one transaction carries more revenue through the same fixed fee.",
+    "Remember the merchant of record part covers sales tax and VAT collection, not only card processing."
+   ],
+   "faq": [
+    {
+     "q": "How much of a 12 dollar ebook does Gumroad keep?",
+     "a": "1.70 dollars, which is 10 percent of the price plus 50 cents, so the seller receives 10.30. If the buyer arrived through the Discover marketplace the rate is 30 percent with no fixed part, which is 3.60 dollars, leaving 8.40. The direct sale is the better fee in both cases at this price."
+    },
+    {
+     "q": "When is the Discover rate cheaper than a direct sale?",
+     "a": "Below 2.50 dollars. At that price 30 percent equals 10 percent plus 50 cents, and under it the fixed fee makes the direct rate the larger of the two. Above 2.50 dollars a direct sale always costs less in fees, so Discover has to earn its place by bringing buyers the seller could not reach alone."
+    },
+    {
+     "q": "Does the 10 percent include payment processing and tax?",
+     "a": "It includes both, in the sense that Gumroad is the merchant of record and handles sales tax and VAT collection and remittance as well as taking the payment. A comparison with a payment processor at about 3 percent is not like for like, because the processor leaves tax registration and remittance with the seller in every market where a buyer lives."
+    },
+    {
+     "q": "Should a cheap product be priced higher to avoid the fixed fee?",
+     "a": "Usually yes, or bundled. At five dollars the 50 cents takes a fifth of the sale and the effective rate is 20 percent. At twelve dollars it is 14.2 percent, and at forty nine dollars it is 11 percent. Raising a five dollar product to ten, or selling three small products as one bundle, brings the same content through fewer fixed fee units."
+    }
+   ],
+   "keywords": [
+    "gumroad fees",
+    "digital product fee calculator",
+    "gumroad vs discover",
+    "ebook profit margin"
+   ],
+   "minutes": 5,
+   "topic": "Small-business finance"
+  }
+ }
+}

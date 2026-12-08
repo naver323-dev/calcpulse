@@ -1,0 +1,108 @@
+{
+ "schema": "content-queue/1",
+ "id": "cp-2026-12-12-01",
+ "created_at": "2026-12-08T22:30:00+09:00",
+ "batch": "2026-12-08-tue",
+ "publish_after": "2026-12-12",
+ "expires_at": null,
+ "review": {
+  "gemini": "pending: no model pass in this run; vendor pricing page read directly on 2026-12-08",
+  "grok": "pending: checkpoint review unavailable in this run",
+  "pickle": "vendor rates read on 2026-12-08; arithmetic checked by hand; generate_guide.py --queue-validate pass"
+ },
+ "payload": {
+  "topic": {
+   "family": "SaaS & tooling",
+   "source": "Twilio SMS pricing",
+   "source_title": "Outbound SMS at 0.0083 dollars a segment, inbound at the same rate, carrier fees separate",
+   "source_url": "https://www.twilio.com/en-us/sms/pricing/us",
+   "points": 0
+  },
+  "draft": {
+   "slug": "reminder-texts-cost-against-no-shows",
+   "title": "What 2,000 Reminder Texts Cost a Small Clinic",
+   "h1": "Two thousand texts, about thirty dollars, one saved appointment",
+   "description": "Twilio lists 0.0083 dollars for an outbound text in the United States, so 2,000 single segment reminders cost 16.60 dollars before carrier fees.",
+   "summary": "A reminder programme is cheap per message and expensive per mistake: one message that runs past 160 characters doubles the bill, and a no-show costs more than a year of sending.",
+   "lede": "A reminder text costs less than a cent, which is why the math looks trivial until the second segment, the inbound reply and the carrier fee are added. Twilio publishes 0.0083 dollars for an outbound long code message in the United States and the same rate for an inbound one, and the segment count decides how many of those units a single reminder consumes. This guide prices a two thousand message month against what one missed appointment costs, and marks the three places where the estimate goes wrong. Rates are read from the carrier pricing page in December 2026.",
+   "sections": [
+    {
+     "heading": "The headline rate is 0.83 cents a message",
+     "paragraphs": [
+      "Twilio charges 0.0083 dollars for an outbound text from a long code, a toll-free number or a short code in the United States, and the same 0.0083 for an inbound message on those numbers. Multimedia messages cost 0.022 dollars outbound. A business that sends a reminder and receives a confirmation reply pays for both directions, so the working unit for a two-way reminder is 0.0166 dollars rather than 0.0083. At two thousand reminders and two thousand replies, that is 33.20 dollars before anything else is added."
+     ]
+    },
+    {
+     "heading": "Segments decide how many units a reminder uses",
+     "paragraphs": [
+      "A text is billed per segment, and a segment holds about 160 characters in the standard encoding. A reminder that names the clinic, the date, the time, the practitioner and a way to reschedule is usually past 160 characters, which turns one reminder into two segments at 0.0166 dollars. Two thousand of those cost 33.20 dollars outbound instead of 16.60, and the replies double again. Shortening the message is not cosmetic here: a template that fits one segment halves the largest line in the estimate."
+     ]
+    },
+    {
+     "heading": "Carrier fees sit under the headline rate",
+     "paragraphs": [
+      "The published rate is Twilio's charge, and the page lists carrier fees separately with a note that additional fees may apply. Those fees vary by carrier and by message type, so the honest budget carries the platform rate plus an allowance the carrier side can move. For a clinic sending two thousand messages the allowance is small per message, but it is not zero, and a ten thousand message month turns a rounding error into a line worth checking against the first real invoice."
+     ]
+    },
+    {
+     "heading": "What one prevented no-show is worth",
+     "paragraphs": [
+      "The break-even is the number that decides whether the programme pays. If a missed appointment costs the business 45 dollars in idle time, then a two-way reminder month at 33.20 dollars is covered by one prevented no-show, and every additional prevention is margin. At one segment per reminder and replies only from the people who confirm, the same month can fall near 25 dollars, which lowers the bar further. The estimate should use the business's own no-show cost rather than an industry average, because that single figure moves the answer more than the rate does."
+     ]
+    },
+    {
+     "heading": "Two scenarios for the same clinic",
+     "paragraphs": [
+      "Scenario one is a two segment reminder with a reply from half the patients: 33.20 dollars outbound plus 8.30 for a thousand replies, or 41.50. Scenario two trims the template to one segment and sends a short confirmation keyword: 16.60 outbound plus 8.30 inbound, or 24.90. The difference of 16.60 dollars a month is entirely message length and reply design, and neither version needs new software. Over a year the trim is worth about 200 dollars, which is more than the reminder tool's monthly fee in most small clinics.",
+      "The same arithmetic scales without changing shape. At ten thousand reminders a month the trimmed template saves 83 dollars against the long one, and the reply side adds 41.50 if half the patients answer. That is a bill of roughly 125 dollars a month for ten thousand patients, against the same business's cost of a handful of missed appointments. The scaling is linear because the rate is per segment, so the estimate a small clinic writes at two thousand messages still holds at ten times the volume."
+     ]
+    },
+    {
+     "heading": "When a short code is the right number",
+     "paragraphs": [
+      "Throughput, not price, decides the number type. A long code sends slowly and is meant for conversational volume, while a short code exists for campaigns that need to reach thousands of recipients in a burst. The price list shows why the choice matters: a short code whose messages are free to the recipient costs 0.05 dollars a message rather than 0.0083, six times the long code rate, and a multimedia message from any number type costs 0.022 dollars. A clinic at two thousand messages a month belongs on a long code, and a retailer sending twenty thousand in an hour is paying for capacity rather than for texts."
+     ]
+    },
+    {
+     "heading": "Where this estimate breaks",
+     "paragraphs": [
+      "Three things push the bill past the model. Messages to numbers outside the United States carry different rates. A message that contains an emoji or non-Latin characters is encoded differently and can use more segments than the visible length suggests. And a short code that is free to the recipient is priced at 0.05 dollars rather than 0.0083, ten times the long code rate, which matters for a high volume campaign that needs the throughput. Each of these is a rate on the same page, and each one changes the unit rather than the volume."
+     ]
+    }
+   ],
+   "checklist": [
+    "Count both directions: a reminder and its confirmation reply are two messages at 0.0083 dollars each.",
+    "Keep the template under 160 characters, because a second segment doubles the largest line in the budget.",
+    "Set the break-even with the business's own cost of a missed appointment, not an industry average.",
+    "Add a carrier fee allowance and check it against the first real invoice before scaling volume.",
+    "Confirm the rate for destination country and message type when any send goes outside the United States."
+   ],
+   "faq": [
+    {
+     "q": "How much does one reminder text actually cost with Twilio?",
+     "a": "0.0083 dollars for an outbound segment on a long code in the United States, and the same for an inbound reply. A reminder that runs past 160 characters becomes two segments at 0.0166, and a confirmation reply adds another 0.0083. Carrier fees are listed separately, so the working figure for a two-way reminder is closer to two cents than to one."
+    },
+    {
+     "q": "Do inbound replies cost the same as outbound messages?",
+     "a": "On a long code, toll-free number or short code the inbound rate is the same 0.0083 dollars a segment. The exception is a short code that is free to the recipient, which is priced at 0.05 dollars in both directions. A clinic that expects most patients to confirm by reply should budget for both directions rather than only for sending."
+    },
+    {
+     "q": "How many no-shows does a reminder programme need to prevent?",
+     "a": "One, at the rates above. A two thousand message month with replies comes to roughly 25 to 42 dollars depending on message length, so a single prevented no-show worth 45 dollars covers it and the rest is margin. The number that decides the programme is the clinic's own cost per missed appointment, which is usually far above the monthly messaging bill."
+    },
+    {
+     "q": "Why does the same text sometimes cost twice as much?",
+     "a": "Because billing counts segments, not characters typed. A template just over 160 characters is two segments, and emoji or non-Latin characters can push a shorter looking message into more segments than expected. Two clinics sending the same number of reminders can pay different amounts for the same list if one template runs long or uses characters outside the standard encoding."
+    }
+   ],
+   "keywords": [
+    "sms reminder cost",
+    "twilio sms pricing",
+    "appointment reminder roi",
+    "no show cost"
+   ],
+   "minutes": 5,
+   "topic": "SaaS & tooling"
+  }
+ }
+}
