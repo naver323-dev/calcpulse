@@ -189,6 +189,16 @@
       "source_url": "https://developer.apple.com/app-store/small-business-program/",
       "model": "queue:cp-2026-12-06-01",
       "published_at": "2026-12-07T09:54:02+00:00"
+    },
+    {
+      "date": "2026-12-08",
+      "slug": "design-team-seat-mix-cost",
+      "title": "What a Design Team Costs When Two People Design",
+      "family": "SaaS & tooling",
+      "source": "Figma pricing",
+      "source_url": "https://www.figma.com/pricing/",
+      "model": "queue:cp-2026-12-07-01",
+      "published_at": "2026-12-08T11:54:33+00:00"
     }
   ],
   "skips": [],
@@ -306,6 +316,12 @@
       "mode": "generate",
       "slug": "app-store-commission-per-subscription",
       "model": "queue:cp-2026-12-06-01"
+    },
+    {
+      "date": "2026-12-08",
+      "mode": "generate",
+      "slug": "design-team-seat-mix-cost",
+      "model": "queue:cp-2026-12-07-01"
     }
   ]
 }

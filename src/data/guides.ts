@@ -338,6 +338,20 @@ export const guides: Guide[] = [
     keywords: ["app store commission", "apple small business program", "subscription app margin", "in app purchase fees"],
     topic: "Small-business finance",
   },
+  {
+    slug: "design-team-seat-mix-cost",
+    title: "What a Design Team Costs When Two People Design",
+    h1: "Seat types decide the bill before the plan does",
+    description:
+      "Figma charges 16 dollars for a full seat, 12 for a developer and 3 for a collaborator, so a seven-person team can pay for two designers.",
+    summary:
+      "Two full seats, two developer seats and three collaborators cost 65 dollars a month, while seven full seats cost 112, and the difference is a permission decision rather than a feature one.",
+    calculator: "SaaS break-even and ROI calculator",
+    updated: '2026-12-08',
+    minutes: 4,
+    keywords: ["figma seat pricing", "design tool cost per seat", "developer seat vs full seat", "design team software budget"],
+    topic: "SaaS & tooling",
+  },
 ];
 
 export const guideBySlug = (slug: string): Guide => {
