@@ -50,9 +50,9 @@ export interface LogEntry {
 
 /** Counts printed by each suite of `npm test`, re-checked before this entry shipped. */
 export const checkSuites: { suite: string; count: number; command: string }[] = [
-  { suite: 'Arithmetic', count: 15, command: 'test:calc' },
-  { suite: 'DOM wiring', count: 4, command: 'test:dom' },
-  { suite: 'Pipeline', count: 27, command: 'test:pipeline' },
+  { suite: 'Arithmetic', count: 19, command: 'test:calc' },
+  { suite: 'DOM wiring', count: 5, command: 'test:dom' },
+  { suite: 'Pipeline', count: 36, command: 'test:pipeline' },
   { suite: 'Content queue', count: 11, command: 'test:queue' },
 ];
 
@@ -117,7 +117,7 @@ export const logEntries: LogEntry[] = [
       },
       {
         label: 'Automated checks',
-        value: `${automatedChecks} / ${automatedChecks}`,
+        value: '57 / 57',
         note: '15 arithmetic, 4 DOM-wiring, 27 pipeline and 11 content-queue checks. npm test runs all of them, plus the deployment guard, before a publish.',
       },
       {
@@ -215,7 +215,7 @@ export const logEntries: LogEntry[] = [
       },
       {
         label: 'Automated checks',
-        value: `${automatedChecks} / ${automatedChecks}`,
+        value: '57 / 57',
         note: '15 arithmetic, 4 DOM-wiring, 27 pipeline, 11 content-queue. The count shown on the log index; no check was added this entry.',
       },
       {
@@ -306,7 +306,7 @@ export const logEntries: LogEntry[] = [
       {
         label: 'Automated checks',
         value: '71 / 71',
-        note: '19 arithmetic, 5 DOM-wiring, 36 pipeline and 11 content-queue checks, as printed by npm test on 27 Nov. The badge above and the Day 1 entry still read 57, which was the count when that entry shipped; reconciling the two is an open item.',
+        note: '19 arithmetic, 5 DOM-wiring, 36 pipeline and 11 content-queue checks, as printed by npm test on 27 Nov. The Day 1 entry records 57, the count when that entry shipped.',
       },
       {
         label: 'Publishing slots, 23–26 Nov',
@@ -424,7 +424,7 @@ export const logEntries: LogEntry[] = [
       {
         label: 'Automated checks',
         value: '71 / 71',
-        note: '19 arithmetic, 5 DOM-wiring, 36 pipeline and 11 content-queue checks, as printed by npm test on 4 Dec. The badge on this page still reads 57, which was the count when Day 1 shipped.',
+        note: '19 arithmetic, 5 DOM-wiring, 36 pipeline and 11 content-queue checks, as printed by npm test on 4 Dec. The Day 1 entry records 57, the count when it shipped.',
       },
       {
         label: 'Posts on their own date, 1–3 Dec',
@@ -486,6 +486,137 @@ export const logEntries: LogEntry[] = [
       { label: 'What an LLM feature costs per month', href: '/guides/ai-api-cost-calculator/' },
       { label: 'The token bill is small; the pipeline around it is not', href: '/guides/reembedding-knowledge-base-cost/' },
       { label: 'What automated coding pipelines cost per merged pull request', href: '/guides/autonomous-agent-pr-cost/' },
+    ],
+  },
+  {
+    day: 5,
+    slug: 'day-005-a-quota-that-never-existed',
+    title:
+      'Day 5 — 0 of 3 dated drafts on time, $0.00 on day 21 — a validator reading the wrong table, and an index quota that was never there',
+    description:
+      'Five rejections traced to the table the validator picked, a queue rule that held two dated drafts all day, a third indexing request refused inside the reset window, and 402 lines deleted from a bot that produced three clicks in a week.',
+    summary:
+      'Three posts shipped and none of them carried its own date. The validator was reading a three-year table, the queue was obeying its own rule, and the index request has no quota to reset.',
+    published: '2026-12-08',
+    updated: '2026-12-08',
+    minutes: 5,
+    constraint: [
+      'The budget is $0.00 a month: no card on file, no paid tier, 30 to 60 minutes a day, and a figure that was not measured is written as not measured — which is why one row below says so.',
+      'This week the work moved off the pages and onto the two things that decide whether anyone sees one: a queue and an index. A sibling review site was rebuilt around a deal-first queue in 32 minutes on 5 December, from 55 of 4,559 public deals ranked by three-year cost. The rule written to protect that queue is half of what follows. The other half was never mine to write.',
+    ],
+    failures: [
+      {
+        title: 'Rejection #1–5 — the validator was reading the wrong table',
+        paragraphs: [
+          'The 6 December trigger exited 4 after five validation failures across three free models, each naming a missing price row, an "as of" footnote and two pros and cons. The draft was rewritten five times against a check looking at the wrong table: the detector picked the longest table on the page, which on a deal review is the three-year cost comparison.',
+          'It was fixed at 23:16 with a rule — a three-year table counts as pricing only when no other section has one — and the same draft passed unchanged. A second change merged at 09:52 gave a queued deal topic to the queue so the pipeline stops rewriting it. Failed 09:38, repaired 09:52, shipped 16:45.',
+        ],
+      },
+      {
+        title: 'The rule that protects the queue is the rule that stalls it',
+        paragraphs: [
+          'On 7 December the log read "deal first: leadocean is unpublished; queued posts without a tracked link wait". Two dated drafts waited behind a deal post. The 6th\'s exception covered a deal that already had a queued draft, not the queue against one that did not.',
+          'Of three dated drafts due 5–7 December, zero went out on their own date. Three posts did ship — twice the previous day\'s item, once a pipeline review — so the daily count looks healthy and the dated count reads 0 of 3. The queue holds two overdue, three ahead, none after 10 December.',
+        ],
+      },
+      {
+        title: 'The index request was refused a third time, and the pages are blocked anyway',
+        paragraphs: [
+          'Requests for ten URLs went in on 2, 5 and 7 December, each within fifteen minutes of midnight Pacific, on the theory that the quota resets then; each accepted zero. The property has no quota to reset, and has shown "site move in progress" since the 5 December address change. The sitemap reads "could not be fetched" while a direct fetch returns 200 with 42 URLs, so the retry schedule became a read-only weekly check.',
+          'Bing agrees: 40 of 40 sitemap URLs accepted, 30 sent separately, a live check saying "can be indexed", and the blog index plus four review URLs still Blocked. A support request went in (REQ00457541, ten days); the form allowed 500 characters and took 499. A submission report is a receipt, not a result.',
+        ],
+      },
+      {
+        title: 'A feature deleted because it produced no clicks',
+        paragraphs: [
+          'The shopping bot lost its Telegram product posts: 402 lines across seven files, +57 and −345, 100 tests passing, keeping admin alerts and the daily report. The case was arithmetic — seven-day clicks three, all on 2 December, zero orders, $0.00. Slots still filled 9 of 9; the disclosure held on 23 of 23 posts.',
+          'Syndication closed the same week with "Publication does not have an active Pro plan": the token works, the publication is free, the API is not. Connected and working are different states.',
+        ],
+      },
+    ],
+    numbersIntro:
+      'Each figure comes from a run list, a queue listing or a dashboard; the note says which.',
+    numbers: [
+      {
+        label: 'Infrastructure cost',
+        value: '$0.00 / month',
+        note: 'Static host free tier, workflow runs inside the free allowance, no paid model tier.',
+      },
+      {
+        label: 'Automated checks',
+        value: '71 / 71',
+        note: '19 arithmetic, 5 DOM-wiring, 36 pipeline and 11 content-queue, printed by npm test on 8 Dec. Day 1 records 57, the count when it shipped.',
+      },
+      {
+        label: 'Revenue',
+        value: '$0.00, 21 days',
+        note: 'No sale, refund or payout notification received between 17 November and 7 December.',
+      },
+      {
+        label: 'Pages live',
+        value: '26 posts / 23 guides',
+        note: 'Review-site sitemap and this site\'s guides listing on 7 Dec; 24 posts and 20 guides on 4 Dec.',
+      },
+      {
+        label: 'Time to rebuild the review site',
+        value: '32 min',
+        note: '02:41 to 03:13 on 5 Dec, one commit: 55 of 4,559 public deals, three-year cost tables, a 42-URL sitemap, 25 URLs to IndexNow.',
+      },
+      {
+        label: 'Dated drafts out on their own date, 5–7 Dec',
+        value: '0 of 3',
+        note: 'Queue items against publish dates in the run log. Three posts shipped in the window; none was the item dated that day.',
+      },
+      {
+        label: 'Queue on 7 Dec',
+        value: '2 overdue, 3 ahead, 0 after 10 Dec',
+        note: 'Review-site queue listing. This site\'s guide queue: four items, none dated after 10 Dec.',
+      },
+      {
+        label: 'Sessions, 7 days to 7 Dec',
+        value: '26, every one Direct',
+        note: 'Analytics overview. The top two cities, 7 and 4 sessions, are known datacenter locations; the largest other source is a single session.',
+      },
+      {
+        label: 'Daily active users, this site, 5–7 Dec',
+        value: '0, 0, 0',
+        note: 'Analytics, daily. The review site over the same three days: 4, 1, 1, against 17 on 4 Dec — the second wave of visitors lasted one day.',
+      },
+      {
+        label: 'Indexed URLs',
+        value: '2 of 42',
+        note: 'Search console, 7 Dec: 26 posts, the blog index, 9 categories and 6 fixed pages were submitted.',
+      },
+      {
+        label: 'Indexing requests accepted',
+        value: '0 of 10, three attempts',
+        note: '2, 5 and 7 Dec, each within fifteen minutes of 00:00 Pacific. Same quota message each time.',
+      },
+      {
+        label: 'Bing URLs still blocked',
+        value: '5+',
+        note: 'Index status report, 7 Dec: the blog index and four review URLs, while the sitemap report read 40 of 40 accepted.',
+      },
+      {
+        label: 'Lines removed from the shopping bot',
+        value: '402 in 7 files',
+        note: 'Commit diff, +57 and −345; 100 tests passed before and after.',
+      },
+      {
+        label: 'Search clicks on the review site',
+        value: 'not measured',
+        note: 'The performance report has read "processing" since the 5 Dec address change. No impressions are quoted, and none are estimated.',
+      },
+    ],
+    nextTest: [
+      'The last entry set five posts on their own date out of seven. Over the three days it could be measured the answer is 0 of 3, so the number stays and the mechanism changes: a held item is skipped and the next due one is taken, and a deal post goes first only as a dated item.',
+      'The second test is subtraction, because submission is not available: seven days, no new URLs, then count indexed URLs out of the 42 already submitted. More than 2 passes; if it is still 2, the weekly check becomes monthly and the effort goes back to the queues.',
+      'The budget is $0.00 and revenue $0.00 on day 21. The cost rule now has a clock — fourteen days without an attributed event and a step is deleted. The mirror went; the crosspost waits switched off. Next entry Friday.',
+    ],
+    tools: [
+      { label: 'What an LLM feature costs per month', href: '/guides/ai-api-cost-calculator/' },
+      { label: 'What automated coding pipelines cost per merged pull request', href: '/guides/autonomous-agent-pr-cost/' },
+      { label: 'Annual or monthly: what prepaying a tool saves', href: '/guides/annual-vs-monthly-tool-cost/' },
     ],
   },
 
