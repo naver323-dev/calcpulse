@@ -9,6 +9,7 @@
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { logEntries, automatedChecks, infraCostUsd } from '../../data/buildlog';
+import { gumroadListingUrl } from '../../lib/gumroad';
 
 export function getStaticPaths() {
   return logEntries.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
@@ -20,10 +21,10 @@ const origin = (Astro.site ?? new URL('https://calcpulse.pages.dev')).origin;
 // Checkout stays off-site. The URLs are the verified listings; the build environment
 // can override them without touching this page (same pattern as /vault/).
 const vaultUrl =
-  (import.meta.env.PUBLIC_GUMROAD_VAULT_URL ?? '').trim() ||
+  gumroadListingUrl(import.meta.env.PUBLIC_GUMROAD_VAULT_URL) ||
   'https://calcpulse.gumroad.com/l/ai-workflow-vault';
 const datasetUrl =
-  (import.meta.env.PUBLIC_GUMROAD_DATASET_URL ?? '').trim() ||
+  gumroadListingUrl(import.meta.env.PUBLIC_GUMROAD_DATASET_URL) ||
   'https://calcpulse.gumroad.com/l/calcpulse-opendata-weekly';
 
 const logId = `day-${String(entry.day).padStart(3, '0')}`;

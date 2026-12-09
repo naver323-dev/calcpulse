@@ -88,6 +88,13 @@ HARD_BANS: tuple[str, ...] = (
     'href="#"',
     "TODO(",
     "<input type=\"password\"",
+    # A checkout link without the seller subdomain: Gumroad permalinks are only unique
+    # per seller, so `gumroad.com/l/<permalink>` can resolve to someone else's product
+    # (2026-12-10: the vault permalink resolved to a different seller's $29 listing).
+    # Every shipping link goes through src/lib/gumroad.ts, so a bare one is a regression.
+    'href="https://gumroad.com/l/',
+    'href="http://gumroad.com/l/',
+    'href="https://www.gumroad.com/l/',
     # The publisher's legal name is never published: the site, the products and
     # their metadata speak as CalcPulse / CalcPulse Editorial Team only.
     "김호빈",

@@ -15,12 +15,13 @@ import rawMeeting from '../data/vault-samples/02-meeting-notes-to-actions.md?raw
 import rawCompressor from '../data/vault-samples/10-prompt-compressor.md?raw';
 import rawRetry from '../data/vault-samples/04_retry_backoff.py?raw';
 import { samplePrompt } from '../lib/vault';
+import { gumroadListingUrl } from '../lib/gumroad';
 
 const meeting = samplePrompt(rawMeeting);
 const compressor = samplePrompt(rawCompressor);
 const retryCode = rawRetry.trim();
 
-const gumroadUrl = (import.meta.env.PUBLIC_GUMROAD_VAULT_URL ?? '').trim();
+const gumroadUrl = gumroadListingUrl(import.meta.env.PUBLIC_GUMROAD_VAULT_URL);
 const onSale = gumroadUrl.length > 0;
 
 const description =

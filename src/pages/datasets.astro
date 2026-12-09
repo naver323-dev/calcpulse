@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import sample from '../data/dataset-sample.json';
+import { gumroadListingUrl } from '../lib/gumroad';
 
 const description =
   'A free weekly sample of CalcPulse Open-Data Weekly: 14 public macro and AI-ecosystem series with the week-over-week change, a 12-period z-score and an outlier flag.';
@@ -8,8 +9,9 @@ const description =
 // The Gumroad listing URL arrives through the build environment (P2 uses
 // PUBLIC_GUMROAD_VAULT_URL for the same reason). While it is empty the page renders
 // the free sample only — the site never ships a dead "buy" link.
-const listingUrl =
-  import.meta.env.PUBLIC_GUMROAD_DATASET_URL ?? import.meta.env.PUBLIC_DATASET_URL ?? '';
+const listingUrl = gumroadListingUrl(
+  import.meta.env.PUBLIC_GUMROAD_DATASET_URL ?? import.meta.env.PUBLIC_DATASET_URL ?? '',
+);
 const sampleFile = `/datasets/calcpulse-open-data-sample-${sample.week}.csv`;
 
 const fmt = (value: number | null, unit: string): string => {
