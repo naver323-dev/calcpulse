@@ -199,6 +199,16 @@
       "source_url": "https://www.figma.com/pricing/",
       "model": "queue:cp-2026-12-07-01",
       "published_at": "2026-12-08T11:54:33+00:00"
+    },
+    {
+      "date": "2026-12-09",
+      "slug": "meeting-transcription-cost-per-hour",
+      "title": "What an Hour of Meeting Audio Costs to Transcribe",
+      "family": "AI cost",
+      "source": "Deepgram pricing",
+      "source_url": "https://deepgram.com/pricing",
+      "model": "queue:cp-2026-12-08-01",
+      "published_at": "2026-12-09T12:52:19+00:00"
     }
   ],
   "skips": [],
@@ -322,6 +332,12 @@
       "mode": "generate",
       "slug": "design-team-seat-mix-cost",
       "model": "queue:cp-2026-12-07-01"
+    },
+    {
+      "date": "2026-12-09",
+      "mode": "generate",
+      "slug": "meeting-transcription-cost-per-hour",
+      "model": "queue:cp-2026-12-08-01"
     }
   ]
 }

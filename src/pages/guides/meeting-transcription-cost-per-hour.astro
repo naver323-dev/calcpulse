@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { guideBySlug } from '../../data/guides';
+import OfferSlot from '../../components/OfferSlot.astro';
+import LlmApiCostCalculator from '../../components/LlmApiCostCalculator.astro';
+
+const guide = guideBySlug('meeting-transcription-cost-per-hour');
+
+const faq = [
+  {
+    q: "Is it cheaper to transcribe after the call or live?",
+    a: "Pre-recorded is cheaper per minute, 0.0043 dollars against 0.0048 on the same model family, and the difference is about 12 percent at list rates. Live transcription buys captions and prompts while the call is running, which pre-recorded cannot do. A team that only reads notes afterwards should send the file after the call, and a team building live captions should budget the streaming rate plus the add-ons that make the live text usable.",
+  },
+  {
+    q: "How much does speaker diarization add to the bill?",
+    a: "Diarization adds 0.0020 dollars a minute on the streaming rates, which turns 0.0048 into 0.0068 a minute. At forty hours a month that is 16.32 dollars instead of 11.52, and at a hundred hours it is 40.80 instead of 28.80. If the notes are read by one person it is usually unnecessary; if the transcript is shared with people who did not attend, it is often the add-on that makes the text worth reading.",
+  },
+  {
+    q: "Does the 200 dollar free credit cover a small team?",
+    a: "For a while. At 10.32 dollars a month for forty hours of pre-recorded audio, 200 dollars covers roughly nineteen months, and a team recording a hundred hours a month would use it in under five months. The credit is a way to test accuracy on real calls without a purchase order, not a permanent discount, so the budget should assume the pay-as-you-go rate from the start.",
+  },
+  {
+    q: "What does forty hours of meetings cost a month?",
+    a: "At the pre-recorded monolingual rate of 0.0043 dollars a minute, 2,400 minutes cost 10.32 dollars a month and 123.84 a year. With diarization on the streaming rate the same forty hours costs 16.32 dollars a month. The figure is small enough that the practical question is which model handles the languages and accents in the room, rather than which vendor saves two dollars.",
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: guide.h1,
+      description: guide.description,
+      datePublished: '2026-12-09',
+      dateModified: guide.updated,
+      inLanguage: 'en',
+      author: { '@type': 'Organization', name: 'CalcPulse Editorial Team' },
+      publisher: { '@type': 'Organization', name: 'CalcPulse' },
+      mainEntityOfPage: `https://calcpulse.pages.dev/guides/${guide.slug}/`,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={guide.title} description={guide.description} jsonLd={jsonLd} updated={guide.updated}>
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 py-12">
+    <nav class="text-sm text-ink-400" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-ink-600">Home</a> <span aria-hidden="true">/</span>
+      <a href="/guides/" class="hover:text-ink-600">Guides</a> <span aria-hidden="true">/</span>
+      AI cost
+    </nav>
+
+    <article class="mt-4">
+      <header class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-pulse-600">AI cost</p>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-ink-950 leading-tight">
+          What an hour of meeting audio costs across three rates
+        </h1>
+        <p class="mt-4 text-lg text-ink-600 leading-relaxed">
+          A transcription rate looks trivial per minute and stops being trivial per meeting hour. Deepgram publishes 0.0043 dollars a minute for pre-recorded speech recognition on its Nova-3 monolingual model, which is 0.258 dollars for an hour of audio. A team that records forty hours of meetings a month is therefore buying about ten dollars of transcription, and the number only becomes a budget question once add-ons and streaming rates are counted.
+        </p>
+        <p class="mt-4 text-sm text-ink-400">
+          Reviewed 2026-12-09 · 4 min read · by CalcPulse Editorial Team · calculator runs in your browser
+        </p>
+      </header>
+
+      <div class="prose prose-ink mt-10 max-w-3xl">
+        <h2>The per-minute rate hides the hourly number</h2>
+        <p>Vendors quote speech recognition per minute because that is how the meter runs, and buyers think in meetings. The conversion is simple: sixty minutes at 0.0043 dollars is 0.258 dollars, and forty hours is 2,400 minutes, or 10.32 dollars a month. The same arithmetic at 0.0048 dollars a minute, the streaming Nova-3 rate, gives 0.288 dollars an hour and 11.52 dollars for the month. A price list quoted to four decimal places is not hiding anything; it is simply measured in a unit nobody schedules in.</p>
+        <p>The number that matters to a budget is the monthly total, and it moves with the hours recorded rather than with the headcount. Ten people in one weekly call and one person recording every interview can produce the same hours and the same bill.</p>
+        <p>It also explains why two teams with the same headcount can report very different bills. A support team that transcribes every call records far more audio than an engineering team with one standup a day, and the meter does not know how many people were listening.</p>
+
+        <h2>Three rates, three monthly bills</h2>
+        <p>The page lists 0.0043 dollars a minute for pre-recorded Nova-3 monolingual, 0.0052 for the multilingual model, 0.0048 for Whisper Large through the same API, 0.0048 for streaming Nova-3 and 0.0065 for streaming Flux in English. At forty hours a month the pre-recorded monolingual rate costs 10.32 dollars, the multilingual rate 12.48 and Flux English 15.60. The gap between the cheapest and the most expensive option is under six dollars at that volume, which is smaller than the cost of picking the wrong model for the language spoken on the call.</p>
+        <p>That ordering is worth keeping straight when a vendor quotes one number in a comparison table. The cheap rate applies to one model in one language mode, and a mixed-language standup sits at 0.0052 or higher.</p>
+      </div>
+
+      <LlmApiCostCalculator />
+
+      <div class="prose prose-ink mt-10 max-w-3xl">
+        <h2>Add-ons are where the rate doubles</h2>
+        <p>Redaction, speaker diarization and keyterm prompting are billed on top of transcription, and the page prices them per minute on streaming. Redaction adds 0.0020 dollars a minute, diarization 0.0020, keyterm prompting 0.0013 and entity detection 0.0017. A pipeline that turns on diarization alone moves from 0.0048 to 0.0068 a minute, which is 16.32 dollars for forty hours instead of 11.52. Turning on all four takes the rate to 0.0118 a minute and the month to 28.32 dollars for the same audio, so the transcription line on the invoice is rarely the whole line.</p>
+
+        <h2>Pre-recorded or streaming decides the unit</h2>
+        <p>A meeting recorder can send the file after the call or stream it live. Pre-recorded is cheaper, 0.0043 against 0.0048, and it is the right default for notes that are read later. Streaming is what live captions and in-call prompts need, and it costs about 12 percent more at the same volume. For a team that records forty hours and reads a summary afterwards, the pre-recorded path costs 10.32 dollars a month, while a product that transcribes every call as it happens pays 11.52 for the same minutes before any add-on is switched on.</p>
+
+        <h2>Where the estimate breaks</h2>
+        <p>Three things move the estimate. Billing is per second rather than in minute blocks, so a 22-minute call costs 22 minutes. The 200 dollar free credit absorbs the first months of a small team entirely, which makes a trial feel cheaper than the steady state. And the Growth tier, prepaid credits from 4,000 dollars a year, cuts the pre-recorded rate to 0.0036 dollars a minute, or 8.64 dollars for forty hours, but that tier only pays off for a team that already knows it will spend 4,000 dollars. Everyone below that volume should budget the pay-as-you-go rate.</p>
+
+        <h2>A budget a team can write down</h2>
+        <p>Multiply the hours recorded in a month by 60, then by the per-minute rate, then add the add-ons that will run on every minute. Forty hours with diarization on streaming is 2,400 minutes at 0.0068 dollars, 16.32 dollars a month and 195.84 a year. A hundred hours a month is 6,000 minutes, 40.80 dollars and 489.60 a year. Those are small numbers beside the cost of the meetings themselves, which is the useful conclusion: transcription is a rounding error against salaries, and the decision should rest on accuracy and language coverage rather than on a tenth of a cent.</p>
+
+        <h2>What to check this week</h2>
+        <ul>
+          <li>Count the hours of audio recorded in a normal month</li>
+          <li>Convert hours to minutes at 60 each and multiply by the per-minute rate</li>
+          <li>Add the add-ons that run on every minute, such as diarization or redaction</li>
+          <li>Decide whether the product needs streaming or pre-recorded transcription</li>
+          <li>Check the model language coverage, not only its price</li>
+        </ul>
+      </div>
+
+      <section class="mt-12 max-w-3xl">
+        <h2 class="text-xl font-semibold text-ink-950">Questions this guide gets</h2>
+        <dl class="mt-4 divide-y divide-ink-200 border-y border-ink-200">
+          {
+            faq.map((item) => (
+              <div class="py-4">
+                <dt class="font-medium text-ink-950">{item.q}</dt>
+                <dd class="mt-1.5 text-sm leading-relaxed text-ink-600">{item.a}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <aside class="mt-12 max-w-3xl rounded-xl border border-ink-200 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink-400">Run the numbers</p>
+        <p class="mt-1 font-semibold text-ink-950">The LLM API cost calculator is on this page</p>
+        <p class="mt-1 text-sm text-ink-600">
+          The same arithmetic drives the rest of the site. If this guide was the closest one to your
+          question, one of these is usually the next:
+        </p>
+        <ul class="mt-3 text-sm">
+        <li class="mt-2">
+          <a href="/guides/saas-break-even-calculator/" class="font-medium text-ink-950 hover:text-pulse-700">SaaS break-even and ROI calculator</a><span class="text-ink-600"> — When does this subscription actually pay for itself?</span>
+        </li>
+        <li class="mt-2">
+          <a href="/guides/payment-fee-calculator/" class="font-medium text-ink-950 hover:text-pulse-700">Payment fee calculator</a><span class="text-ink-600"> — What your payment processor keeps every month</span>
+        </li>
+        </ul>
+      </aside>
+
+      <aside class="mt-6 max-w-3xl rounded-xl border border-ink-200 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink-400">Paid tools</p>
+        <a href="https://stackverdict-8jj.pages.dev" rel="noopener" class="mt-1 block font-semibold text-ink-950 hover:text-pulse-700">
+          StackVerdict reviews the tools you would be paying for →
+        </a>
+        <p class="mt-1 text-sm text-ink-600">
+          The sibling site writes long, hands-on reviews of paid software. Read one before you put a
+          subscription on the same spreadsheet as the numbers above.
+        </p>
+      </aside>
+
+      <section class="mt-10 max-w-3xl text-sm text-ink-500">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-400">Prompted by</h2>
+        <p class="mt-2">
+          <a href="https://deepgram.com/pricing" rel="noopener" class="underline decoration-ink-300 hover:text-ink-700">
+            Per-minute speech-to-text rates for Nova-3, Whisper and Flux
+          </a>
+          (Deepgram pricing, 0 points). The link is the discussion that
+          prompted this guide, not a source for its figures: every number on the page is an input you
+          set yourself.
+        </p>
+      </section>
+
+      <OfferSlot class="mt-4 max-w-3xl" />
+    </article>
+  </div>
+</BaseLayout>

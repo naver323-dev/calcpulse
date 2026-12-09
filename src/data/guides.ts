@@ -352,6 +352,20 @@ export const guides: Guide[] = [
     keywords: ["figma seat pricing", "design tool cost per seat", "developer seat vs full seat", "design team software budget"],
     topic: "SaaS & tooling",
   },
+  {
+    slug: "meeting-transcription-cost-per-hour",
+    title: "What an Hour of Meeting Audio Costs to Transcribe",
+    h1: "What an hour of meeting audio costs across three rates",
+    description:
+      "Deepgram charges 0.0043 dollars a minute for pre-recorded transcription, so forty hours of meetings costs about 10 dollars a month.",
+    summary:
+      "At 0.0043 dollars a minute, forty hours of meeting audio costs 10.32 dollars a month and 123.84 a year, and the add-ons that switch on diarization or redaction can double that rate.",
+    calculator: "LLM API cost calculator",
+    updated: '2026-12-09',
+    minutes: 4,
+    keywords: ["meeting transcription cost", "speech to text pricing", "transcription cost per hour", "deepgram nova pricing"],
+    topic: "AI cost",
+  },
 ];
 
 export const guideBySlug = (slug: string): Guide => {
