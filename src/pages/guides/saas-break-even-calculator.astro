@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { guideJsonLd } from '../../lib/guide-schema';
 import { guideBySlug } from '../../data/guides';
 import OfferSlot from '../../components/OfferSlot.astro';
 import BuildLogNote from '../../components/BuildLogNote.astro';
@@ -30,30 +31,7 @@ const faq = [
   },
 ];
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Article',
-      headline: guide.h1,
-      description: guide.description,
-      datePublished: '2026-11-17',
-      dateModified: guide.updated,
-      inLanguage: 'en',
-      author: { '@type': 'Organization', name: 'CalcPulse' },
-      publisher: { '@type': 'Organization', name: 'CalcPulse' },
-      mainEntityOfPage: `https://calcpulse.pages.dev/guides/${guide.slug}/`,
-    },
-    {
-      '@type': 'FAQPage',
-      mainEntity: faq.map((item) => ({
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: { '@type': 'Answer', text: item.a },
-      })),
-    },
-  ],
-};
+const jsonLd = guideJsonLd(guide, faq, Astro.site);
 ---
 
 <BaseLayout title={guide.title} description={guide.description} jsonLd={jsonLd} updated={guide.updated}>
@@ -61,7 +39,9 @@ const jsonLd = {
     <nav class="text-sm text-ink-400" aria-label="Breadcrumb">
       <a href="/" class="hover:text-ink-600">Home</a> <span aria-hidden="true">/</span>
       <a href="/guides/" class="hover:text-ink-600">Guides</a> <span aria-hidden="true">/</span>
-      SaaS &amp; tooling
+      {guide.topic}
+      <span aria-hidden="true" class="hidden sm:inline">/</span>
+      <span class="hidden text-ink-600 sm:inline">{guide.h1}</span>
     </nav>
 
     <article class="mt-4">

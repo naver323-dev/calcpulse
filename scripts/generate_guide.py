@@ -70,7 +70,8 @@ import collect_topic  # noqa: E402
 import llm_fallback  # noqa: E402  (Gemini -> Groq -> GitHub Models, all free tiers)
 
 SITE_ORIGIN = "https://calcpulse.pages.dev"
-STACKVERDICT_URL = "https://stackverdict-8jj.pages.dev"
+# The sister publication (CostVerdict, formerly StackVerdict) that every guide links to.
+SISTER_SITE_URL = "https://costverdict.pages.dev/"
 KST = timezone(timedelta(hours=9))
 
 API_BASE = llm_fallback.GEMINI_BASE
@@ -547,6 +548,7 @@ def render_page(draft: dict, topic: dict, date: str) -> str:
     return f"""---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {{ guideBySlug }} from '../../data/guides';
+import {{ guideJsonLd }} from '../../lib/guide-schema';
 import OfferSlot from '../../components/OfferSlot.astro';
 import {component} from '../../components/{component}.astro';
 
@@ -556,30 +558,7 @@ const faq = [
 {faq_js},
 ];
 
-const jsonLd = {{
-  '@context': 'https://schema.org',
-  '@graph': [
-    {{
-      '@type': 'Article',
-      headline: guide.h1,
-      description: guide.description,
-      datePublished: '{date}',
-      dateModified: guide.updated,
-      inLanguage: 'en',
-      author: {{ '@type': 'Organization', name: 'CalcPulse Editorial Team' }},
-      publisher: {{ '@type': 'Organization', name: 'CalcPulse' }},
-      mainEntityOfPage: `https://calcpulse.pages.dev/guides/${{guide.slug}}/`,
-    }},
-    {{
-      '@type': 'FAQPage',
-      mainEntity: faq.map((item) => ({{
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: {{ '@type': 'Answer', text: item.a }},
-      }})),
-    }},
-  ],
-}};
+const jsonLd = guideJsonLd(guide, faq, Astro.site);
 ---
 
 <BaseLayout title={{guide.title}} description={{guide.description}} jsonLd={{jsonLd}} updated={{guide.updated}}>
@@ -587,7 +566,9 @@ const jsonLd = {{
     <nav class="text-sm text-ink-400" aria-label="Breadcrumb">
       <a href="/" class="hover:text-ink-600">Home</a> <span aria-hidden="true">/</span>
       <a href="/guides/" class="hover:text-ink-600">Guides</a> <span aria-hidden="true">/</span>
-      {esc(family)}
+      {{guide.topic}}
+      <span aria-hidden="true" class="hidden sm:inline">/</span>
+      <span class="hidden text-ink-600 sm:inline">{{guide.h1}}</span>
     </nav>
 
     <article class="mt-4">
@@ -647,8 +628,8 @@ const jsonLd = {{
 
       <aside class="mt-6 max-w-3xl rounded-xl border border-ink-200 bg-white p-5">
         <p class="text-xs font-semibold uppercase tracking-wider text-ink-400">Paid tools</p>
-        <a href="{STACKVERDICT_URL}" rel="noopener" class="mt-1 block font-semibold text-ink-950 hover:text-pulse-700">
-          StackVerdict reviews the tools you would be paying for →
+        <a href="{SISTER_SITE_URL}" rel="noopener" class="mt-1 block font-semibold text-ink-950 hover:text-pulse-700">
+          CostVerdict reviews the tools you would be paying for →
         </a>
         <p class="mt-1 text-sm text-ink-600">
           The sibling site writes long, hands-on reviews of paid software. Read one before you put a

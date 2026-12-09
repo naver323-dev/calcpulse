@@ -7,9 +7,11 @@ interface Props {
   /** Optional JSON-LD graph nodes supplied by the page. */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   updated?: string;
+  /** Error and utility pages: keep them out of the index. */
+  noindex?: boolean;
 }
 
-const { title, description, jsonLd, updated } = Astro.props;
+const { title, description, jsonLd, updated, noindex = false } = Astro.props;
 
 const site = Astro.site ?? new URL('https://calcpulse.pages.dev');
 const origin = site.origin;
@@ -30,6 +32,14 @@ const siteGraph = {
       url: `${origin}/`,
       description:
         'CalcPulse publishes practical, source-checked guides for AI, automation and small-business finance, each with a working calculator on the same page.',
+      // Without a logo the entity card, the knowledge panel and an answer engine
+      // have no mark to attach to the name; the favicon is the same drawing at
+      // 64x64 and an SVG, so it scales to whatever size is asked for.
+      logo: {
+        '@type': 'ImageObject',
+        url: `${origin}/favicon.svg`,
+      },
+      image: `${origin}/og/default.png`,
     },
     {
       '@type': 'WebSite',
@@ -44,6 +54,22 @@ const siteGraph = {
 };
 
 const graphs = [siteGraph, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
+
+// A page that carries an Article-shaped node is an article for Open Graph too. The tag
+// said "website" on every guide before, which is what a share sheet and most previewers
+// read to decide whether to show a headline and a date.
+const recordsArticle = graphs.some((graph) => {
+  const nodes = (graph as Record<string, unknown>)['@graph'];
+  const list = Array.isArray(nodes) ? nodes : [graph];
+  return list.some((node) => {
+    const type = (node as Record<string, unknown> | null)?.['@type'];
+    return type === 'Article' || type === 'TechArticle' || type === 'BlogPosting';
+  });
+});
+const ogType = recordsArticle ? 'article' : 'website';
+const shareImage = new URL('/og/default.png', site).href;
+const shareImageAlt =
+  'CalcPulse — guides with the calculator built in: AI, automation and small-business cost, worked out in your browser.';
 ---
 
 <!doctype html>
@@ -54,18 +80,34 @@ const graphs = [siteGraph, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonL
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex, follow" />
+      ) : (
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+      )
+    }
     <meta name="theme-color" content="#0d1117" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM / AI agent index" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="CalcPulse" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shareImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareImageAlt} />
 
     {
       graphs.map((graph) => (
@@ -93,6 +135,11 @@ const graphs = [siteGraph, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonL
     )}
   </head>
   <body class="min-h-screen flex flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-20 focus:rounded focus:bg-pulse-600 focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      >Skip to content</a
+    >
     <header class="border-b border-ink-200 bg-white/80 backdrop-blur sticky top-0 z-10">
       <div class="mx-auto max-w-5xl px-4 sm:px-6 flex items-center justify-between h-14">
         <a href="/" class="flex items-center gap-2 font-semibold tracking-tight text-ink-950">
@@ -112,7 +159,7 @@ const graphs = [siteGraph, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonL
       </div>
     </header>
 
-    <main class="flex-1">
+    <main id="main" class="flex-1">
       <slot />
     </main>
 

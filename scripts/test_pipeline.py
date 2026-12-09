@@ -108,7 +108,7 @@ page = generate_guide.render_page(draft(), {
 def render_contains() -> None:
     assert "guideBySlug('prompt-cache-hit-rate-value')" in page, "page must read its registry entry"
     assert "<LlmApiCostCalculator />" in page, "the AI-cost family must render its calculator"
-    assert "https://stackverdict-8jj.pages.dev" in page, "the sibling-site link is missing"
+    assert "https://costverdict.pages.dev/" in page, "the sibling-site link is missing"
     assert "/guides/saas-break-even-calculator/" in page and "/guides/payment-fee-calculator/" in page, (
         "internal links to the other calculators are missing"
     )

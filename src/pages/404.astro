@@ -1,0 +1,65 @@
+---
+/**
+ * /404 — the page Cloudflare Pages serves, with a real 404 status, for any path that is
+ * not a built file.
+ *
+ * Without this file the project fell back to the home page with a 200 for every unknown
+ * address: the same content was reachable at infinitely many URLs, which is what Google
+ * and Bing record as a soft 404, and a mistyped link looked like a working page to a
+ * reader too.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { guides } from '../data/guides';
+
+const latest = [...guides].sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 6);
+---
+
+<BaseLayout
+  title="Page not found — CalcPulse"
+  description="That address does not match a guide or calculator on CalcPulse. Every guide is listed on the guides page."
+  noindex={true}
+>
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 py-16">
+    <p class="text-xs font-semibold uppercase tracking-[0.14em] text-pulse-600">Error 404</p>
+    <h1 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-ink-950">
+      That address is not on CalcPulse
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-600">
+      The path you opened does not match a guide, a calculator or a log entry. It may have been
+      renamed, or the link that brought you here may be mistyped. Nothing is lost: every guide
+      carries the calculator it describes on the same page.
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="/guides/"
+        class="inline-flex items-center rounded-lg bg-pulse-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-pulse-700"
+        >Browse every guide</a
+      >
+      <a
+        href="/"
+        class="inline-flex items-center rounded-lg border border-ink-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink-800 hover:border-ink-400"
+        >Start from the home page</a
+      >
+    </div>
+
+    <h2 class="mt-12 text-lg font-semibold text-ink-950">Recently reviewed</h2>
+    <ul class="mt-4 divide-y divide-ink-200 border-y border-ink-200">
+      {
+        latest.map((guide) => (
+          <li class="py-3">
+            <a href={`/guides/${guide.slug}/`} class="font-medium text-ink-950 hover:text-pulse-700">
+              {guide.h1}
+            </a>
+            <p class="mt-1 text-sm text-ink-400">{guide.topic} · reviewed {guide.updated}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-10 text-sm text-ink-400">
+      Looking for the build log? <a href="/log/" class="underline hover:text-ink-600">It is here</a>.
+      The full list of guides is also in the <a href="/sitemap.xml" class="underline hover:text-ink-600">sitemap</a>.
+    </p>
+  </div>
+</BaseLayout>

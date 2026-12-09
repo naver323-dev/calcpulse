@@ -5,9 +5,17 @@ import { logEntries } from '../data/buildlog';
 export const GET: APIRoute = ({ site }) => {
   const origin = (site ?? new URL('https://calcpulse.pages.dev')).origin;
 
+  // The hub pages used to carry a hard-coded 2026-11-17, which stopped being true the day
+  // the first guide was added: a rebuild that did change the home page and /guides/ told a
+  // crawler it had not. Both now follow the newest guide they link to.
+  const newestGuide = guides.reduce(
+    (latest, guide) => (guide.updated > latest ? guide.updated : latest),
+    '2026-11-17',
+  );
+
   const staticPages = [
-    { path: '/', lastmod: '2026-11-17', priority: '1.0' },
-    { path: '/guides/', lastmod: '2026-11-17', priority: '0.8' },
+    { path: '/', lastmod: newestGuide, priority: '1.0' },
+    { path: '/guides/', lastmod: newestGuide, priority: '0.8' },
     { path: '/log/', lastmod: '2026-11-18', priority: '0.6' },
     { path: '/vault/', lastmod: '2026-11-17', priority: '0.7' },
     { path: '/datasets/', lastmod: '2026-11-17', priority: '0.7' },

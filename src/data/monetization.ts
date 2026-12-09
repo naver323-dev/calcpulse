@@ -41,13 +41,15 @@ export const offers: Offer[] = [
     enabled: true,
   },
   {
-    id: 'stackverdict',
+    id: 'costverdict',
     kicker: 'Sister site',
-    title: 'StackVerdict — independent AI & SaaS reviews',
+    title: 'CostVerdict — independent AI & SaaS reviews',
     body: 'Longer hands-on reviews and pricing breakdowns of the tools that show up in these calculators.',
-    cta: 'Read StackVerdict',
-    // Confirmed public URL (2026-11-17).
-    url: 'https://stackverdict-8jj.pages.dev',
+    cta: 'Read CostVerdict',
+    // The sister site publishes as CostVerdict at costverdict.pages.dev; the old
+    // stackverdict-8jj host only 301-redirects there now, so linking it cost a hop and
+    // named a brand that no longer appears on the destination page.
+    url: 'https://costverdict.pages.dev/',
     kind: 'own',
     enabled: true,
   },
