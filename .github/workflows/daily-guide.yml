@@ -5,6 +5,15 @@ on:
   schedule:
     - cron: '15 1 * * *'
   workflow_dispatch:
+    inputs:
+      date:
+        description: 'Publish date in KST (YYYY-MM-DD). Empty = today.'
+        required: false
+        default: ''
+      catch_up:
+        description: 'Backfill a missed day: publish even when today already has a guide'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -32,4 +41,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python3 scripts/generate_guide.py --publish
+          PUBLISH_DATE: ${{ inputs.date }}
+          CATCH_UP: ${{ inputs.catch_up }}
+        run: |
+          args=(--publish)
+          if [ -n "$PUBLISH_DATE" ]; then args+=(--date "$PUBLISH_DATE"); fi
+          if [ "$CATCH_UP" = "true" ]; then args+=(--force); fi
+          python3 scripts/generate_guide.py "${args[@]}"
