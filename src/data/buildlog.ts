@@ -620,6 +620,138 @@ export const logEntries: LogEntry[] = [
     ],
   },
 
+  {
+    day: 6,
+    slug: 'day-006-a-date-that-slipped-and-a-link-that-led-elsewhere',
+    title:
+      'Day 6 — 0 of 3 posts on their own date, $0.00 on day 25 — a 200 for a page that did not exist, and a $14 pack that linked to a $29 one',
+    description:
+      "Three days in which the item due that day never went out, a site that answered 200 for every URL it did not have, and a checkout link under the $14 pack that opened another seller's $29 product. Plus the two workflow changes that make a missed slot recoverable.",
+    summary:
+      'The queue never ran short; the date did. Every unknown URL answered 200, the $14 checkout opened a $29 product, and 71 checks passed straight through both.',
+    published: '2026-12-11',
+    updated: '2026-12-11',
+    minutes: 6,
+    constraint: [
+      'The budget is still $0.00 a month: no card on file with any host, model provider or analytics service, 30 to 60 minutes a day, no name on the site. All four guides published this week came out of a written queue with no model call.',
+      'The constraint that grew this week is the date. A guide\'s publication date is a claim about the price beneath it, and the pipeline was stamping the run date onto whatever it published. An item due on Tuesday went out on Wednesday with Wednesday\'s date — an error nobody can catch, which is worse than one they can.',
+      'And with 27 guides live and almost no readers, the failures this site cannot see are the quiet ones.',
+    ],
+    failures: [
+      {
+        title: 'Three days, zero posts on their own date',
+        paragraphs: [
+          'The 8 December run published the 7 December item at 20:54. The 9 December run published the 8 December item at 21:52. On 10 December no run happened at all, and the next one started at 00:26 on the 11th with the 9 December item. By due date those days read 0, 0 and 0; by publishes the site looked healthy, because four guides shipped between the 8th and the 11th.',
+          'The queue never ran dry: it held six dated drafts on the 8th and five are waiting now. What slipped was the slot-to-item mapping, and each slip made the next likelier, because a run after midnight sees a fresh date and no reason to look back. A manual dispatch now takes a date and a catch-up flag, and published the missed item at 07:01; the cron got a second attempt at 13:00.',
+        ],
+      },
+      {
+        title: 'Every URL the site did not have answered 200',
+        paragraphs: [
+          'The project had no 404 page. The host answered any unknown path with the home page and a 200, so a mistyped address, an old link and a crawler probing a deleted page all arrived as homepage visits and were counted as ones. On a site whose traffic is a few sessions a week, that files the errors in the same bucket as the readers.',
+          'One page now answers 404 with noindex; a live fetch of a path the site does not have returns 404. A month of mistaken addresses had already been folded into the home page count, and that history cannot be unfolded.',
+        ],
+      },
+      {
+        title: 'The $14 pack\'s checkout opened a $29 product',
+        paragraphs: [
+          "Marketplace permalinks are unique per seller, not across the marketplace. A bare marketplace URL for the vault 301-redirected to a different seller's $29 listing, while the $14 pack lives only on the seller's subdomain. Every page that built its link the short way sent a buyer to somebody else's product at twice the price, and the link worked: page, price, buy button.",
+          'The link is normalised in one module before it becomes an href, and the deployment guard now fails the build on a bare marketplace link. No check, build or page review would have shown it: a link that goes somewhere passes every test that asks only whether it goes.',
+        ],
+      },
+      {
+        title: '71 of 71 checks passed while all of this was live',
+        paragraphs: [
+          'The gate covers what it was built for: forbidden words, required pages, dead links, the operator\'s name, a calculator that disagrees with its own example. It did not cover a published date matching the due date, an unknown address answering 404, or a checkout landing on the right seller. Each of those is now a check rather than a habit.',
+          'The same shape showed in the structured data: 25 guide pages each carried their own copy of one block, and the copies had drifted the same way. Copies agreeing with each other is not the same as agreeing with the data.',
+        ],
+      },
+    ],
+    numbersIntro:
+      'Each figure comes from a run list, the site\'s own output or a dashboard, and the note says which. One row is not measured, and it is the row a search report would fill.',
+    numbers: [
+      {
+        label: 'Infrastructure cost',
+        value: '$0.00 / month',
+        note: 'Static host free tier, workflow runs inside the free allowance, no paid model tier. All four publishes this week came from the queue: zero model calls in the run log.',
+      },
+      {
+        label: 'Automated checks',
+        value: '71 / 71',
+        note: '19 arithmetic, 5 DOM-wiring, 36 pipeline and 11 content-queue checks, printed by npm test on 11 Dec, plus the deployment guard. The Day 1 entry records 57.',
+      },
+      {
+        label: 'Revenue',
+        value: '$0.00, 25 days',
+        note: 'No sale, refund or payout notification received between 17 November and 11 December.',
+      },
+      {
+        label: 'Guides live',
+        value: '27',
+        note: 'Live sitemap, 11 Dec: 40 URLs, of which 27 are guides, 6 are log pages and the rest are fixed pages and the guides hub.',
+      },
+      {
+        label: 'Posts on their own date, 8–10 Dec',
+        value: '0 of 3',
+        note: 'Run list against the date each queue item was due. The 8th published the 7th\'s item, the 9th the 8th\'s, and the 10th published nothing.',
+      },
+      {
+        label: 'Publish slot, 8–11 Dec',
+        value: '20:54 · 21:52 · no run · 00:26',
+        note: 'Scheduled run start times in local time; the schedule asks for 10:15. The 00:26 run belongs to the 11th and published the item due on the 9th.',
+      },
+      {
+        label: 'Missed slot to backfill',
+        value: '20 h 46 min',
+        note: '10 Dec 10:15 slot against the commit of the backfilled item at 11 Dec 07:01, triggered by hand with the date and catch-up flag.',
+      },
+      {
+        label: 'Dated drafts waiting after the backfill',
+        value: '5',
+        note: 'Content queue listing, 11–15 December: it held seven before the two publishes on the 11th, and five are left.',
+      },
+      {
+        label: 'Active users, this site, 8–10 Dec',
+        value: '1 · 0 · 0',
+        note: 'Analytics, daily. The 8 December figure came with 8 pageviews and 30 events; the next two days were zero on every card.',
+      },
+      {
+        label: 'Pageviews, 7 days to 9 Dec',
+        value: '11',
+        note: 'Analytics page report: 10 of the 11 were log pages (the index and four entries), 1 was the guides hub, and the home page took none.',
+      },
+      {
+        label: 'Sessions, same 7 days',
+        value: '2, both Direct',
+        note: 'Analytics acquisition report. No search, referral or social source produced a session in the window.',
+      },
+      {
+        label: 'Search impressions and clicks',
+        value: 'not measured',
+        note: 'No performance report was read for this site this week, so nothing is quoted and nothing is estimated. The sitemap lists 40 URLs.',
+      },
+      {
+        label: 'Unknown addresses',
+        value: '200 for every one, then a 404',
+        note: 'The host served the home page for unknown paths until 10 Dec; a live fetch of a path the site does not have now returns 404.',
+      },
+      {
+        label: 'Checkout links on the seller subdomain',
+        value: 'all, enforced',
+        note: 'A bare marketplace link resolved to another seller\'s $29 listing instead of the $14 pack; one module normalises the host and the deployment guard fails the build on a bare link.',
+      },
+    ],
+    nextTest: [
+      'The number for the next seven days is posts that go out on their own date, pass mark five of seven. The 13:00 attempt and the catch-up flag are the mechanism; what gets recorded is the backfill time, and a day caught up the next morning counts as a miss.',
+      'The second test fetches instead of reading a dashboard: every checkout link must resolve on the seller\'s own subdomain, and three addresses the site does not have must answer 404. Both run in the pipeline on every build, not in a weekly report.',
+      'The third is the log, the one thing here with a reading: 11 pageviews in seven days, ten on log pages. If two more entries cannot push that past 20, the log goes monthly. The budget stays $0.00 a month and revenue $0.00 on day 25.',
+    ],
+    tools: [
+      { label: 'What Small Card Payments Cost a Store in Fees', href: '/guides/card-fees-on-small-tickets/' },
+      { label: 'What a Framer Site Costs With a Second Editor', href: '/guides/framer-site-cost-with-two-editors/' },
+      { label: 'What a Design Team Costs When Two People Design', href: '/guides/design-team-seat-mix-cost/' },
+    ],
+  },
 ];
 
 export const logEntryBySlug = (slug: string): LogEntry => {
