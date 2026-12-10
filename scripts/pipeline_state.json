@@ -209,6 +209,16 @@
       "source_url": "https://deepgram.com/pricing",
       "model": "queue:cp-2026-12-08-01",
       "published_at": "2026-12-09T12:52:19+00:00"
+    },
+    {
+      "date": "2026-12-11",
+      "slug": "card-fees-on-small-tickets",
+      "title": "What Small Card Payments Cost a Store in Fees",
+      "family": "Small-business finance",
+      "source": "Stripe pricing",
+      "source_url": "https://stripe.com/pricing",
+      "model": "queue:cp-2026-12-09-01",
+      "published_at": "2026-12-10T15:26:26+00:00"
     }
   ],
   "skips": [],
@@ -338,6 +348,12 @@
       "mode": "generate",
       "slug": "meeting-transcription-cost-per-hour",
       "model": "queue:cp-2026-12-08-01"
+    },
+    {
+      "date": "2026-12-11",
+      "mode": "generate",
+      "slug": "card-fees-on-small-tickets",
+      "model": "queue:cp-2026-12-09-01"
     }
   ]
 }

@@ -366,6 +366,20 @@ export const guides: Guide[] = [
     keywords: ["meeting transcription cost", "speech to text pricing", "transcription cost per hour", "deepgram nova pricing"],
     topic: "AI cost",
   },
+  {
+    slug: "card-fees-on-small-tickets",
+    title: "What Small Card Payments Cost a Store in Fees",
+    h1: "Why a 20 dollar sale pays 4.4 percent in card fees",
+    description:
+      "Stripe charges 2.9 percent plus 30 cents a transaction, so a 20 dollar sale keeps 19.12 dollars and a 5 dollar sale keeps 4.56.",
+    summary:
+      "On the same 10,000 dollars of revenue, a store taking 5 dollar payments pays 8.9 percent in card fees while one taking 50 dollar payments pays 3.5 percent, because the 30 cent fee hits small tickets hardest.",
+    calculator: "Payment fee calculator",
+    updated: '2026-12-11',
+    minutes: 4,
+    keywords: ["card processing fees", "stripe fees calculator", "small ticket payments", "effective payment rate"],
+    topic: "Small-business finance",
+  },
 ];
 
 export const guideBySlug = (slug: string): Guide => {
