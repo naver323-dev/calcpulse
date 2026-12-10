@@ -1,9 +1,12 @@
 name: daily-guide
 
-# One guide a day at 10:15 KST, committed only after npm test passes.
+# One guide a day, committed only after npm test passes. Scheduled events are best effort and
+# arrive hours late (or not at all), so the day gets a second attempt at 13:00 KST; whichever
+# runs second finds today already published in pipeline_state.json and exits without a commit.
 on:
   schedule:
-    - cron: '15 1 * * *'
+    - cron: '15 1 * * *'   # 10:15 KST
+    - cron: '0 4 * * *'    # 13:00 KST
   workflow_dispatch:
     inputs:
       date:
