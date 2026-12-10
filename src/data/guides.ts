@@ -380,6 +380,20 @@ export const guides: Guide[] = [
     keywords: ["card processing fees", "stripe fees calculator", "small ticket payments", "effective payment rate"],
     topic: "Small-business finance",
   },
+  {
+    slug: "framer-site-cost-with-two-editors",
+    title: "What a Framer Site Costs With a Second Editor",
+    h1: "Two people publishing on Framer, four different bills",
+    description:
+      "Framer lists Basic at 10 dollars a month and Pro at 30, and an additional editor at 20 dollars a month, which reorders the whole decision.",
+    summary:
+      "A Basic site with one added editor costs 30 dollars a month, the same as a Pro site alone, so the second editor decides whether the team buys limits or seats.",
+    calculator: "SaaS break-even and ROI calculator",
+    updated: '2026-12-10',
+    minutes: 4,
+    keywords: ["framer pricing", "website builder cost", "framer extra editor", "site plan break even"],
+    topic: "SaaS & tooling",
+  },
 ];
 
 export const guideBySlug = (slug: string): Guide => {

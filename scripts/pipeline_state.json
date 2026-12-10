@@ -219,6 +219,16 @@
       "source_url": "https://stripe.com/pricing",
       "model": "queue:cp-2026-12-09-01",
       "published_at": "2026-12-10T15:26:26+00:00"
+    },
+    {
+      "date": "2026-12-10",
+      "slug": "framer-site-cost-with-two-editors",
+      "title": "What a Framer Site Costs With a Second Editor",
+      "family": "SaaS & tooling",
+      "source": "Framer pricing",
+      "source_url": "https://www.framer.com/pricing/",
+      "model": "queue:cp-2026-12-10-01",
+      "published_at": "2026-12-10T22:01:47+00:00"
     }
   ],
   "skips": [],
@@ -354,6 +364,12 @@
       "mode": "generate",
       "slug": "card-fees-on-small-tickets",
       "model": "queue:cp-2026-12-09-01"
+    },
+    {
+      "date": "2026-12-10",
+      "mode": "generate",
+      "slug": "framer-site-cost-with-two-editors",
+      "model": "queue:cp-2026-12-10-01"
     }
   ]
 }

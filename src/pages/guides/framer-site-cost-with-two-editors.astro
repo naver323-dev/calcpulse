@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { guideBySlug } from '../../data/guides';
+import { guideJsonLd } from '../../lib/guide-schema';
+import OfferSlot from '../../components/OfferSlot.astro';
+import SaasRoiCalculator from '../../components/SaasRoiCalculator.astro';
+
+const guide = guideBySlug('framer-site-cost-with-two-editors');
+
+const faq = [
+  {
+    q: "How much does a second Framer editor cost?",
+    a: "An additional editor is listed at 20 dollars a month, so a Basic site at 10 dollars becomes 30 dollars a month with a second editor, and a Pro site at 30 becomes 50. Viewers are free, which is why the second editor is usually the only seat a small team buys. The seat is per person who edits and publishes, not per collaborator who comments.",
+  },
+  {
+    q: "Is Pro cheaper than Basic with two editors?",
+    a: "They cost the same amount each month, 30 dollars, and that equality is the decision point. Pro carries 150 pages instead of 30, ten CMS collections instead of two, 100 gigabytes of bandwidth instead of 50, and ten automations instead of three. A team that needs two editors and expects the site to grow has no reason to pick Basic at the same price.",
+  },
+  {
+    q: "What happens when a Framer site goes over its bandwidth?",
+    a: "Overage is listed at 6 dollars per 10 gigabytes above the plan allowance, which is 50 gigabytes on Basic and 100 on Pro. A site that ships 90 gigabytes on Basic pays 24 dollars a month in overage, so the cheaper plan becomes the more expensive one before any editor is added. Image-heavy pages and video are the usual cause.",
+  },
+  {
+    q: "Can a client review a Framer site without a paid seat?",
+    a: "Yes. Viewers are free, so a client can open the site, click through pages and leave comments without an editor seat. The paid seat is for someone who changes the site and publishes it. An agency can therefore put the client on a viewer seat and buy editor seats only for the people who ship changes each week.",
+  },
+];
+
+const jsonLd = guideJsonLd(guide, faq, Astro.site);
+---
+
+<BaseLayout title={guide.title} description={guide.description} jsonLd={jsonLd} updated={guide.updated}>
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 py-12">
+    <nav class="text-sm text-ink-400" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-ink-600">Home</a> <span aria-hidden="true">/</span>
+      <a href="/guides/" class="hover:text-ink-600">Guides</a> <span aria-hidden="true">/</span>
+      {guide.topic}
+      <span aria-hidden="true" class="hidden sm:inline">/</span>
+      <span class="hidden text-ink-600 sm:inline">{guide.h1}</span>
+    </nav>
+
+    <article class="mt-4">
+      <header class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-pulse-600">SaaS &amp; tooling</p>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-ink-950 leading-tight">
+          Two people publishing on Framer, four different bills
+        </h1>
+        <p class="mt-4 text-lg text-ink-600 leading-relaxed">
+          Framer prices a site and an editor as two separate things, and that split is what makes a two-person site cost more than people expect. Basic is listed at 10 dollars a month and Pro at 30 on the yearly billing view, while an additional editor is 20 dollars a month and viewers are free. The second person who needs to press publish therefore costs more than the Basic site itself, and the comparison is no longer between a cheap plan and an expensive one.
+        </p>
+        <p class="mt-4 text-sm text-ink-400">
+          Reviewed 2026-12-10 · 4 min read · by CalcPulse Editorial Team · calculator runs in your browser
+        </p>
+      </header>
+
+      <div class="prose prose-ink mt-10 max-w-3xl">
+        <h2>The plan and the editor are separate bills</h2>
+        <p>Framer sells a site plan and editor seats separately. Basic is listed at 10 dollars a month and Pro at 30 with yearly billing selected, an additional editor is 20 dollars a month, and viewers are free. At two editors the Basic site becomes 30 dollars a month, the same as a Pro site alone, and Pro with a second editor becomes 50. A team of two is choosing between 30 and 50 dollars a month, not between 10 and 30, and the free viewer seat is what keeps most of the project off the invoice.</p>
+
+        <h2>Four ways to put two people on a site</h2>
+        <p>One editor on Basic costs 120 dollars a year. Two editors on Basic costs 30 dollars a month, 360 a year. One editor on Pro costs 360 a year. Two editors on Pro costs 50 dollars a month, 600 a year. The middle two options cost exactly the same and are not equivalent: Pro brings 150 pages against Basic 30, ten CMS collections against two, 100 gigabytes of bandwidth against 50, and ten automations against three. A team paying 360 a year for two editors on Basic is one plan step away from the same money with the higher limits.</p>
+      </div>
+
+      <SaasRoiCalculator />
+
+      <div class="prose prose-ink mt-10 max-w-3xl">
+        <h2>What the page and bandwidth limits charge later</h2>
+        <p>Basic includes 30 pages and Pro includes 150, with further pages at 20 dollars per 100 up to 700. Bandwidth is 50 gigabytes on Basic and 100 on Pro, and overage is listed at 6 dollars per 10 gigabytes, so a site shipping 90 gigabytes on Basic pays 24 dollars a month in overage alone, more than the plan itself. A marketing site with large images can cost more on Basic than on Pro before either editor is counted, which is the trap in choosing the cheaper plan first and discovering the limits later.</p>
+        <p>Content has its own ceiling. Basic allows 1,000 CMS items and Pro 2,500, with additional items at 20 dollars per 10,000, and collections are capped at two and ten. A blog with more than two content types runs out of collections before it runs out of items, a limit that shows up in month three rather than at checkout.</p>
+
+        <h2>The second editor is a publishing decision</h2>
+        <p>A viewer can see the site and leave comments for nothing, so most collaborators never need a paid seat. The 20 dollar editor is for someone who changes pages and publishes them. An agency building for a client usually needs one editor for each person who ships changes, while the client stays on a free viewer seat. Counting the people who press publish, rather than everyone invited to the project, is the difference between a 30 dollar bill and a 90 dollar one.</p>
+        <p>Editor seats are also the line that changes when someone leaves. A contractor who edits for six weeks still holds a seat for the month it is active, so a short engagement is better priced as one added editor for that month than as a permanent upgrade of the plan.</p>
+
+        <h2>Where the estimate breaks</h2>
+        <p>Three details sit outside the two headline numbers. Add-ons such as A/B testing, advanced hosting and localization are priced separately and are not inside the 10 or the 30 dollars. A complimentary domain comes with yearly billing rather than with every purchase. And enterprise pricing is custom, with SSO and an uptime guarantee, so a team that needs a contract is not comparing the same product at all.</p>
+        <p>Analytics history is another quiet difference: Basic keeps 30 days, Pro 90. A team that reviews traffic once a quarter on the cheaper plan is looking at a partial record and may not notice until the month it needs the comparison.</p>
+
+        <h2>Running the number before signing</h2>
+        <p>Write down the number of people who will publish, the pages the site will have and the gigabytes it will ship, then price both plans with those numbers. Two publishers, forty pages and sixty gigabytes come to 30 dollars a month on Basic and 50 on Pro, 360 against 600 a year. The difference buys 50 gigabytes of headroom, eight more CMS collections and seven more automations. If the site will pass 50 gigabytes or 30 pages within the year, Pro is the better purchase even with the second editor counted.</p>
+        <p>The exercise takes ten minutes and prevents the most common outcome, which is a team buying Basic to save 20 dollars a month and then paying the difference in overage and in a second editor seat before the second quarter ends.</p>
+
+        <h2>What to check this week</h2>
+        <ul>
+          <li>List the people who will actually publish, not everyone invited to the project</li>
+          <li>Check whether anyone beyond the first editor needs a paid seat</li>
+          <li>Estimate pages and monthly bandwidth before choosing Basic</li>
+          <li>Add up the 20 dollar editor seats and compare with one plan step up</li>
+          <li>Price the add-ons the site needs, such as A/B testing or advanced hosting</li>
+        </ul>
+      </div>
+
+      <section class="mt-12 max-w-3xl">
+        <h2 class="text-xl font-semibold text-ink-950">Questions this guide gets</h2>
+        <dl class="mt-4 divide-y divide-ink-200 border-y border-ink-200">
+          {
+            faq.map((item) => (
+              <div class="py-4">
+                <dt class="font-medium text-ink-950">{item.q}</dt>
+                <dd class="mt-1.5 text-sm leading-relaxed text-ink-600">{item.a}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <aside class="mt-12 max-w-3xl rounded-xl border border-ink-200 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink-400">Run the numbers</p>
+        <p class="mt-1 font-semibold text-ink-950">The SaaS break-even and ROI calculator is on this page</p>
+        <p class="mt-1 text-sm text-ink-600">
+          The same arithmetic drives the rest of the site. If this guide was the closest one to your
+          question, one of these is usually the next:
+        </p>
+        <ul class="mt-3 text-sm">
+        <li class="mt-2">
+          <a href="/guides/ai-api-cost-calculator/" class="font-medium text-ink-950 hover:text-pulse-700">LLM API cost calculator</a><span class="text-ink-600"> — What your LLM feature actually costs per month</span>
+        </li>
+        <li class="mt-2">
+          <a href="/guides/payment-fee-calculator/" class="font-medium text-ink-950 hover:text-pulse-700">Payment fee calculator</a><span class="text-ink-600"> — What your payment processor keeps every month</span>
+        </li>
+        </ul>
+      </aside>
+
+      <aside class="mt-6 max-w-3xl rounded-xl border border-ink-200 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink-400">Paid tools</p>
+        <a href="https://costverdict.pages.dev/" rel="noopener" class="mt-1 block font-semibold text-ink-950 hover:text-pulse-700">
+          CostVerdict reviews the tools you would be paying for →
+        </a>
+        <p class="mt-1 text-sm text-ink-600">
+          The sibling site writes long, hands-on reviews of paid software. Read one before you put a
+          subscription on the same spreadsheet as the numbers above.
+        </p>
+      </aside>
+
+      <section class="mt-10 max-w-3xl text-sm text-ink-500">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-400">Prompted by</h2>
+        <p class="mt-2">
+          <a href="https://www.framer.com/pricing/" rel="noopener" class="underline decoration-ink-300 hover:text-ink-700">
+            Site plans at 10 and 30 dollars a month with additional editors at 20
+          </a>
+          (Framer pricing, 0 points). The link is the discussion that
+          prompted this guide, not a source for its figures: every number on the page is an input you
+          set yourself.
+        </p>
+      </section>
+
+      <OfferSlot class="mt-4 max-w-3xl" />
+    </article>
+  </div>
+</BaseLayout>
