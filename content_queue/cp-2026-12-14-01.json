@@ -1,0 +1,107 @@
+{
+ "schema": "content-queue/1",
+ "id": "cp-2026-12-14-01",
+ "created_at": "2026-12-10T22:25:00+09:00",
+ "batch": "2026-12-10-thu",
+ "publish_after": "2026-12-14",
+ "expires_at": null,
+ "review": {
+  "gemini": "pending: no model pass in this run; vendor pricing and support pages read directly on 2026-12-10",
+  "grok": "pending: checkpoint review unavailable in this run",
+  "pickle": "vendor rates read on 2026-12-10; arithmetic checked by hand; generate_guide.py --queue-validate pass"
+ },
+ "payload": {
+  "topic": {
+   "family": "SaaS & tooling",
+   "source": "Square pricing",
+   "source_title": "Square Free at $0 a location and Square Plus at $49, in person 2.6% plus 15 cents against 2.5% plus 15 cents",
+   "source_url": "https://squareup.com/us/en/pricing",
+   "points": 0
+  },
+  "draft": {
+   "slug": "pos-plan-cost-for-a-market-stall",
+   "title": "What a Market Stall Pays for a Card Reader Plan",
+   "h1": "Free at $0 or Plus at $49: the tenth of a point that decides it",
+   "description": "Square takes 2.6% plus 15 cents in person on its free plan and 2.5% on the $49 plan, so a stall needs $49,000 a month in card sales to break even.",
+   "summary": "The $49 a month plan saves a tenth of a point in person and four tenths online, which is worth $49,000 and $12,250 of monthly volume: below that the free plan pays.",
+   "lede": "Square sells its point of sale software two ways: free, with a 2.6 percent plus 15 cent in person rate, or $49 a location each month, with 2.5 percent plus 15 cents and a lower online rate. The difference looks tiny on a rate sheet and is easy to decide once it is turned into a monthly bill. This guide prices both plans for a market stall taking $8,000 a month in card payments, finds the volume at which the $49 starts paying for itself, and notes the two extras that can change the answer. Rates are read from the Square pricing page in December 2026.",
+   "sections": [
+    {
+     "heading": "Two plans and four rates",
+     "paragraphs": [
+      "The free plan costs nothing per location and charges 2.6 percent plus 15 cents on a tap, dip or swipe, and 3.3 percent plus 30 cents on an online payment. The Plus plan costs $49 a location each month and charges 2.5 percent plus 15 cents in person and 2.9 percent plus 30 cents online. The fixed part of each rate, 15 cents in person and 30 cents online, is identical on both plans, so the whole comparison reduces to a tenth of a point on card present sales and four tenths of a point online.",
+      "That shrinking makes the arithmetic clean. Every $1,000 of in person card sales costs $1 less on Plus, and every $1,000 of online sales costs $4 less. The plan is a fixed $49 against a saving that grows with volume, so there is exactly one number to find for each channel."
+     ]
+    },
+    {
+     "heading": "The break even is $49,000 a month",
+     "paragraphs": [
+      "In person, the saving is one tenth of a percent, so $49 divided by 0.001 is $49,000 of monthly card volume before the plan has paid for itself. A stall taking less than that pays more every month, and a stall taking more keeps the difference. Online, the four tenth saving breaks even at $12,250 of monthly online sales, which is a much lower bar because the rate gap is four times wider.",
+      "The two channels add up. A stall with $8,000 of card present sales and $3,000 of online pre orders saves $8 and $12 a month on Plus, or $20, against the $49 fee. That is a $29 monthly loss on a combined $11,000 of sales, and it stays a loss until the two channels together produce enough volume for the savings to clear the fee."
+     ]
+    },
+    {
+     "heading": "What an $8,000 stall actually pays",
+     "paragraphs": [
+      "Take a Saturday market stall with $8,000 a month in card sales and an average ticket of $12, which is 667 payments. In person, the fixed 15 cents is $100 a month on both plans and cancels out. The percentage is $208 on the free plan and $200 on Plus. Add the $49 fee and the numbers are $308 a month free against $349 a month on Plus, so the free plan keeps $41 a month, or $492 a year, for a seller at this size.",
+      "Raise the volume and the gap narrows rather than reversing. At $20,000 a month the same $12 ticket means 1,667 payments and $250 of fixed fees on either plan. Free costs $520 plus $250, or $770, and Plus costs $500 plus $250 plus $49, or $799. The free plan still wins by $29. At $50,000 the fixed fee reaches $625, free costs $1,925 and Plus costs $1,924, and Plus edges ahead by a single dollar for the month."
+     ]
+    },
+    {
+     "heading": "The ticket size is the trap",
+     "paragraphs": [
+      "The 15 cents does more damage to a cheap product than the plan fee ever will. On a $12 sale it is 1.25 percent on top of the rate, so the free plan takes 3.85 percent and Plus takes 3.75 percent. On a $6 sale the same 15 cents is 2.5 percent, which makes the free plan a 5.1 percent cost and Plus a 5 percent cost. A stall selling coffee at $4.50 pays 3.3 percent in fixed fee alone, and no plan change fixes that.",
+      "That is why the plan choice should be made on the percentage, and the product mix should be reviewed separately. Bundling two small items into one $9 sale halves the number of times the 15 cents is charged, which is worth more than the $49 a month debate for a stall with a low average ticket."
+     ]
+    },
+    {
+     "heading": "When the $49 plan does pay",
+     "paragraphs": [
+      "Plus earns its fee in three situations. The first is volume: a stall above $49,000 a month in card present sales saves money on the rate alone. The second is a shift to online: a business taking $15,000 a month in pre orders saves $60 a month online, which covers the fee before any card present volume is counted. The third is the software itself, where the higher plan adds loyalty, email and text marketing, staff scheduling and advanced point of sale features, and a stall that would otherwise pay for a separate marketing tool may find the $49 cheaper than the two subscriptions.",
+      "The honest order is to buy the plan for the rate only when the rate has been measured. A market stall selling on Saturdays has a short trading window and a small ticket, and both point to the free plan with a disciplined product bundle."
+     ]
+    },
+    {
+     "heading": "The estimate to write down",
+     "paragraphs": [
+      "Write three numbers on one line: monthly card present sales, monthly online sales, and the average ticket. Multiply each channel by its rate gap, add the two savings, and compare the total with $49. At $8,000 in person and $3,000 online the answer is $20 of savings against a $49 fee, so the free plan stands. At $30,000 in person and $15,000 online the savings are $30 and $60, the fee is covered twice, and Plus is the cheaper plan by $41 a month.",
+      "The same sheet should carry the fixed fee line, because it is the item that grows when the basket shrinks. A $12 average ticket at $8,000 a month means $100 in fixed fees, which is a third of the free plan bill. A stall that lifts its average ticket to $16 cuts the number of payments to 500 and the fixed fees to $75, saving $25 a month with no change of plan at all."
+     ]
+    }
+   ],
+   "checklist": [
+    "Write down monthly in person card sales and monthly online sales before choosing a plan.",
+    "Divide $49 by 0.001 for the in person break even, which is $49,000 a month of card volume.",
+    "Divide $49 by 0.004 for the online break even, which is $12,250 a month of online volume.",
+    "Keep the 15 cent fixed fee in the model: it is 1.25 percent of a $12 sale and 2.5 percent of a $6 sale.",
+    "Review the average ticket before the plan, because bundling cuts the fixed fee on every sale."
+   ],
+   "faq": [
+    {
+     "q": "How much does Square charge on a $12 card sale?",
+     "a": "On the free plan, 2.6 percent of $12 is 31.2 cents plus the 15 cent fixed fee, or 46.2 cents. On the $49 Plus plan it is 30 cents plus 15 cents, or 45 cents, a saving of 1.2 cents a sale. A stall taking 667 of those sales a month saves about $8 on the rate and pays $49 for the plan, which is why the fee needs volume behind it."
+    },
+    {
+     "q": "At what monthly volume does the $49 plan pay for itself?",
+     "a": "In person, $49,000 a month of card sales, because the rate gap is one tenth of a percent and $49 divided by 0.001 is $49,000. Online, $12,250 a month, because the gap there is four tenths of a percent. A business that sells on both channels adds the two savings together, so a mix with $3,000 online needs about $37,000 in person to break even."
+    },
+    {
+     "q": "Is the 15 cent fee charged on every payment?",
+     "a": "Yes, it is a per transaction fixed fee on both plans and on every card present payment, and it is 30 cents on an online payment. That is why a cheap product carries a higher effective rate: 15 cents is 1.25 percent of a $12 sale but 3.3 percent of a $4.50 coffee. Bundling items into one payment is the cheapest way to reduce the number of times it is charged."
+    },
+    {
+     "q": "Does the $49 plan include anything besides lower rates?",
+     "a": "The higher plan adds loyalty, email and text marketing with the first 500 texts free and 3 cents a text after that, staff scheduling and attendance, and advanced point of sale features for food, retail and appointment businesses. If a stall already pays a separate tool for marketing or scheduling, those subscriptions belong in the comparison against the $49 a month."
+    }
+   ],
+   "keywords": [
+    "square fees for a market stall",
+    "card reader plan cost",
+    "square plus break even",
+    "small business card processing cost"
+   ],
+   "minutes": 5,
+   "topic": "SaaS & tooling"
+  }
+ }
+}

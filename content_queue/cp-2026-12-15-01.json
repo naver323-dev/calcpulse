@@ -1,0 +1,107 @@
+{
+ "schema": "content-queue/1",
+ "id": "cp-2026-12-15-01",
+ "created_at": "2026-12-10T22:25:00+09:00",
+ "batch": "2026-12-10-thu",
+ "publish_after": "2026-12-15",
+ "expires_at": null,
+ "review": {
+  "gemini": "pending: no model pass in this run; vendor pricing and support pages read directly on 2026-12-10",
+  "grok": "pending: checkpoint review unavailable in this run",
+  "pickle": "vendor rates read on 2026-12-10; arithmetic checked by hand; generate_guide.py --queue-validate pass"
+ },
+ "payload": {
+  "topic": {
+   "family": "Small-business finance",
+   "source": "Square transfer options",
+   "source_title": "Instant and same day transfers at 1.95 percent per transfer against the free next business day schedule",
+   "source_url": "https://squareup.com/help/us/en/article/3807-deposit-options-with-square",
+   "points": 0
+  },
+  "draft": {
+   "slug": "instant-payout-fee-on-a-week-of-sales",
+   "title": "What a 1.95% Instant Payout Costs a Small Shop",
+   "h1": "One day earlier, 1.95 percent of every dollar transferred",
+   "description": "Square charges 1.95% per instant or same day transfer against a free next business day schedule, which is $156 a month on $8,000 of card sales.",
+   "summary": "A percentage with no fixed part means the total, not the number of transfers, sets the bill: accelerating a month of card sales costs 1.95% of all of it.",
+   "lede": "Square's standard transfer arrives the next business day for nothing, and an instant or same day transfer costs 1.95 percent of the amount moved. The fee sounds small until it is applied to a month of sales rather than to a single transfer, and then it is a line item as large as a utility bill. This guide prices the fee on a shop taking $8,000 a month in card payments, works out what the accelerated day would have to earn to be worth it, and shows why moving the money more often does not change the total. Rates are from the Square transfer options article read in December 2026.",
+   "sections": [
+    {
+     "heading": "Two speeds and one price",
+     "paragraphs": [
+      "The standard schedule sends funds to a linked bank account on the next business day and charges nothing for the transfer. Instant transfers reach a linked bank account or debit card within minutes at any hour, and same day transfers go out about fifteen minutes after the close of business, and both cost 1.95 percent of the amount transferred. Square states no transfer limits on the standard or custom schedules and does not hold funds by amount, frequency or transaction type.",
+      "So the decision is not about access to the money, which the free schedule already provides, but about the number of hours between a sale and a spendable balance. The standard schedule is usually one business day behind; instant is measured in minutes. The price of that gap is 1.95 percent of whatever is moved, charged once per transfer."
+     ]
+    },
+    {
+     "heading": "What a month of instant transfers costs",
+     "paragraphs": [
+      "Take a shop with $8,000 a month in card sales across twenty business days, or $400 a day. Transferring every day at 1.95 percent costs $7.80 a day, which is $156 a month, $1,872 a year and $5,616 over three years. The free schedule moves the same $8,000 for nothing, one business day later.",
+      "The number that makes the fee legible is not the monthly total but the rate against annual sales. $1,872 is 1.95 percent of $96,000 of yearly card sales, so the shop is handing over about two percent of everything it takes on cards to receive it a day sooner. A business with a ten percent net margin would need to increase sales by nearly twenty percent to earn that back."
+     ]
+    },
+    {
+     "heading": "What the extra day has to earn",
+     "paragraphs": [
+      "For the fee to be rational, the cash has to do something in the extra day that is worth 1.95 percent of itself. At a 25 percent gross margin, $7.80 of fee has to be recovered on $31.20 of additional sales made with that day's money, and at a 10 percent margin it takes $78 of additional sales. A shop that uses the float to buy stock it will resell within the day can clear that bar; a shop that leaves the balance in a current account cannot.",
+      "The other honest comparison is a card. A credit card cash advance charges a fee and interest from the day of the advance, which is far more expensive than 1.95 percent for a single day, so instant transfer is not the worst short term money available. It is simply not free money, and the annual total is what has to be justified, not the single transfer."
+     ]
+    },
+    {
+     "heading": "The amount, not the frequency",
+     "paragraphs": [
+      "Because the fee is a percentage with no fixed component, splitting a transfer does not change the cost. Twenty daily transfers of $400 cost $156 a month, and four weekly transfers of $2,000 also cost $156, since each is 1.95 percent of its amount and the amounts sum to the same $8,000. There is no fixed fee that punishes small transfers, so moving money daily is no more expensive than moving it weekly, and no cheaper either.",
+      "That changes the tactic. The only lever is how much is accelerated, not how often. A shop that needs $1,500 for a supplier invoice this week should transfer $1,500 and leave the rest on the free schedule, which costs $29.25 rather than $156. Accelerating the whole balance to cover one payment is the expensive habit."
+     ]
+    },
+    {
+     "heading": "When paying the fee is the cheaper choice",
+     "paragraphs": [
+      "Three cases justify it. A payment that is late without the cash, such as a supplier who stops delivery or a card minimum that triggers a penalty, usually costs more than 1.95 percent of the amount needed. A stock purchase at a discount that ends today can return more than the fee within the week. And a shop with a genuine cash flow gap that would otherwise take a merchant cash advance or a short term loan is choosing the cheaper of two expensive options.",
+      "The rule that keeps it honest is to fund a specific payment rather than a feeling. Write the purpose on the transfer, compare 1.95 percent of that amount with the cost of missing it, and keep the free schedule for everything else."
+     ]
+    },
+    {
+     "heading": "The estimate to write down",
+     "paragraphs": [
+      "Multiply monthly card sales by 0.0195 to get the cost of accelerating all of it, then compare that with the cost of the payments that actually need to be early. At $8,000 a month the full-acceleration bill is $156; at $20,000 it is $390; at $3,000 it is $58.50. A shop that needs $2,000 early in a month spends $39 and keeps the other $117 of the fee it would have paid to move everything.",
+      "Run the same line for the year before deciding, because the monthly figure hides the scale. $156 a month is $1,872 a year, which is a month of rent for many small shops, and the free schedule delivers the same money with one business day of patience. A shop that pays the fee deliberately, for named payments, can expect to spend a fraction of that and keep the rest."
+     ]
+    }
+   ],
+   "checklist": [
+    "Multiply the amount you would accelerate by 0.0195 to see the fee before the transfer, not after.",
+    "Keep the free next business day schedule as the default and accelerate named payments only.",
+    "Compare the fee on the amount you actually need, such as $1,500 for a supplier, with 1.95 percent of the whole balance.",
+    "Treat the number of transfers as irrelevant, since the fee is a percentage with no fixed part.",
+    "Add the monthly fee up for a year before making it a habit: $156 a month is $1,872 a year."
+   ],
+   "faq": [
+    {
+     "q": "How much does an instant transfer cost on $400 of sales?",
+     "a": "1.95 percent of $400 is $7.80. Twenty of those transfers in a month, one per business day, cost $156, which is $1,872 a year on $96,000 of annual card sales. The standard next business day transfer moves the same money for nothing, so the fee buys hours rather than access, and it is charged once per transfer on the amount moved."
+    },
+    {
+     "q": "Is it cheaper to transfer once a week instead of daily?",
+     "a": "No, the total is the same. The fee has no fixed component, so 1.95 percent of $400 moved twenty times equals 1.95 percent of $8,000 moved four times, which is $156 either way. The only lever that changes the bill is how much money is accelerated, so a shop should transfer the amount it needs rather than all of its balance."
+    },
+    {
+     "q": "What would the money have to earn to justify the fee?",
+     "a": "It has to earn 1.95 percent of itself in the extra day. At a 25 percent gross margin that means $31.20 of additional sales per $7.80 of fee, and at a 10 percent margin it means $78. A cash advance on a credit card charges a fee and interest from the first day, which is more expensive, so the transfer fee is not the worst option, but it still has to be paid for."
+    },
+    {
+     "q": "Does Square hold funds or limit transfer amounts?",
+     "a": "Square states that it does not have transfer limits on its standard or custom schedules and does not hold funds based on the amount, frequency or type of transaction. That means the free schedule is an operational choice rather than a cap, and the fee for an instant or same day transfer is a price for speed, not a way around a limit."
+    }
+   ],
+   "keywords": [
+    "instant payout fee",
+    "square transfer fee",
+    "same day payout cost",
+    "card sales cash flow"
+   ],
+   "minutes": 5,
+   "topic": "Small-business finance"
+  }
+ }
+}
