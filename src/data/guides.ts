@@ -394,6 +394,20 @@ export const guides: Guide[] = [
     keywords: ["framer pricing", "website builder cost", "framer extra editor", "site plan break even"],
     topic: "SaaS & tooling",
   },
+  {
+    slug: "dictation-api-cost-per-thousand-notes",
+    title: "What a Voice Typing Feature Costs per Thousand Notes",
+    h1: "Voice typing at twenty notes a day, priced three ways",
+    description:
+      "AssemblyAI lists 62 cents an hour for dictation with cleanup included, against 30 cents an hour for a raw transcript you clean yourself.",
+    summary:
+      "At a few hundred notes a month the gap is pocket change, but at a thousand notes the two paths separate into a number a team can defend in a budget.",
+    calculator: "LLM API cost calculator",
+    updated: '2026-12-12',
+    minutes: 4,
+    keywords: ["dictation api pricing", "speech to text cost per hour", "voice typing cost", "assemblyai dictation rate"],
+    topic: "AI cost",
+  },
 ];
 
 export const guideBySlug = (slug: string): Guide => {

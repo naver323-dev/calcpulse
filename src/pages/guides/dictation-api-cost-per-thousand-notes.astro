@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { guideBySlug } from '../../data/guides';
+import { guideJsonLd } from '../../lib/guide-schema';
+import OfferSlot from '../../components/OfferSlot.astro';
+import LlmApiCostCalculator from '../../components/LlmApiCostCalculator.astro';
+
+const guide = guideBySlug('dictation-api-cost-per-thousand-notes');
+
+const faq = [
+  {
+    q: "Is the Dictation API cheaper than transcribing and cleaning up separately?",
+    a: "Only if your own cleanup call runs under about 0.4 cents a note. Dictation costs 62 cents an hour and Sync costs 30, so at a 45 second note the difference is four dollars per thousand notes. A cleanup model that costs less than that per note wins, and one that costs more, or that needs retries and a fallback model, loses to the single rate that includes cleanup.",
+  },
+  {
+    q: "How is streaming speech to text billed on this rate card?",
+    a: "By session duration rather than by audio sent. The 30 cent hourly rate starts when the connection opens and keeps running while the socket stays open, so a minute of silence after a user stops talking is billed like a minute of speech. Closing the connection on the last transcript, or on a timeout you control, removes that cost.",
+  },
+  {
+    q: "What do diarization and Medical Mode add to the hourly rate?",
+    a: "Diarization adds 2 cents an hour and Medical Mode adds 15 cents an hour, both on top of the model you choose. A pre-recorded medical recording with speakers separated comes to 38 cents an hour against 21 for the plain model. The add-ons stack, so a request that uses both should be priced from the sum rather than from the headline rate.",
+  },
+  {
+    q: "Does the free credit cover a trial at this volume?",
+    a: "A thousand notes at 12.5 hours would cost under eight dollars at the dictation rate, so a modest trial credit covers the volume long before it runs out. The thing a trial cannot show is the cleanup quality on your own audio, which is the reason to run a hundred real notes through both paths before choosing the cheaper rate.",
+  },
+];
+
+const jsonLd = guideJsonLd(guide, faq, Astro.site);
+---
+
+<BaseLayout title={guide.title} description={guide.description} jsonLd={jsonLd} updated={guide.updated}>
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 py-12">
+    <nav class="text-sm text-ink-400" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-ink-600">Home</a> <span aria-hidden="true">/</span>
+      <a href="/guides/" class="hover:text-ink-600">Guides</a> <span aria-hidden="true">/</span>
+      {guide.topic}
+      <span aria-hidden="true" class="hidden sm:inline">/</span>
+      <span class="hidden text-ink-600 sm:inline">{guide.h1}</span>
+    </nav>
+
+    <article class="mt-4">
+      <header class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-pulse-600">AI cost</p>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-ink-950 leading-tight">
+          Voice typing at twenty notes a day, priced three ways
+        </h1>
+        <p class="mt-4 text-lg text-ink-600 leading-relaxed">
+          AssemblyAI prices voice typing at 62 cents an hour with the cleanup inside that rate, and prices a raw transcript at 30 cents an hour with no cleanup at all. That 32 cent gap is the whole decision for a product that turns speech into text a person will actually send. This guide converts both rates into a monthly line for a small app, checks what the cheaper path leaves you to build, and shows where idle streaming connections quietly become the largest item on the invoice. Every figure below comes from the rates AssemblyAI lists on its pricing page in December 2026.
+        </p>
+        <p class="mt-4 text-sm text-ink-400">
+          Reviewed 2026-12-12 · 4 min read · by CalcPulse Editorial Team · calculator runs in your browser
+        </p>
+      </header>
+
+      <div class="prose prose-ink mt-10 max-w-3xl">
+        <h2>The rate card lists three different jobs</h2>
+        <p>AssemblyAI sells recognition in layers. A pre-recorded file costs 21 cents an hour on the current speech model and 15 cents an hour on the older Universal-2 model for languages outside that model's 32. The Sync API returns a raw transcript in one HTTP round trip for 30 cents an hour. The Dictation API costs 62 cents an hour and returns both the verbatim text and a cleaned version meant to be sent, so the model call that fixes punctuation and drops filler is already inside the rate. These are not three versions of one product. They answer different questions about who finishes the text before a user reads it.</p>
+
+        <h2>A thousand notes measured in hours</h2>
+        <p>Take a note that runs 45 seconds, a normal length for a spoken update or a dictation field in a form. A thousand of them is 750 minutes, or 12.5 hours of audio, and the rate card turns that into three prices. Dictation costs 7.75 dollars a month. The Sync API costs 3.75 dollars. The pre-recorded model costs 2.63 dollars, with no cleanup and no round-trip guarantee. The gap between dictation and a raw transcript is four dollars a month at this volume, which sounds like nothing until the same feature serves ten thousand notes and the gap becomes forty dollars that has to buy real cleaning.</p>
+      </div>
+
+      <LlmApiCostCalculator />
+
+      <div class="prose prose-ink mt-10 max-w-3xl">
+        <h2>Where the cheap path wins and where it loses</h2>
+        <p>Taking the Sync path means owning the second half of the job. The API stops at the transcript, so your prompt has to add punctuation, remove filler words and keep names spelled the way a customer expects to see them. That call has its own invoice and its own failure mode, because a model that rewrites too much turns a dictated note into something the user did not say.</p>
+        <p>The comparison stays arithmetic. Dictation costs four dollars more per thousand notes at this note length, so a cleanup call that runs under 0.4 cents a note keeps the cheaper path ahead. Above that, the 62 cent rate is the cheaper plan and the simpler one, since the vendor carries the prompt, the retries and the output format that a sending app needs.</p>
+
+        <h2>Idle seconds on a live connection</h2>
+        <p>Streaming is billed by session duration, not by the audio sent, and the clock starts when the socket opens. An app that opens a connection at call start and closes it a minute after the user stops talking pays for that minute. At 30 cents an hour, five thousand sessions that each leave 60 idle seconds on the socket cost about 25 dollars a month for silence. A client-side timeout that closes on the final transcript is the cheapest line of code in the whole integration, and it is the one most often left out.</p>
+
+        <h2>Add-ons change the unit before launch</h2>
+        <p>Two add-ons are worth pricing early because they move the base rate. Medical Mode adds 15 cents an hour to the pre-recorded or realtime model, and speaker diarization adds 2 cents an hour, so a recording that needs both costs 38 cents an hour instead of 21. A product that needs either is no longer choosing between 21 and 62 cents. It is choosing between 38 cents with the add-on and whatever the dictation rate becomes for that audio, and the dictation listing does not name a medical option, so a clinical build has to ask the vendor instead of assuming the 62 cent rate covers it.</p>
+        <p>A voice feature that speaks back is priced on a different unit again. Text to speech is listed at 15 dollars per million characters, which is a volume price rather than an hourly one, and a read-back of a 400 character note costs a fraction of a cent per use. The trap is counting the reply as free because the transcription rate is hourly. A product that reads every note aloud should price the two units separately and add them, and a product that reads only on request should not budget for it at all.</p>
+
+        <h2>A budget line a team can write down</h2>
+        <p>Three numbers carry the estimate: hours of audio a month, the rate that matches the job, and the add-ons that apply. A thousand 45 second notes is 12.5 hours, which is 7.75 dollars on dictation, 3.75 on Sync, or 2.63 on the pre-recorded model without cleanup. Add the second invoice the cheap path creates and the idle seconds the live path bills, and the number that survives all three checks is the one to put in the plan. For anything a customer will read, that number is usually the 62 cent rate.</p>
+
+        <h2>What to check this week</h2>
+        <ul>
+          <li>Count hours of audio, not notes: a 45 second note is 0.0125 hours, so a thousand notes is 12.5 hours.</li>
+          <li>Match the rate to the job: 0.62 an hour for dictation with cleanup, 0.30 for Sync, 0.21 for the pre-recorded model.</li>
+          <li>Price your own cleanup call on the Sync path and compare it against 0.4 cents a note.</li>
+          <li>Budget idle seconds on streaming sessions, because the socket is billed whether or not audio flows.</li>
+          <li>Add Medical Mode and diarization at 0.15 and 0.02 an hour before launch, not after the first invoice.</li>
+        </ul>
+      </div>
+
+      <section class="mt-12 max-w-3xl">
+        <h2 class="text-xl font-semibold text-ink-950">Questions this guide gets</h2>
+        <dl class="mt-4 divide-y divide-ink-200 border-y border-ink-200">
+          {
+            faq.map((item) => (
+              <div class="py-4">
+                <dt class="font-medium text-ink-950">{item.q}</dt>
+                <dd class="mt-1.5 text-sm leading-relaxed text-ink-600">{item.a}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <aside class="mt-12 max-w-3xl rounded-xl border border-ink-200 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink-400">Run the numbers</p>
+        <p class="mt-1 font-semibold text-ink-950">The LLM API cost calculator is on this page</p>
+        <p class="mt-1 text-sm text-ink-600">
+          The same arithmetic drives the rest of the site. If this guide was the closest one to your
+          question, one of these is usually the next:
+        </p>
+        <ul class="mt-3 text-sm">
+        <li class="mt-2">
+          <a href="/guides/saas-break-even-calculator/" class="font-medium text-ink-950 hover:text-pulse-700">SaaS break-even and ROI calculator</a><span class="text-ink-600"> — When does this subscription actually pay for itself?</span>
+        </li>
+        <li class="mt-2">
+          <a href="/guides/payment-fee-calculator/" class="font-medium text-ink-950 hover:text-pulse-700">Payment fee calculator</a><span class="text-ink-600"> — What your payment processor keeps every month</span>
+        </li>
+        </ul>
+      </aside>
+
+      <aside class="mt-6 max-w-3xl rounded-xl border border-ink-200 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink-400">Paid tools</p>
+        <a href="https://costverdict.pages.dev/" rel="noopener" class="mt-1 block font-semibold text-ink-950 hover:text-pulse-700">
+          CostVerdict reviews the tools you would be paying for →
+        </a>
+        <p class="mt-1 text-sm text-ink-600">
+          The sibling site writes long, hands-on reviews of paid software. Read one before you put a
+          subscription on the same spreadsheet as the numbers above.
+        </p>
+      </aside>
+
+      <section class="mt-10 max-w-3xl text-sm text-ink-500">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-400">Prompted by</h2>
+        <p class="mt-2">
+          <a href="https://www.assemblyai.com/pricing" rel="noopener" class="underline decoration-ink-300 hover:text-ink-700">
+            Per-hour rates for dictation, sync, pre-recorded and streaming speech to text
+          </a>
+          (AssemblyAI pricing, 0 points). The link is the discussion that
+          prompted this guide, not a source for its figures: every number on the page is an input you
+          set yourself.
+        </p>
+      </section>
+
+      <OfferSlot class="mt-4 max-w-3xl" />
+    </article>
+  </div>
+</BaseLayout>

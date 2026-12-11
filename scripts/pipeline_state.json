@@ -229,6 +229,16 @@
       "source_url": "https://www.framer.com/pricing/",
       "model": "queue:cp-2026-12-10-01",
       "published_at": "2026-12-10T22:01:47+00:00"
+    },
+    {
+      "date": "2026-12-12",
+      "slug": "dictation-api-cost-per-thousand-notes",
+      "title": "What a Voice Typing Feature Costs per Thousand Notes",
+      "family": "AI cost",
+      "source": "AssemblyAI pricing",
+      "source_url": "https://www.assemblyai.com/pricing",
+      "model": "queue:cp-2026-12-11-01",
+      "published_at": "2026-12-11T16:28:53+00:00"
     }
   ],
   "skips": [],
@@ -370,6 +380,12 @@
       "mode": "generate",
       "slug": "framer-site-cost-with-two-editors",
       "model": "queue:cp-2026-12-10-01"
+    },
+    {
+      "date": "2026-12-12",
+      "mode": "generate",
+      "slug": "dictation-api-cost-per-thousand-notes",
+      "model": "queue:cp-2026-12-11-01"
     }
   ]
 }
