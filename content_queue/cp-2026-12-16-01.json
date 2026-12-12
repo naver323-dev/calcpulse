@@ -1,0 +1,112 @@
+{
+ "schema": "content-queue/1",
+ "id": "cp-2026-12-16-01",
+ "created_at": "2026-12-12T22:20:00+09:00",
+ "batch": "20261212-3way",
+ "publish_after": "2026-12-16",
+ "expires_at": null,
+ "review": {
+  "gemini": "pending: no model pass in this run; three vendor pricing pages read directly on 2026-12-12",
+  "grok": "pending: checkpoint review unavailable in this run",
+  "pickle": "vendor rates read on 2026-12-12; arithmetic recomputed line by line; generate_guide.py --queue-validate pass"
+ },
+ "payload": {
+  "topic": {
+   "family": "SaaS & tooling",
+   "source": "Backblaze B2 pricing",
+   "source_title": "B2 at $6.95 per TB per month, first 10 GB free, egress free up to three times stored, then $0.01 per GB",
+   "source_url": "https://www.backblaze.com/cloud-storage/pricing",
+   "points": 0
+  },
+  "draft": {
+   "slug": "archive-storage-cost-per-terabyte-year",
+   "title": "What 4 TB of Archive Costs on a Flat Rate Storage Plan",
+   "h1": "Four terabytes, three different bills, one question about downloads",
+   "description": "Four terabytes cost $27.80 a month on Backblaze B2, $31.96 on Wasabi and $74.00 on Cloudflare R2 Standard, and downloads decide which is cheapest.",
+   "summary": "Storage rates for the same four terabytes differ by 2.7 times, but the ranking flips once a month's downloads pass about 12 TB, because only one of the three charges for egress.",
+   "lede": "Four terabytes holds a small studio's two years of photos and video, or a young software product's whole asset library, and the bill for keeping it turns less on the volume than on how often the data comes back out. Three providers quote three different shapes of price for the same four terabytes. Backblaze lists B2 at $6.95 per TB per month with egress free up to three times the stored volume, Wasabi charges $7.99 per TB per month with no egress or request charges, and Cloudflare charges $0.0185 per GB per month on R2 Standard with free egress but per-operation fees. This guide prices all three on the same archive, works out the download volume at which the ranking changes, and names the retention and retrieval rules that add cost after a plan is cancelled. Rates were read on 2026-12-12.",
+   "sections": [
+    {
+     "heading": "Three bills for the same four terabytes",
+     "paragraphs": [
+      "Backblaze's pricing page in December 2026 lists B2 at $6.95 per TB per month, with the first 10 GB free and no minimum file size or minimum storage duration fee. Four terabytes therefore cost $27.80 a month, $333.60 a year and $1,000.80 over three years. Wasabi lists a pay as you go rate of $7.99 per TB per month, billed per GB per day against actual usage, which makes the same four terabytes $31.96 a month, $383.52 a year and $1,150.56 over three years.",
+      "Cloudflare's R2 documentation lists Standard storage at $0.0185 per GB per month for a pay as you go subscription that starts on or after 2027-01-01, and a subscription that began earlier keeps $0.015 until 2027-03-15. At the new rate four thousand gigabytes cost $74.00 a month, $888 a year and $2,664 over three years, and at the old rate $60.00, $720 and $2,160. The spread between the cheapest and the dearest storage line on identical data is 2.7 times, and that is before one byte is downloaded."
+     ]
+    },
+    {
+     "heading": "What the storage line leaves out",
+     "paragraphs": [
+      "Egress is where the three plans stop resembling each other. Backblaze gives free egress up to three times the average monthly stored volume and charges $0.01 per GB after that, which is $10 per TB. Wasabi charges nothing for egress or API requests. Cloudflare charges nothing for egress on any storage class, but its Infrequent Access class adds a data retrieval fee of $0.01 per GB, so reading the archive is priced instead of sending it.",
+      "Operations are the second hidden line. Backblaze makes Class A, B and C calls free for pay as you go accounts and charges $0.004 per 10,000 Class D transactions, with the first 2,500 calls each day free. Cloudflare charges $4.50 per million Class A operations and $0.36 per million Class B on Standard storage, and $9.00 and $0.90 on Infrequent Access. A backup that writes four terabytes once and reads a few thousand objects a month will not notice either. A service that lists a bucket on every page view is buying requests, not capacity, and there the fixed request line of $0.00 is worth more than a lower storage rate."
+     ]
+    },
+    {
+     "heading": "When the download bill beats the storage bill",
+     "paragraphs": [
+      "Take an archive of four terabytes that also serves files: a video library, a download page, a product that hands assets to customers. Suppose it sends 20 TB a month. On Backblaze the free allowance is 12 TB, three times the stored volume, so 8 TB is billed at $10 per TB, which is $80, and the month comes to $107.80. On Wasabi the same traffic adds nothing to $31.96. On Cloudflare it adds nothing to $74.00, and the ranking written down from storage rates alone is now wrong.",
+      "The two crossover points are easy to compute. Backblaze costs $27.80 plus $10 for every TB above 12, so it passes Wasabi's $31.96 at 12.4 TB downloaded and Cloudflare's $74.00 at 16.6 TB. Below 12.4 TB of monthly downloads Backblaze is the cheapest of the three. Between 12.4 and 16.6 Wasabi leads, with Cloudflare second. Above 16.6 TB of downloads Wasabi is the only plan in the first thirty dollars. The stored volume sets the storage line; the download volume sets the rank."
+     ]
+    },
+    {
+     "heading": "The rules that bill you after you leave",
+     "paragraphs": [
+      "Wasabi bills a minimum storage duration of 90 days. A four terabyte test that runs for a week and is then deleted is billed for three months, which is $95.88, not $6.68. Its trial terms are also narrow: 100 GB for 30 days on a company email domain and 10 GB for 14 days on a free webmail address, so a real migration is a paid migration from the first day. Backblaze states no minimum storage duration and no minimum file size fee, and Cloudflare's Standard class has neither.",
+      "Cloudflare's retrieval fee works the same way in reverse. On Infrequent Access, pulling the whole four terabytes back once costs $40.00, which is more than a month of Backblaze storage, so a restore drill or a migration off the platform is a paid event rather than a free read. Whichever plan is chosen, the honest test is the cost of a full restore, not the cost of a quiet month."
+     ]
+    },
+    {
+     "heading": "What a growing archive does to the number",
+     "paragraphs": [
+      "Growth does not change the order of the three plans, because all of them are linear in stored gigabytes, but it changes the size of the gap. Starting at four terabytes and adding 160 GB a month, an archive reaches 7,840 GB after two years. In that month Backblaze costs $54.50, Wasabi $62.64 and Cloudflare Standard $145.04. Averaged over the second year the archive holds about 5.9 TB, which is roughly $494 a year on Backblaze and $566 on Wasabi.",
+      "The useful figure is not the monthly bill but the ten percent of it that a cheaper tier would save. Dropping from Standard to Infrequent Access at Cloudflare halves the storage rate to $0.01 per GB, and on 7,840 GB that is $78.40 saved in the month, at the price of $0.01 per GB whenever the data is read. A shop that restores once a year and stores four terabytes spends $40 a year on retrievals to save about $940, which is the one tier decision inside a single provider that is worth making."
+     ]
+    },
+    {
+     "heading": "Matching the price shape to the workload",
+     "paragraphs": [
+      "Three patterns cover most small archives. Write once, read rarely: backups, exports, legal retention, finished video. Here the storage line is nearly the whole bill and Backblaze at $6.95 per TB is the cheapest of the three per terabyte, with Wasabi a dollar and change behind and worth it for its fixed, no surprise invoice. Serve often: assets handed to customers, media that plays, files that download. Here free egress earns its price and Wasabi's flat $7.99 beats Backblaze as soon as monthly downloads pass 12.4 TB. Many tiny objects with heavy listing: settings, thumbnails, generated files. Here per-operation pricing decides and Backblaze's free API calls win.",
+      "The arithmetic to keep at hand is one line per provider on a monthly basis. Backblaze is $6.95 per TB stored plus $10 per TB downloaded above three times the stored volume. Wasabi is $7.99 per TB stored with no egress line. Cloudflare Standard is $18.50 per TB stored with no egress line and $0.01 per GB on retrievals from Infrequent Access. Write the three down for the volume actually stored and the traffic actually served, and the answer stops depending on which page a search engine showed first."
+     ]
+    }
+   ],
+   "checklist": [
+    "Price the stored terabytes, then add the download line before comparing providers, because storage rates alone reverse the ranking.",
+    "Work out the monthly download volume and compare it with three times the stored volume on Backblaze, the point where egress stops being free.",
+    "For anything above 12.4 TB downloaded from 4 TB stored, compare Wasabi's flat rate with Backblaze's storage plus $10 per excess TB.",
+    "Price a full restore, not a quiet month: Cloudflare Infrequent Access charges $0.01 per GB to read the archive back.",
+    "Check the minimum storage duration before testing a provider, since Wasabi bills 90 days for a four terabyte bucket deleted after a week.",
+    "Add the request line for services that list or read many small objects, where Cloudflare charges per million and Backblaze does not."
+   ],
+   "faq": [
+    {
+     "q": "How much does it cost to store four terabytes for a year?",
+     "a": "On Backblaze B2 at $6.95 per TB per month it is $333.60 a year, or $27.80 a month, with the first 10 GB free. Wasabi's pay as you go rate of $7.99 per TB makes it $383.52 a year. Cloudflare R2 Standard at $0.0185 per GB per month is $888 a year at four thousand gigabytes, or $720 at the older $0.015 rate that subscriptions started before January 2027 keep until 2027-03-15. All three figures cover storage only and assume modest downloads."
+    },
+    {
+     "q": "When does a free egress allowance stop covering the traffic?",
+     "a": "Backblaze allows free egress up to three times the average monthly stored volume and charges $0.01 per GB beyond that. On four terabytes stored, the allowance is 12 TB a month, so a media archive sending 20 TB pays $80 in egress on top of $27.80 of storage. The same 20 TB costs nothing extra on Wasabi, which charges no egress, and nothing on Cloudflare, which charges no egress on any storage class."
+    },
+    {
+     "q": "Is a cheaper per gigabyte rate always the cheaper plan?",
+     "a": "No. Cloudflare Standard at $0.0185 per GB is 2.7 times Backblaze's per terabyte rate, but free egress closes that gap once downloads are large. Above 16.6 TB of monthly downloads from a four terabyte archive, Cloudflare's $74.00 beats Backblaze's $27.80 plus $10 per excess terabyte. Below 12.4 TB of downloads the ranking reverses and Backblaze is cheapest. The right comparison uses the workload, not the headline rate."
+    },
+    {
+     "q": "What does a short test run actually cost?",
+     "a": "On Wasabi, more than the days it runs. The minimum storage duration is 90 days, so four terabytes tested for a week and deleted still bills three months at $7.99 per TB, which is $95.88. Backblaze states no minimum storage duration and no minimum file size fee, so a week of four terabytes is billed as a week. Cloudflare Standard has no minimum duration either, but its Infrequent Access class adds $0.01 per GB to read the data back."
+    },
+    {
+     "q": "Which plan suits a backup that is restored once a year?",
+     "a": "The cheapest storage line, because downloads are rare and the three times allowance is never approached. Backblaze at $6.95 per TB per month is the lowest of the three per terabyte, and it has no minimum storage duration or file size fee. Wasabi at $7.99 buys a fixed invoice with no egress line, which some teams prefer for a budget they never want to explain. Cloudflare's Infrequent Access tier halves its storage rate but charges to read, which suits a yearly restore."
+    }
+   ],
+   "keywords": [
+    "cold storage cost per tb",
+    "archive storage pricing",
+    "egress fee comparison",
+    "object storage three year cost"
+   ],
+   "minutes": 5,
+   "topic": "SaaS & tooling"
+  }
+ }
+}

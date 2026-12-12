@@ -1,0 +1,112 @@
+{
+ "schema": "content-queue/1",
+ "id": "cp-2026-12-17-01",
+ "created_at": "2026-12-12T22:20:00+09:00",
+ "batch": "20261212-3way",
+ "publish_after": "2026-12-17",
+ "expires_at": null,
+ "review": {
+  "gemini": "pending: no model pass in this run; Postmark pricing page read directly on 2026-12-12",
+  "grok": "pending: checkpoint review unavailable in this run",
+  "pickle": "rates read on 2026-12-12; break-even volumes recomputed by hand; generate_guide.py --queue-validate pass"
+ },
+ "payload": {
+  "topic": {
+   "family": "SaaS & tooling",
+   "source": "Postmark pricing",
+   "source_title": "Basic $15.00 for 10,000 emails with $1.80 per extra thousand, Pro $16.50 with $1.30, Platform $18.00 with $1.20",
+   "source_url": "https://postmarkapp.com/pricing",
+   "points": 0
+  },
+  "draft": {
+   "slug": "transactional-email-plan-cost-at-volume",
+   "title": "What 30,000 Order Emails a Month Cost to Send",
+   "h1": "The first ten thousand emails are flat, the rest are not",
+   "description": "Postmark charges $51.00 for 30,000 emails on Basic, $42.50 on Pro and $42.00 on Platform, and the tiers cross at 13,000 and 25,000 emails a month.",
+   "summary": "Every paid email plan includes the same 10,000 messages and differs by $1.50 at the top, but the overage rate decides the bill, so the cheapest plan changes at 13,000 and 25,000 emails a month.",
+   "lede": "An order confirmation, a shipping notice and a delivery note are three emails per sale, and a shop doing 10,000 orders a month is sending 30,000 transactional messages before anyone resets a password. Postmark sells the same first 10,000 emails to every paid customer and a different rate for the thousands after them. Basic is $15.00 a month with extra messages at $1.80 per thousand, Pro is $16.50 with $1.30, and Platform is $18.00 with $1.20. The $3 spread at the top of the list is not where the money sits. The tier that fits is decided beyond the first ten thousand, and two volumes mark where the cheapest plan changes hands. Rates were read on 2026-12-12.",
+   "sections": [
+    {
+     "heading": "The same ten thousand, three overage rates",
+     "paragraphs": [
+      "The three paid plans all start at 10,000 emails a month. Basic costs $15.00, Pro $16.50 and Platform $18.00, and the entry prices differ by $1.50 each step while the extra-message rates fall from $1.80 to $1.30 to $1.20 per thousand. A fourth plan is free forever at 100 emails a month and is explicitly not allowed to send overages, which makes it a test key rather than a production plan.",
+      "On 10,000 emails the plans cost $1.50, $1.65 and $1.80 per thousand respectively, so the cheapest choice at the entry volume is also the least equipped. Basic keeps 45 days of activity data, five custom sending domains and up to ten servers. Pro adds inbound email processing, retention customizable up to 365 days and ten sending domains, and Platform lifts the domains to unlimited. Whether those features matter is a separate question from the arithmetic, but the arithmetic is what sets the floor."
+     ]
+    },
+    {
+     "heading": "Two volumes where the plans cross",
+     "paragraphs": [
+      "Pro costs $1.50 more than Basic at the entry point and saves 50 cents per thousand on every message above 10,000. Dividing $1.50 by $0.50 gives 3,000 messages, so Pro becomes the cheaper plan at 13,000 emails a month and Basic is cheaper below that. At 13,000 both come to $20.40. The same step works between Pro and Platform: $1.50 more to start, 10 cents per thousand saved, 15,000 messages, so Platform takes over at 25,000 emails a month, where both cost $36.00.",
+      "The rule that falls out is short. Under 13,000 emails a month, take Basic. Between 13,000 and 25,000, take Pro. Above 25,000, take Platform. At 30,000 emails the bills are $51.00 on Basic, $42.50 on Pro and $42.00 on Platform, and the Platform plan wins on price by fifty cents. At 100,000 emails the three come to $177.00, $133.50 and $126.00, and the gap between Pro and Platform has grown to $7.50 a month, or $90 a year."
+     ]
+    },
+    {
+     "heading": "Counting the emails a shop actually sends",
+     "paragraphs": [
+      "Volume is the whole input to that arithmetic, and most shops underestimate it because they count invoices rather than messages. Three per order is a modest count: confirmation, shipped, delivered. Add password resets, account changes, refund notices, an occasional invoice copy, and 10,000 orders a month lands near 32,000 emails rather than 30,000, which is $42.50 to $45.00 on Pro depending on the split.",
+      "Per order, 30,000 emails at $42.50 is $0.0043, well under a cent, and that is the number to quote when someone asks whether a receipt is worth sending. The shape of the cost is unusual for software: it falls as volume rises instead of stepping with seats. The first 10,000 emails cost $16.50 on Pro, and the next 20,000 cost $26.00, so the average rate drops from $1.65 to $1.42 per thousand as the shop grows. A business that expects to double its order volume should not budget double its email bill."
+     ]
+    },
+    {
+     "heading": "Add-ons that cost more than the plan",
+     "paragraphs": [
+      "Everything else on the price list is priced per month and does not shrink with volume. A dedicated IP starts at $50 a month per address and is offered to customers sending 300,000 emails a month or more, which means the add-on alone costs more than three times the Platform plan at 30,000 emails. Custom activity retention starts at $5 a month. DMARC monitoring starts at $14 a month per domain.",
+      "For a shop at 30,000 emails, DMARC monitoring at $14 is a third of the email bill, and it is worth it only if someone could plausibly send mail as the shop's domain, which is true of any domain that issues invoices. A newsletter platform bolted on for the marketing list is a separate purchase and should not be counted against the transactional plan, because mixing a large broadcast list into a transactional stream is how a sender's reputation gets spent on people who never bought anything."
+     ]
+    },
+    {
+     "heading": "Where the paid plans bill instead of stopping",
+     "paragraphs": [
+      "The free plan refuses to send past 100 emails, so its failure mode is a locked door. The paid plans list a price per extra thousand messages instead, and that is the safer failure: a bug that duplicates a receipt loop turns into an invoice line rather than an outage at the busiest hour, but the invoice can arrive without warning. A test environment pointed at production credentials at three times the normal volume is the usual way that bill is discovered.",
+      "The habit that contains it is a monthly check of sent volume against orders. If messages run higher than three per order for a week, something is sending twice, and the correction is cheaper on the first of the month than at the end of the quarter. The same check tells a shop when it has crossed 13,000 or 25,000 and should move tier, which the provider will not do on its own."
+     ]
+    },
+    {
+     "heading": "What to settle before picking a plan",
+     "paragraphs": [
+      "Four questions decide it. What is the monthly email count at three messages per order, plus resets and notices? Does the product need to receive mail as well as send it, which requires Pro or Platform and rules Basic out? How long must message activity be kept, given 45 days on Basic and up to 365 days on the higher plans? And how many sending domains and servers are in use, since Basic allows five domains and ten servers while Platform lifts the domains to unlimited.",
+      "The last question is whether the volume will pass 25,000 within the year, because the upgrade is cheap and the delay is not. Moving from Pro to Platform costs $1.50 a month at 10,000 emails and saves 10 cents per thousand above that, so the wrong tier at 60,000 emails costs $3.50 a month, or $42 a year. None of these numbers are large, which is the point: the plan choice is a rounding error next to the orders, and it should take one afternoon rather than a committee."
+     ]
+    }
+   ],
+   "checklist": [
+    "Count emails per order, not orders: confirmation, shipping and delivery alone are three messages per sale.",
+    "Under 13,000 emails a month take Basic, between 13,000 and 25,000 take Pro, and above 25,000 take Platform.",
+    "Check whether the product must receive inbound email, since that requires Pro or up and rules Basic out.",
+    "Add the monthly add-ons before comparing plans: a dedicated IP at $50 and DMARC monitoring at $14 can outweigh the plan.",
+    "Keep the marketing list on its own platform instead of buying more transactional volume to cover broadcasts.",
+    "Watch sent volume against orders once a month to catch a duplicate-sending bug and to notice when the tier should change."
+   ],
+   "faq": [
+    {
+     "q": "How much does it cost to send 30,000 emails a month?",
+     "a": "On Postmark, Basic comes to $51.00, Pro to $42.50 and Platform to $42.00, all including the first 10,000 emails and 20,000 extra at the plan's rate. Pro charges $1.30 per extra thousand and Platform $1.20, which is why the two are within fifty cents of each other at this volume. At 100,000 emails the same plans cost $177.00, $133.50 and $126.00."
+    },
+    {
+     "q": "At what volume does a more expensive plan pay for itself?",
+     "a": "Pro costs $1.50 more than Basic at 10,000 emails and saves 50 cents per thousand after that, so it pays for itself at 13,000 emails a month. Platform costs $1.50 more than Pro and saves 10 cents per thousand, so it takes over at 25,000 emails. Below 13,000 emails Basic is cheapest, and between 13,000 and 25,000 Pro is."
+    },
+    {
+     "q": "Is the free plan enough to launch with?",
+     "a": "No. The free plan includes 100 emails a month and does not allow overages, so it is a way to test an integration rather than to send receipts. A launch week of password resets and order confirmations passes 100 quickly, and the failure is a blocked send at the busiest moment. The paid floor is $15.00 a month on Basic, which includes 10,000 emails."
+    },
+    {
+     "q": "What costs more than the plan itself?",
+     "a": "The per-month add-ons. A dedicated IP starts at $50 a month per address and is offered only from 300,000 emails a month, so at 30,000 emails it costs more than three times the Platform plan. DMARC monitoring starts at $14 a month per domain and custom activity retention at $5 a month. A newsletter tool bought to add volume to a transactional stream is the other common overspend."
+    },
+    {
+     "q": "Does the cost per email stay the same as volume grows?",
+     "a": "It falls, which is unusual for software pricing. On Pro the first 10,000 emails cost $16.50 and the next 20,000 cost $26.00, so the average rate drops from $1.65 to $1.42 per thousand between 10,000 and 30,000 messages. A shop doubling its orders from 10,000 to 20,000 does not double its email bill, because only the messages past the included ten thousand are charged at the lower rate."
+    }
+   ],
+   "keywords": [
+    "transactional email pricing",
+    "email overage cost",
+    "postmark plan comparison",
+    "order confirmation email cost"
+   ],
+   "minutes": 5,
+   "topic": "SaaS & tooling"
+  }
+ }
+}
