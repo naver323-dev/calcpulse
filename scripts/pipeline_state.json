@@ -239,6 +239,16 @@
       "source_url": "https://www.assemblyai.com/pricing",
       "model": "queue:cp-2026-12-11-01",
       "published_at": "2026-12-11T16:28:53+00:00"
+    },
+    {
+      "date": "2026-12-13",
+      "slug": "reminder-texts-cost-against-no-shows",
+      "title": "What 2,000 Reminder Texts Cost a Small Clinic",
+      "family": "SaaS & tooling",
+      "source": "Twilio SMS pricing",
+      "source_url": "https://www.twilio.com/en-us/sms/pricing/us",
+      "model": "queue:cp-2026-12-12-01",
+      "published_at": "2026-12-12T15:39:05+00:00"
     }
   ],
   "skips": [],
@@ -386,6 +396,12 @@
       "mode": "generate",
       "slug": "dictation-api-cost-per-thousand-notes",
       "model": "queue:cp-2026-12-11-01"
+    },
+    {
+      "date": "2026-12-13",
+      "mode": "generate",
+      "slug": "reminder-texts-cost-against-no-shows",
+      "model": "queue:cp-2026-12-12-01"
     }
   ]
 }

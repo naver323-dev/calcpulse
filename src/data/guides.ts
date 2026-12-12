@@ -408,6 +408,20 @@ export const guides: Guide[] = [
     keywords: ["dictation api pricing", "speech to text cost per hour", "voice typing cost", "assemblyai dictation rate"],
     topic: "AI cost",
   },
+  {
+    slug: "reminder-texts-cost-against-no-shows",
+    title: "What 2,000 Reminder Texts Cost a Small Clinic",
+    h1: "Two thousand texts, about thirty dollars, one saved appointment",
+    description:
+      "Twilio lists 0.0083 dollars for an outbound text in the United States, so 2,000 single segment reminders cost 16.60 dollars before carrier fees.",
+    summary:
+      "A reminder programme is cheap per message and expensive per mistake: one message that runs past 160 characters doubles the bill, and a no-show costs more than a year of sending.",
+    calculator: "SaaS break-even and ROI calculator",
+    updated: '2026-12-13',
+    minutes: 4,
+    keywords: ["sms reminder cost", "twilio sms pricing", "appointment reminder roi", "no show cost"],
+    topic: "SaaS & tooling",
+  },
 ];
 
 export const guideBySlug = (slug: string): Guide => {
